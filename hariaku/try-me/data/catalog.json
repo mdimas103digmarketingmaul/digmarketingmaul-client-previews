@@ -1,0 +1,1077 @@
+{
+  "version": "poc-2026-11-29-drape-shadow",
+  "updated": "2026-11-29",
+  "canvas": {
+    "width": 1360,
+    "height": 2040,
+    "ratio": "2:3",
+    "note": "Confirmed: master v3 (1696x2528) cropped to x 5..1690 (exact 2:3) and resized to 1360x2040. Every layer shares this canvas."
+  },
+  "stage": [
+    {
+      "id": "base",
+      "label": "Model dasar + studio",
+      "src": "assets/stage/base-model.webp",
+      "z": 20,
+      "status": "ready",
+      "note": "00_BASE_MODEL v3 (Magnific s7hckn2l8e), opaque: studio, head with ciput, and shoes. Hands are included with their matching top."
+    }
+  ],
+  "categories": [
+    {
+      "id": "hijab",
+      "label": "Kerudung"
+    },
+    {
+      "id": "top",
+      "label": "Atasan"
+    },
+    {
+      "id": "bottom",
+      "label": "Bawahan"
+    }
+  ],
+  "items": [
+    {
+      "id": "hijab-01",
+      "category": "hijab",
+      "name": "Pashmina Drape Depan",
+      "color": "Sand",
+      "swatch": "#CFAD91",
+      "experimental": true,
+      "origin": "Eksperimen POC, bukan SKU HARIAKU. Drape lurus di depan dada (tidak menyentuh lengan). Foto asli Sand; warna lain recolor.",
+      "thumbnail": "assets/thumbnails/colors/hijab-01-sand.webp",
+      "layers": [
+        {
+          "src": "assets/layers/hijabs/hijab-01-front.webp",
+          "z": 50,
+          "part": "front"
+        }
+      ],
+      "magnificNode": "02_HIJAB_01 v2",
+      "productUrl": null,
+      "status": "ready",
+      "magnificCreation": "LwmM6aSswO",
+      "colors": [
+        {
+          "id": "broken-white",
+          "name": "Broken White",
+          "swatch": "#E9E2D4",
+          "src": "assets/layers/hijabs/colors/hijab-01-broken-white.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-broken-white.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "sand",
+          "name": "Sand",
+          "swatch": "#CFAD91",
+          "src": "assets/layers/hijabs/hijab-01-front.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-sand.webp",
+          "kind": "photo",
+          "group": "netral"
+        },
+        {
+          "id": "mocca",
+          "name": "Mocca",
+          "swatch": "#A58670",
+          "src": "assets/layers/hijabs/colors/hijab-01-mocca.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-mocca.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "swatch": "#6C4C42",
+          "src": "assets/layers/hijabs/colors/hijab-01-espresso.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-espresso.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "hitam",
+          "name": "Hitam",
+          "swatch": "#242220",
+          "src": "assets/layers/hijabs/colors/hijab-01-hitam.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-hitam.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "dusty-pink",
+          "name": "Dusty Pink",
+          "swatch": "#D3A7A2",
+          "src": "assets/layers/hijabs/colors/hijab-01-dusty-pink.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-dusty-pink.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "dusty-mauve",
+          "name": "Dusty Mauve",
+          "swatch": "#B1928B",
+          "src": "assets/layers/hijabs/colors/hijab-01-dusty-mauve.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-dusty-mauve.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "swatch": "#B3A4C6",
+          "src": "assets/layers/hijabs/colors/hijab-01-lilac.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-lilac.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "swatch": "#A2AF97",
+          "src": "assets/layers/hijabs/colors/hijab-01-sage.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-sage.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "army",
+          "name": "Army",
+          "swatch": "#5C6147",
+          "src": "assets/layers/hijabs/colors/hijab-01-army.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-army.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "navy",
+          "name": "Navy",
+          "swatch": "#2A3449",
+          "src": "assets/layers/hijabs/colors/hijab-01-navy.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-navy.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "maroon",
+          "name": "Maroon",
+          "swatch": "#6A2834",
+          "src": "assets/layers/hijabs/colors/hijab-01-maroon.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-maroon.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "terakota",
+          "name": "Terakota",
+          "swatch": "#BF624E",
+          "src": "assets/layers/hijabs/colors/hijab-01-terakota.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-01-terakota.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        }
+      ],
+      "defaultColor": "sand"
+    },
+    {
+      "id": "hijab-03",
+      "category": "hijab",
+      "name": "Pashmina Lilit Leher",
+      "color": "Hitam",
+      "swatch": "#242220",
+      "experimental": true,
+      "origin": "Eksperimen POC, bukan SKU HARIAKU. Gaya tidak menutupi baju: lilit rapi di leher, berhenti di pangkal leher.",
+      "thumbnail": "assets/thumbnails/colors/hijab-03-hitam.webp",
+      "layers": [
+        {
+          "src": "assets/layers/hijabs/hijab-03-front.webp",
+          "z": 50,
+          "part": "front"
+        }
+      ],
+      "magnificNode": "08_HIJAB_03",
+      "magnificCreation": "jUtVRvRLD0",
+      "productUrl": null,
+      "status": "ready",
+      "colors": [
+        {
+          "id": "broken-white",
+          "name": "Broken White",
+          "swatch": "#E9E2D4",
+          "src": "assets/layers/hijabs/colors/hijab-03-broken-white.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-broken-white.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "sand",
+          "name": "Sand",
+          "swatch": "#CFAD91",
+          "src": "assets/layers/hijabs/colors/hijab-03-sand.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-sand.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "mocca",
+          "name": "Mocca",
+          "swatch": "#A58670",
+          "src": "assets/layers/hijabs/colors/hijab-03-mocca.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-mocca.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "swatch": "#6C4C42",
+          "src": "assets/layers/hijabs/colors/hijab-03-espresso.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-espresso.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "hitam",
+          "name": "Hitam",
+          "swatch": "#242220",
+          "src": "assets/layers/hijabs/hijab-03-front.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-hitam.webp",
+          "kind": "photo",
+          "group": "netral"
+        },
+        {
+          "id": "dusty-pink",
+          "name": "Dusty Pink",
+          "swatch": "#D3A7A2",
+          "src": "assets/layers/hijabs/colors/hijab-03-dusty-pink.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-dusty-pink.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "dusty-mauve",
+          "name": "Dusty Mauve",
+          "swatch": "#B1928B",
+          "src": "assets/layers/hijabs/colors/hijab-03-dusty-mauve.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-dusty-mauve.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "swatch": "#B3A4C6",
+          "src": "assets/layers/hijabs/colors/hijab-03-lilac.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-lilac.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "swatch": "#A2AF97",
+          "src": "assets/layers/hijabs/colors/hijab-03-sage.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-sage.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "army",
+          "name": "Army",
+          "swatch": "#5C6147",
+          "src": "assets/layers/hijabs/colors/hijab-03-army.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-army.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "navy",
+          "name": "Navy",
+          "swatch": "#2A3449",
+          "src": "assets/layers/hijabs/colors/hijab-03-navy.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-navy.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "maroon",
+          "name": "Maroon",
+          "swatch": "#6A2834",
+          "src": "assets/layers/hijabs/colors/hijab-03-maroon.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-maroon.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "terakota",
+          "name": "Terakota",
+          "swatch": "#BF624E",
+          "src": "assets/layers/hijabs/colors/hijab-03-terakota.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-03-terakota.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        }
+      ],
+      "defaultColor": "hitam"
+    },
+    {
+      "id": "hijab-05",
+      "category": "hijab",
+      "name": "Hijab Instan Pendek",
+      "color": "Espresso",
+      "swatch": "#6C4C42",
+      "experimental": true,
+      "origin": "Eksperimen POC, bukan SKU HARIAKU. Gaya tidak menutupi baju: penutup leher pendek sampai tulang selangka.",
+      "thumbnail": "assets/thumbnails/colors/hijab-05-espresso.webp",
+      "layers": [
+        {
+          "src": "assets/layers/hijabs/hijab-05-front.webp",
+          "z": 50,
+          "part": "front"
+        }
+      ],
+      "magnificNode": "10_HIJAB_05",
+      "magnificCreation": "nVS5h73YQD",
+      "productUrl": null,
+      "status": "ready",
+      "colors": [
+        {
+          "id": "broken-white",
+          "name": "Broken White",
+          "swatch": "#E9E2D4",
+          "src": "assets/layers/hijabs/colors/hijab-05-broken-white.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-broken-white.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "sand",
+          "name": "Sand",
+          "swatch": "#CFAD91",
+          "src": "assets/layers/hijabs/colors/hijab-05-sand.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-sand.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "mocca",
+          "name": "Mocca",
+          "swatch": "#A58670",
+          "src": "assets/layers/hijabs/colors/hijab-05-mocca.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-mocca.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "swatch": "#6C4C42",
+          "src": "assets/layers/hijabs/hijab-05-front.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-espresso.webp",
+          "kind": "photo",
+          "group": "netral"
+        },
+        {
+          "id": "hitam",
+          "name": "Hitam",
+          "swatch": "#242220",
+          "src": "assets/layers/hijabs/colors/hijab-05-hitam.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-hitam.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "dusty-pink",
+          "name": "Dusty Pink",
+          "swatch": "#D3A7A2",
+          "src": "assets/layers/hijabs/colors/hijab-05-dusty-pink.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-dusty-pink.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "dusty-mauve",
+          "name": "Dusty Mauve",
+          "swatch": "#B1928B",
+          "src": "assets/layers/hijabs/colors/hijab-05-dusty-mauve.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-dusty-mauve.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "swatch": "#B3A4C6",
+          "src": "assets/layers/hijabs/colors/hijab-05-lilac.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-lilac.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "swatch": "#A2AF97",
+          "src": "assets/layers/hijabs/colors/hijab-05-sage.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-sage.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "army",
+          "name": "Army",
+          "swatch": "#5C6147",
+          "src": "assets/layers/hijabs/colors/hijab-05-army.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-army.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "navy",
+          "name": "Navy",
+          "swatch": "#2A3449",
+          "src": "assets/layers/hijabs/colors/hijab-05-navy.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-navy.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "maroon",
+          "name": "Maroon",
+          "swatch": "#6A2834",
+          "src": "assets/layers/hijabs/colors/hijab-05-maroon.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-maroon.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "terakota",
+          "name": "Terakota",
+          "swatch": "#BF624E",
+          "src": "assets/layers/hijabs/colors/hijab-05-terakota.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-05-terakota.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        }
+      ],
+      "defaultColor": "espresso"
+    },
+    {
+      "id": "hijab-06",
+      "category": "hijab",
+      "name": "Turban + Penutup Leher",
+      "color": "Terakota",
+      "swatch": "#BF624E",
+      "experimental": true,
+      "origin": "Eksperimen POC, bukan SKU HARIAKU. Gaya tidak menutupi baju: turban dengan penutup leher pendek.",
+      "thumbnail": "assets/thumbnails/colors/hijab-06-terakota.webp",
+      "layers": [
+        {
+          "src": "assets/layers/hijabs/hijab-06-front.webp",
+          "z": 50,
+          "part": "front"
+        }
+      ],
+      "magnificNode": "11_HIJAB_06",
+      "magnificCreation": "gOaeGu2SXO",
+      "productUrl": null,
+      "status": "ready",
+      "colors": [
+        {
+          "id": "broken-white",
+          "name": "Broken White",
+          "swatch": "#E9E2D4",
+          "src": "assets/layers/hijabs/colors/hijab-06-broken-white.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-broken-white.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "sand",
+          "name": "Sand",
+          "swatch": "#CFAD91",
+          "src": "assets/layers/hijabs/colors/hijab-06-sand.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-sand.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "mocca",
+          "name": "Mocca",
+          "swatch": "#A58670",
+          "src": "assets/layers/hijabs/colors/hijab-06-mocca.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-mocca.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "swatch": "#6C4C42",
+          "src": "assets/layers/hijabs/colors/hijab-06-espresso.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-espresso.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "hitam",
+          "name": "Hitam",
+          "swatch": "#242220",
+          "src": "assets/layers/hijabs/colors/hijab-06-hitam.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-hitam.webp",
+          "kind": "recolor",
+          "group": "netral"
+        },
+        {
+          "id": "dusty-pink",
+          "name": "Dusty Pink",
+          "swatch": "#D3A7A2",
+          "src": "assets/layers/hijabs/colors/hijab-06-dusty-pink.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-dusty-pink.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "dusty-mauve",
+          "name": "Dusty Mauve",
+          "swatch": "#B1928B",
+          "src": "assets/layers/hijabs/colors/hijab-06-dusty-mauve.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-dusty-mauve.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "swatch": "#B3A4C6",
+          "src": "assets/layers/hijabs/colors/hijab-06-lilac.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-lilac.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "swatch": "#A2AF97",
+          "src": "assets/layers/hijabs/colors/hijab-06-sage.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-sage.webp",
+          "kind": "recolor",
+          "group": "pastel"
+        },
+        {
+          "id": "army",
+          "name": "Army",
+          "swatch": "#5C6147",
+          "src": "assets/layers/hijabs/colors/hijab-06-army.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-army.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "navy",
+          "name": "Navy",
+          "swatch": "#2A3449",
+          "src": "assets/layers/hijabs/colors/hijab-06-navy.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-navy.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "maroon",
+          "name": "Maroon",
+          "swatch": "#6A2834",
+          "src": "assets/layers/hijabs/colors/hijab-06-maroon.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-maroon.webp",
+          "kind": "recolor",
+          "group": "tegas"
+        },
+        {
+          "id": "terakota",
+          "name": "Terakota",
+          "swatch": "#BF624E",
+          "src": "assets/layers/hijabs/hijab-06-front.webp",
+          "thumbnail": "assets/thumbnails/colors/hijab-06-terakota.webp",
+          "kind": "photo",
+          "group": "tegas"
+        }
+      ],
+      "defaultColor": "terakota"
+    },
+    {
+      "id": "top-01",
+      "category": "top",
+      "name": "Atasan Kemeja Velvet Bludru Premium",
+      "short": "Velvet Bludru",
+      "color": "Teal",
+      "swatch": "#1F5F73",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-01-teal.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/top-01.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "04_TOP_01",
+      "magnificCreation": "w4EDlxh7EI",
+      "productUrl": "https://shopee.co.id/Atasan-Kemeja-Velvet-Bludru-Premium-i.1266545926.26341335796",
+      "status": "ready",
+      "defaultColor": "teal",
+      "colors": [
+        {
+          "id": "teal",
+          "name": "Teal",
+          "swatch": "#1F5F73",
+          "src": "assets/layers/tops/top-01.webp",
+          "thumbnail": "assets/thumbnails/tops/top-01-teal.webp",
+          "kind": "photo",
+          "magnificNode": "04_TOP_01",
+          "magnificCreation": "w4EDlxh7EI"
+        },
+        {
+          "id": "navy",
+          "name": "Navy",
+          "swatch": "#1F2746",
+          "src": "assets/layers/tops/colors/top-01-navy.webp",
+          "thumbnail": "assets/thumbnails/tops/top-01-navy.webp",
+          "kind": "photo",
+          "magnificNode": "12_TOP_03",
+          "magnificCreation": "P3qhFN242C"
+        },
+        {
+          "id": "dusty-pink",
+          "name": "Dusty Pink",
+          "swatch": "#BC8181",
+          "src": "assets/layers/tops/colors/top-01-dusty-pink.webp",
+          "thumbnail": "assets/thumbnails/tops/top-01-dusty-pink.webp",
+          "kind": "photo",
+          "magnificNode": "13_TOP_04",
+          "magnificCreation": "LwmDIYBswO"
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "swatch": "#464142",
+          "src": "assets/layers/tops/colors/top-01-charcoal.webp",
+          "thumbnail": "assets/thumbnails/tops/top-01-charcoal.webp",
+          "kind": "photo",
+          "magnificNode": "14_TOP_05 v2",
+          "magnificCreation": "Cqc3M0fEEy"
+        }
+      ]
+    },
+    {
+      "id": "top-02",
+      "category": "top",
+      "name": "Eyelet Cotton Shirt",
+      "short": "Eyelet Cotton",
+      "color": "Dusty Pink",
+      "swatch": "#E2A9A3",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-02-dusty-pink.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/top-02.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "05_TOP_02",
+      "magnificCreation": "xSInKqrjfW",
+      "productUrl": "https://shopee.co.id/Eyelet-Cotton-Shirt-i.1266545926.48516988683",
+      "status": "ready",
+      "defaultColor": "dusty-pink",
+      "colors": [
+        {
+          "id": "dusty-pink",
+          "name": "Dusty Pink",
+          "swatch": "#E2A9A3",
+          "src": "assets/layers/tops/top-02.webp",
+          "thumbnail": "assets/thumbnails/tops/top-02-dusty-pink.webp",
+          "kind": "photo",
+          "magnificNode": "05_TOP_02",
+          "magnificCreation": "xSInKqrjfW"
+        },
+        {
+          "id": "cream",
+          "name": "Cream",
+          "swatch": "#E4D6C4",
+          "src": "assets/layers/tops/colors/top-02-cream.webp",
+          "thumbnail": "assets/thumbnails/tops/top-02-cream.webp",
+          "kind": "photo",
+          "magnificNode": "18_TOP_09",
+          "magnificCreation": "3zruwYIREY"
+        }
+      ]
+    },
+    {
+      "id": "top-03",
+      "category": "top",
+      "name": "Love Button Cardigan",
+      "short": "Love Button Cardigan",
+      "color": "Misty Blue",
+      "swatch": "#BFC4C8",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-03-misty-blue.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-03-misty-blue.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "15_TOP_06",
+      "magnificCreation": "gOadbU7SXO",
+      "productUrl": "https://shopee.co.id/Love-Button-Cardigan-i.1266545926.51566980346",
+      "status": "ready",
+      "defaultColor": "misty-blue",
+      "colors": [
+        {
+          "id": "misty-blue",
+          "name": "Misty Blue",
+          "swatch": "#BFC4C8",
+          "src": "assets/layers/tops/colors/top-03-misty-blue.webp",
+          "thumbnail": "assets/thumbnails/tops/top-03-misty-blue.webp",
+          "kind": "photo",
+          "magnificNode": "15_TOP_06",
+          "magnificCreation": "gOadbU7SXO"
+        },
+        {
+          "id": "cream",
+          "name": "Cream",
+          "swatch": "#EFE5D3",
+          "src": "assets/layers/tops/colors/top-03-cream.webp",
+          "thumbnail": "assets/thumbnails/tops/top-03-cream.webp",
+          "kind": "photo",
+          "magnificNode": "16_TOP_07",
+          "magnificCreation": "N2KfgZv6D9"
+        },
+        {
+          "id": "latte",
+          "name": "Latte",
+          "swatch": "#CDBBA4",
+          "src": "assets/layers/tops/colors/top-03-latte.webp",
+          "thumbnail": "assets/thumbnails/tops/top-03-latte.webp",
+          "kind": "photo",
+          "magnificNode": "17_TOP_08",
+          "magnificCreation": "If2yTCBtvE"
+        }
+      ]
+    },
+    {
+      "id": "top-04",
+      "category": "top",
+      "name": "Atasan Kemeja Babydoll Evening",
+      "short": "Babydoll Evening",
+      "color": "Hitam",
+      "swatch": "#232021",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-04-hitam.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-04-hitam.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "19_TOP_10",
+      "magnificCreation": "eINSzvMdqL",
+      "productUrl": "https://shopee.co.id/Atasan-Kemeja-Babydoll-Evening-i.1266545926.29390220296",
+      "status": "ready",
+      "defaultColor": "hitam"
+    },
+    {
+      "id": "top-05",
+      "category": "top",
+      "name": "Atasan Kemeja Sailor Korea Bordir",
+      "short": "Sailor Bordir",
+      "color": "Putih Navy",
+      "swatch": "#F4F2EE",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-05-putih-navy.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-05-putih-navy.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "20_TOP_11",
+      "magnificCreation": "xSIVuObjfW",
+      "productUrl": "https://shopee.co.id/Atasan-Kemeja-Sailor-Korea-Bordir-i.1266545926.29990220401",
+      "status": "ready",
+      "defaultColor": "putih-navy",
+      "colors": [
+        {
+          "id": "putih-navy",
+          "name": "Putih Navy",
+          "swatch": "#F4F2EE",
+          "src": "assets/layers/tops/colors/top-05-putih-navy.webp",
+          "thumbnail": "assets/thumbnails/tops/top-05-putih-navy.webp",
+          "kind": "photo",
+          "magnificNode": "20_TOP_11",
+          "magnificCreation": "xSIVuObjfW"
+        },
+        {
+          "id": "pink",
+          "name": "Pink",
+          "swatch": "#F4B5B1",
+          "src": "assets/layers/tops/colors/top-05-pink.webp",
+          "thumbnail": "assets/thumbnails/tops/top-05-pink.webp",
+          "kind": "photo",
+          "magnificNode": "21_TOP_12",
+          "magnificCreation": "iG1EUTd3uK"
+        },
+        {
+          "id": "biru-muda",
+          "name": "Biru Muda",
+          "swatch": "#CDD3DA",
+          "src": "assets/layers/tops/colors/top-05-biru-muda.webp",
+          "thumbnail": "assets/thumbnails/tops/top-05-biru-muda.webp",
+          "kind": "photo",
+          "magnificNode": "22_TOP_13",
+          "magnificCreation": "eINSzCedqL"
+        },
+        {
+          "id": "beige",
+          "name": "Beige",
+          "swatch": "#E2D1C1",
+          "src": "assets/layers/tops/colors/top-05-beige.webp",
+          "thumbnail": "assets/thumbnails/tops/top-05-beige.webp",
+          "kind": "photo",
+          "magnificNode": "23_TOP_14",
+          "magnificCreation": "yiHmjOWPW9"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "swatch": "#C9C4AC",
+          "src": "assets/layers/tops/colors/top-05-sage.webp",
+          "thumbnail": "assets/thumbnails/tops/top-05-sage.webp",
+          "kind": "photo",
+          "magnificNode": "24_TOP_15",
+          "magnificCreation": "3zruJiTREY"
+        }
+      ]
+    },
+    {
+      "id": "top-06",
+      "category": "top",
+      "name": "Gold Button Cardigan Knit Premium",
+      "short": "Gold Button Cardigan",
+      "color": "Hitam",
+      "swatch": "#1D1B1B",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-06-hitam.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-06-hitam.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "25_TOP_16",
+      "magnificCreation": "JNQILL1Oq4",
+      "productUrl": "https://shopee.co.id/Gold-Button-Cardigan-Knit-Premium-i.1266545926.49068523543",
+      "status": "ready",
+      "defaultColor": "hitam",
+      "colors": [
+        {
+          "id": "hitam",
+          "name": "Hitam",
+          "swatch": "#1D1B1B",
+          "src": "assets/layers/tops/colors/top-06-hitam.webp",
+          "thumbnail": "assets/thumbnails/tops/top-06-hitam.webp",
+          "kind": "photo",
+          "magnificNode": "25_TOP_16",
+          "magnificCreation": "JNQILL1Oq4"
+        },
+        {
+          "id": "pink",
+          "name": "Pink",
+          "swatch": "#E9B9AE",
+          "src": "assets/layers/tops/colors/top-06-pink.webp",
+          "thumbnail": "assets/thumbnails/tops/top-06-pink.webp",
+          "kind": "photo",
+          "magnificNode": "26_TOP_17",
+          "magnificCreation": "KLXWuIXkqp"
+        }
+      ]
+    },
+    {
+      "id": "top-07",
+      "category": "top",
+      "name": "Kemeja Denim Soft Jeans Bordir",
+      "short": "Denim Bordir",
+      "color": "Light Wash",
+      "swatch": "#8FB0D6",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-07-light-wash.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-07-light-wash.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "27_TOP_18",
+      "magnificCreation": "xSIVbHSjfW",
+      "productUrl": "https://shopee.co.id/hariakustudio",
+      "status": "ready",
+      "defaultColor": "light-wash"
+    },
+    {
+      "id": "top-08",
+      "category": "top",
+      "name": "Kemeja Atasan Daisy Kancing Pita",
+      "short": "Daisy Kancing Pita",
+      "color": "Putih",
+      "swatch": "#F3F1EA",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-08-putih.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-08-putih.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "28_TOP_19",
+      "magnificCreation": "6AkCP3hiJO",
+      "productUrl": "https://shopee.co.id/Kemeja-atasan-Daisy-kancing-pita-i.1266545926.44314156021",
+      "status": "ready",
+      "defaultColor": "putih",
+      "colors": [
+        {
+          "id": "putih",
+          "name": "Putih",
+          "swatch": "#F3F1EA",
+          "src": "assets/layers/tops/colors/top-08-putih.webp",
+          "thumbnail": "assets/thumbnails/tops/top-08-putih.webp",
+          "kind": "photo",
+          "magnificNode": "28_TOP_19",
+          "magnificCreation": "6AkCP3hiJO"
+        },
+        {
+          "id": "biru-muda",
+          "name": "Biru Muda",
+          "swatch": "#C9D4E2",
+          "src": "assets/layers/tops/colors/top-08-biru-muda.webp",
+          "thumbnail": "assets/thumbnails/tops/top-08-biru-muda.webp",
+          "kind": "photo",
+          "magnificNode": "29_TOP_20",
+          "magnificCreation": "u5TZf6fQLD"
+        },
+        {
+          "id": "pink",
+          "name": "Pink",
+          "swatch": "#EBCFCB",
+          "src": "assets/layers/tops/colors/top-08-pink.webp",
+          "thumbnail": "assets/thumbnails/tops/top-08-pink.webp",
+          "kind": "photo",
+          "magnificNode": "30_TOP_21",
+          "magnificCreation": "0eJxWzvTfW"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "swatch": "#AFB48F",
+          "src": "assets/layers/tops/colors/top-08-sage.webp",
+          "thumbnail": "assets/thumbnails/tops/top-08-sage.webp",
+          "kind": "photo",
+          "magnificNode": "31_TOP_22",
+          "magnificCreation": "4Rbvlry9Aa"
+        }
+      ]
+    },
+    {
+      "id": "top-09",
+      "category": "top",
+      "name": "Tunik Bunga MaeBae",
+      "short": "Tunik MaeBae",
+      "color": "Champagne",
+      "swatch": "#E9D6C4",
+      "experimental": false,
+      "origin": "SKU asli HARIAKU. Dikenakan pada master v3 lewat Magnific (Nano Banana Pro, referensi foto produk Shopee); layer dipotong lokal dengan tools/extract_tops.py (top-01 Teal dan top-02 Dusty Pink: tools/extract_layers.py).",
+      "thumbnail": "assets/thumbnails/tops/top-09-champagne.webp",
+      "layers": [
+        {
+          "src": "assets/layers/tops/colors/top-09-champagne.webp",
+          "z": 40,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "32_TOP_23",
+      "magnificCreation": "Eb0RERVuuO",
+      "productUrl": "https://shopee.co.id/Tunik-Bunga-MaeBae-i.1266545926.44470340892",
+      "status": "ready",
+      "defaultColor": "champagne"
+    },
+    {
+      "id": "bottom-01",
+      "category": "bottom",
+      "name": "Celana Wide-leg",
+      "color": "Ecru",
+      "swatch": "#E9DFCC",
+      "experimental": true,
+      "origin": "Eksperimen POC, bukan SKU HARIAKU (belum ada produk bawahan di katalog Shopee).",
+      "thumbnail": "assets/thumbnails/bottom-01.webp",
+      "layers": [
+        {
+          "src": "assets/layers/bottoms/bottom-01.webp",
+          "z": 30,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "06_BOTTOM_01",
+      "productUrl": null,
+      "status": "ready",
+      "magnificCreation": "UPCMl6Zwny"
+    },
+    {
+      "id": "bottom-02",
+      "category": "bottom",
+      "name": "Rok A-line Maxi",
+      "color": "Taupe",
+      "swatch": "#9C8878",
+      "experimental": true,
+      "origin": "Eksperimen POC, siluet berbeda dari bottom-01 (rok vs celana).",
+      "thumbnail": "assets/thumbnails/bottom-02.webp",
+      "layers": [
+        {
+          "src": "assets/layers/bottoms/bottom-02.webp",
+          "z": 30,
+          "part": "full"
+        }
+      ],
+      "magnificNode": "07_BOTTOM_02",
+      "productUrl": null,
+      "status": "ready",
+      "magnificCreation": "xSInkONjfW"
+    }
+  ],
+  "overrides": [],
+  "colorNote": "Warna kerudung selain warna foto asli dibuat dengan recolor lokal (tools/recolor_hijab.py, data/recolor.json). Tanpa generate, tanpa kredit. Warna atasan adalah foto generate per warna (bukan recolor), satu layer per warna di assets/layers/tops/colors/.",
+  "colorGroups": [
+    {
+      "id": "netral",
+      "name": "Netral"
+    },
+    {
+      "id": "pastel",
+      "name": "Pastel"
+    },
+    {
+      "id": "tegas",
+      "name": "Tegas"
+    }
+  ]
+}

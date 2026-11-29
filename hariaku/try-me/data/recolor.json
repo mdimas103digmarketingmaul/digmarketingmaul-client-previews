@@ -1,0 +1,207 @@
+{
+  "note": "Input for tools/recolor_hijab.py. hex = how the fabric looks in this studio light (median of the fabric), not a dye code. Colours with 'calibrated' were measured from a real Magnific photo of that colour; the rest are estimates until the client sends real fabric swatches.",
+  "skinSeed": "assets/layers/hijabs/hijab-03-front.webp",
+  "thumbnail": {
+    "base": "assets/stage/base-model.webp",
+    "under": [
+      "assets/layers/bottoms/bottom-01.webp",
+      "assets/layers/tops/top-01.webp"
+    ],
+    "box": [
+      473,
+      110,
+      893,
+      670
+    ]
+  },
+  "palette": [
+    {
+      "id": "broken-white",
+      "name": "Broken White",
+      "hex": "#E9E2D4",
+      "group": "netral"
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "hex": "#CFAD91",
+      "calibrated": "median kain di foto asli hijab-01",
+      "group": "netral"
+    },
+    {
+      "id": "mocca",
+      "name": "Mocca",
+      "hex": "#A58670",
+      "group": "netral"
+    },
+    {
+      "id": "dusty-pink",
+      "name": "Dusty Pink",
+      "hex": "#D3A7A2",
+      "group": "pastel"
+    },
+    {
+      "id": "dusty-mauve",
+      "name": "Dusty Mauve",
+      "hex": "#B1928B",
+      "calibrated": "median kain di foto asli hijab-02",
+      "group": "pastel"
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "hex": "#B3A4C6",
+      "group": "pastel"
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "hex": "#A2AF97",
+      "group": "pastel"
+    },
+    {
+      "id": "army",
+      "name": "Army",
+      "hex": "#5C6147",
+      "sheen": 0.25,
+      "group": "tegas"
+    },
+    {
+      "id": "navy",
+      "name": "Navy",
+      "hex": "#2A3449",
+      "sheen": 0.35,
+      "group": "tegas"
+    },
+    {
+      "id": "maroon",
+      "name": "Maroon",
+      "hex": "#6A2834",
+      "sheen": 0.3,
+      "group": "tegas"
+    },
+    {
+      "id": "terakota",
+      "name": "Terakota",
+      "hex": "#BF624E",
+      "calibrated": "median kain di foto asli hijab-06",
+      "group": "tegas"
+    },
+    {
+      "id": "espresso",
+      "name": "Espresso",
+      "hex": "#6C4C42",
+      "sheen": 0.3,
+      "calibrated": "median kain di foto asli hijab-05",
+      "group": "netral"
+    },
+    {
+      "id": "hitam",
+      "name": "Hitam",
+      "hex": "#242220",
+      "sheen": 0.45,
+      "calibrated": "median kain di foto asli hijab-03",
+      "group": "netral"
+    }
+  ],
+  "styles": [
+    {
+      "id": "hijab-01",
+      "source": "assets/layers/hijabs/hijab-01-front.webp",
+      "sourceColor": "sand",
+      "sourceColorName": "Sand",
+      "colors": [
+        "sand",
+        "broken-white",
+        "mocca",
+        "dusty-pink",
+        "dusty-mauve",
+        "lilac",
+        "sage",
+        "army",
+        "navy",
+        "maroon",
+        "terakota",
+        "espresso",
+        "hitam"
+      ]
+    },
+    {
+      "id": "hijab-03",
+      "source": "assets/layers/hijabs/hijab-03-front.webp",
+      "sourceColor": "hitam",
+      "sourceColorName": "Hitam",
+      "colors": [
+        "hitam",
+        "broken-white",
+        "sand",
+        "mocca",
+        "dusty-pink",
+        "dusty-mauve",
+        "lilac",
+        "sage",
+        "army",
+        "navy",
+        "maroon",
+        "terakota",
+        "espresso"
+      ]
+    },
+    {
+      "id": "hijab-05",
+      "source": "assets/layers/hijabs/hijab-05-front.webp",
+      "sourceColor": "espresso",
+      "sourceColorName": "Espresso",
+      "colors": [
+        "espresso",
+        "broken-white",
+        "sand",
+        "mocca",
+        "dusty-pink",
+        "dusty-mauve",
+        "lilac",
+        "sage",
+        "army",
+        "navy",
+        "maroon",
+        "terakota",
+        "hitam"
+      ]
+    },
+    {
+      "id": "hijab-06",
+      "source": "assets/layers/hijabs/hijab-06-front.webp",
+      "sourceColor": "terakota",
+      "sourceColorName": "Terakota",
+      "colors": [
+        "terakota",
+        "broken-white",
+        "sand",
+        "mocca",
+        "dusty-pink",
+        "dusty-mauve",
+        "lilac",
+        "sage",
+        "army",
+        "navy",
+        "maroon",
+        "espresso",
+        "hitam"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "netral",
+      "name": "Netral"
+    },
+    {
+      "id": "pastel",
+      "name": "Pastel"
+    },
+    {
+      "id": "tegas",
+      "name": "Tegas"
+    }
+  ]
+}

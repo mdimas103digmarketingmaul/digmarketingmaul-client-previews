@@ -47,44 +47,217 @@ HK.ready(function () {
   // ——— 1 · hero: metamorphosis ———
   var meta = HKMeta.mount(document.querySelector('[data-room]'));
 
-  // ——— 2 · closet + Try Me ———
+  // ——— 2 · closet + Try Me: a boutique rail of clean garments ———
   var tryEl = document.querySelector('[data-tryon]');
   var tryon = HKTryOn.mount(tryEl, { picker: false, reveal: 'arch' });
-  var rack = document.querySelector('[data-rack]');
-  var items = HK.products.filter(function (p) { return p.tryOn; });
-  var hangerSvg = '<svg class="hanger__hook" viewBox="0 0 64 34" aria-hidden="true"><path d="M32 14V10.5a4.5 4.5 0 1 0-4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M32 14 5 30.5h54L32 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  rack.innerHTML = items.map(function (p) {
-    var c = HK.color(p, p.tryOn);
-    return '<li class="hanger" data-slug="' + p.slug + '">' +
-      '<button type="button" class="hanger__btn" aria-pressed="false" aria-label="Pakaikan ' + p.name + '">' + hangerSvg +
-        '<span class="hanger__cloth"><img src="' + A(c.img) + '" alt="" loading="lazy" draggable="false"></span>' +
-        '<span class="hanger__tag"><b>' + (p.short || p.name) + '</b><span>' + c.label + '</span></span>' +
+  var rail = document.querySelector('[data-rail]');
+  var rack = rail.querySelector('[data-rack]');
+  var cap = rail.querySelector('[data-rail-cap]');
+  // every colour of every product that has a Try Me look, the try-on colour first in each group
+  var GARMENTS = [];
+  HK.products.filter(function (p) { return p.tryOn; }).forEach(function (p) {
+    p.colors.filter(function (c) { return c.cut; })
+      .sort(function (a, b) { return (b.id === p.tryOn) - (a.id === p.tryOn); })
+      .forEach(function (c) { GARMENTS.push({ p: p, c: c }); });
+  });
+  var hookSvg = '<svg class="g__hook" viewBox="0 0 34 56" aria-hidden="true"><path d="M17 56V22c0-4 7-6 7-12a7 7 0 0 0-14 0c0 1.6.6 2.8 1.6 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  rack.innerHTML = GARMENTS.map(function (g, i) {
+    var name = g.p.short || g.p.name;
+    return '<li class="g" style="--i:' + i + '">' +
+      '<button type="button" class="g__btn" aria-pressed="false" aria-label="Pakaikan ' + name + ', ' + g.c.label + '">' +
+        '<span class="g__swing">' + hookSvg + '<img class="g__img" src="' + A(g.c.cut) + '" alt="" draggable="false"></span>' +
       '</button></li>';
   }).join('');
-  var hangers = [].slice.call(rack.querySelectorAll('.hanger'));
-  function markActive(slug) {
-    hangers.forEach(function (h) {
-      var on = h.dataset.slug === slug;
-      h.classList.toggle('is-on', on);
-      h.querySelector('button').setAttribute('aria-pressed', on);
-    });
+  var G = [].slice.call(rack.querySelectorAll('.g'));
+  var active = -1, hot = -1;
+  function indexOf(slug, color) {
+    for (var i = 0; i < GARMENTS.length; i++) if (GARMENTS[i].p.slug === slug && GARMENTS[i].c.id === color) return i;
+    for (i = 0; i < GARMENTS.length; i++) if (GARMENTS[i].p.slug === slug) return i;
+    return 0;
   }
-  markActive(tryon.state.product);
-  var swing = pendulums(hangers, 38, 3.2);
-  swing.follow(rack, '.hanger', 2.4);
-  swing.onView(rack, function () { swing.wave(26, 90); });
-  rack.addEventListener('click', function (e) {
-    var h = e.target.closest('.hanger');
-    if (!h) return;
-    swing.kick(hangers.indexOf(h), 60);
-    markActive(h.dataset.slug);
-    tryon.setProduct(h.dataset.slug);
+  function markActive(i) {
+    active = i;
+    G.forEach(function (li, k) {
+      li.classList.toggle('is-on', k === i);
+      li.querySelector('button').setAttribute('aria-pressed', k === i);
+    });
+    paintCap();
+  }
+
+  // the caption: follows the garment under the cursor, otherwise rests under the one on the model
+  var capIdx = -1, capY = 0;
+  function measureCap() {
+    var top = rail.getBoundingClientRect().top, bottom = 0;
+    G.forEach(function (li) { bottom = Math.max(bottom, li.querySelector('.g__img').getBoundingClientRect().bottom); });
+    capY = Math.max(0, bottom - top) + 12;
+  }
+  function paintCap() {
+    var i = hot > -1 ? hot : active;
+    if (i < 0) return;
+    if (i !== capIdx) {
+      capIdx = i;
+      var g = GARMENTS[i];
+      cap.querySelector('b').textContent = g.p.short || g.p.name;
+      cap.querySelector('em').textContent = g.c.label;
+      cap.querySelector('i').style.setProperty('--c', g.c.hex);
+    }
+    cap.classList.toggle('is-peek', i !== active);
+    // layout offsets, not rects: the entrance slide must not drag the caption along
+    var li = G[i];
+    cap.style.setProperty('--cx', (li.offsetLeft + li.offsetWidth / 2 - rack.scrollLeft + cur[i].dx).toFixed(1) + 'px');
+    cap.style.setProperty('--cy', capY.toFixed(1) + 'px');
+  }
+
+  // hover parts the rack around the cursor (a dock-like spread) and lifts the garment under it
+  var cur = G.map(function () { return { dx: 0, s: 1 }; }), tgt = G.map(function () { return { dx: 0, s: 1 }; });
+  var px = null, spreadOn = false, lastT = 0;
+  function targets() {
+    var cs = G.map(function (li) { var r = li.getBoundingClientRect(); return r.left + r.width / 2; });
+    var step = cs.length > 1 ? Math.abs(cs[1] - cs[0]) : 100;
+    var best = -1, bestD = 1e9;
+    G.forEach(function (li, i) {
+      if (px == null) { tgt[i].dx = 0; tgt[i].s = 1; return; }
+      var d = (cs[i] - px) / step;
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      if (narrow()) { tgt[i].dx = 0; tgt[i].s = 1 + .07 * Math.exp(-d * d * 2); return; }
+      tgt[i].dx = step * .46 * Math.tanh(d * .95);
+      tgt[i].s = 1 + .15 * Math.exp(-d * d * 1.4);
+    });
+    var h = px == null ? -1 : (narrow() || bestD < .75 ? best : -1);
+    if (h !== hot) {
+      if (hot > -1) G[hot].classList.remove('is-hot');
+      hot = h;
+      if (hot > -1) G[hot].classList.add('is-hot');
+    }
+    if (!spreadOn) { spreadOn = true; lastT = performance.now(); requestAnimationFrame(spread); }
+  }
+  function spread(now) {
+    var dt = Math.min(.05, (now - lastT) / 1000), k = reduced ? 1 : 1 - Math.exp(-dt * 11), busy = false;
+    lastT = now;
+    G.forEach(function (li, i) {
+      var c = cur[i], t = tgt[i];
+      c.dx += (t.dx - c.dx) * k; c.s += (t.s - c.s) * k;
+      if (Math.abs(t.dx - c.dx) > .2 || Math.abs(t.s - c.s) > .001) busy = true;
+      li.style.setProperty('--dx', c.dx.toFixed(2) + 'px');
+      li.style.setProperty('--s', c.s.toFixed(4));
+    });
+    paintCap();
+    if (busy) requestAnimationFrame(spread); else spreadOn = false;
+  }
+  rack.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !drag) { px = e.clientX; targets(); } });
+  rack.addEventListener('pointerleave', function () { if (!narrow()) { px = null; targets(); } });
+  rack.addEventListener('focusin', function (e) {
+    var li = e.target.closest('.g');
+    if (li && !narrow()) { var r = li.getBoundingClientRect(); px = r.left + r.width / 2; targets(); }
+  });
+  rack.addEventListener('focusout', function () { if (!narrow()) { px = null; targets(); } });
+
+  // phones: the rail scrolls under a fixed rod; the garment in the middle is the one in focus
+  function centreFocus() {
+    if (!narrow()) { paintCap(); return; }
+    var r = rack.getBoundingClientRect();
+    px = r.left + r.width / 2; targets();
+  }
+  rack.addEventListener('scroll', centreFocus, { passive: true });
+
+  // narrow desktops: drag the rail sideways with the mouse
+  var drag = null, dragged = false;
+  rack.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || !rail.classList.contains('is-scroll')) return;
+    drag = { x: e.clientX, s: rack.scrollLeft, moved: false };
+  });
+  addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; rail.classList.add('is-grabbing'); px = null; targets(); }
+    if (drag.moved) rack.scrollLeft = drag.s - dx;
+  });
+  addEventListener('pointerup', function () {
+    if (!drag) return;
+    dragged = drag.moved; drag = null;
+    rail.classList.remove('is-grabbing');
+    setTimeout(function () { dragged = false; }, 0);
+  });
+
+  function fit() {
+    // measured from layout offsets: the entrance transform must not count as overflow
+    rail.classList.remove('is-scroll');
+    var cs = getComputedStyle(rack), first = G[0], last = G[G.length - 1];
+    var need = last.offsetLeft + last.offsetWidth - first.offsetLeft;
+    var room = rack.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    rail.classList.toggle('is-scroll', narrow() || need > room + 1);
+    measureCap();
+    if (narrow()) centreFocus(); else paintCap();
+  }
+  function centreOn(i, smooth) {
+    if (!rail.classList.contains('is-scroll')) return;
+    var li = G[i], left = li.offsetLeft + li.offsetWidth / 2 - rack.clientWidth / 2;
+    rack.scrollTo({ left: left, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }
+
+  var swing = pendulums(G, 38, 3.2);
+  swing.follow(rack, '.g', 2.2);
+  swing.onView(rail, function () {
+    rail.classList.add('is-in');
+    setTimeout(function () { swing.wave(30, 70); }, 700);
+  }, .25);
+
+  // take the garment off its hanger and carry it to the model (follows the frame while the page scrolls)
+  function carry(i) {
+    var li = G[i], img = li.querySelector('.g__img'), frame = tryEl.querySelector('.to__frame');
+    var r0 = img.getBoundingClientRect();
+    var c = img.cloneNode();
+    c.className = 'g-fly';
+    c.style.width = r0.width + 'px';
+    document.body.appendChild(c);
+    li.classList.add('is-taken');
+    var t0 = performance.now(), D = 1150;
+    function step(now) {
+      var t = clamp((now - t0) / D, 0, 1), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var r1 = frame.getBoundingClientRect();
+      var sc = (r1.width * .46) / r0.width;
+      var x1 = r1.left + r1.width / 2 - r0.width * sc / 2, y1 = r1.top + r1.height * .2;
+      var x = r0.left + (x1 - r0.left) * e, y = r0.top + (y1 - r0.top) * e - Math.sin(Math.PI * e) * 70;
+      var s = 1 + (sc - 1) * e;
+      c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (Math.sin(Math.PI * e) * -6).toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
+      c.style.opacity = t < .72 ? 1 : (1 - (t - .72) / .28).toFixed(3);
+      if (t < 1) requestAnimationFrame(step);
+      else { c.remove(); setTimeout(function () { li.classList.remove('is-taken'); }, 350); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function select(i) {
+    var g = GARMENTS[i];
+    swing.kick(i, 70);
+    markActive(i);
+    if (!reduced) carry(i);
+    tryon.setProduct(g.p.slug, g.c.id);
     var r = tryEl.querySelector('.to__frame').getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) {
       var y = r.top + scrollY - 100;
       if (HK.lenis) HK.lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
     }
+  }
+  rack.addEventListener('click', function (e) {
+    var li = e.target.closest('.g');
+    if (!li || dragged) return;
+    var i = G.indexOf(li);
+    if (narrow() && i !== hot) { centreOn(i, true); return; } // a tap on a side garment brings it to the middle first
+    select(i);
   });
+  // colour picked inside the Try Me panel → the rail follows
+  tryEl.addEventListener('hk:tryon:match', function (e) {
+    var i = indexOf(e.detail.product, e.detail.color);
+    if (i !== active) { markActive(i); centreOn(i, true); }
+  });
+
+  markActive(indexOf(tryon.state.product, tryon.state.color));
+  fit();
+  centreOn(active, false);
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  G.forEach(function (li) { li.querySelector('img').addEventListener('load', measureCap); });
 
   // the butterfly's first stop after the hero is the compare handle: it lands there as soon as the
   // frame peeks into view (focus .9) and stays while the frame is on screen (hold)

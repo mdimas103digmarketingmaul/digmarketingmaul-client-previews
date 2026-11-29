@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Try Me · Mix &amp; Match pada model (POC) — HARIAKU</title>
+  <meta name="description" content="Eksperimen HARIAKU: padukan kerudung, atasan, dan bawahan pada satu model tetap, dari foto berlapis.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F9F6F0">
+  <link rel="icon" href="../shared/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../shared/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../shared/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tm">
+  <a class="sr tm-skip" href="#pilih">Lewati ke pilihan pakaian</a>
+
+  <header class="tm-bar">
+    <a class="tm-bar__back" href="../option-04/#lemari"><span aria-hidden="true">←</span> Kembali ke HARIAKU</a>
+    <a class="tm-bar__brand" href="../option-04/" aria-label="HARIAKU"><span data-mark="wordmark" data-label="HARIAKU"></span></a>
+    <a class="tm-bar__shop" href="https://shopee.co.id/hariakustudio" target="_blank" rel="noopener"><span class="tm-bar__shop-long">Belanja di Shopee</span><span class="tm-bar__shop-short">Shopee</span></a>
+  </header>
+
+  <main class="fit" id="fit">
+    <!-- Stage: one fixed 2:3 canvas; every layer is a full-canvas image stacked by z-index -->
+    <section class="fit__room" aria-label="Ruang pas">
+      <div class="fit__stage" data-stage role="group" tabindex="0" aria-roledescription="foto yang bisa diperbesar"
+           aria-label="Foto model. Klik atau ketuk untuk memperbesar, seret untuk menggeser. Tombol plus, minus, nol, dan panah juga bisa dipakai.">
+        <div class="fit__view" data-view role="img" aria-label="Model belum tersedia">
+          <div class="fit__layers" data-layers></div>
+        </div>
+        <div class="fit__zoom" data-zoom hidden>
+          <button type="button" data-zoom-out aria-label="Perkecil">−</button>
+          <output data-zoom-level aria-live="polite">100%</output>
+          <button type="button" data-zoom-in aria-label="Perbesar">+</button>
+          <button type="button" data-zoom-fit class="fit__zoom-text" aria-label="Kembali ke ukuran pas">Pas</button>
+          <button type="button" data-zoom-full class="fit__zoom-text" aria-label="Layar penuh">⤢</button>
+        </div>
+        <p class="fit__hint" data-zoom-hint hidden>Klik atau ketuk foto untuk zoom</p>
+        <div class="fit__empty" data-empty hidden>
+          <p class="eyebrow">Menunggu aset foto</p>
+          <p class="fit__empty-title">Foto model belum disetujui</p>
+          <p class="fit__empty-text">Panggung ini hanya menampilkan foto asli yang sudah dilayer. Tidak ada gambar pengganti.</p>
+          <ul class="fit__empty-list" data-missing></ul>
+        </div>
+        <p class="fit__flag" data-flag hidden></p>
+      </div>
+      <p class="fit__note">Simulasi visual pada satu model tetap. Bukan jaminan ukuran, jatuh bahan, atau tampilan di tubuhmu.</p>
+    </section>
+
+    <section class="fit__panel" id="pilih" aria-labelledby="fit-title">
+      <div class="fit__intro">
+        <p class="eyebrow">Try Me · Eksperimen</p>
+        <h1 class="display" id="fit-title">Mix &amp; Match <em>pada model</em></h1>
+        <p>Pilih model kerudung, atasan, dan bawahan. Yang lain tetap di tempatnya. Kerudung dan atasan tersedia dalam beberapa warna.</p>
+      </div>
+
+      <div class="fit__tabs" role="tablist" aria-label="Kategori" data-tabs></div>
+      <div class="fit__palette" data-colors hidden></div>
+      <div class="fit__tray" data-tray role="tabpanel"></div>
+
+      <div class="fit__summary">
+        <div class="fit__summary-head">
+          <h2>Tampilan saat ini</h2>
+          <button type="button" class="fit__reset" data-reset>Reset</button>
+        </div>
+        <ol class="fit__look" data-look></ol>
+      </div>
+
+      <details class="fit__status" data-status>
+        <summary><span data-status-count>Status aset</span></summary>
+        <ul data-status-list></ul>
+        <p>Kerudung dan bawahan di POC ini <b>eksperimen</b>: HARIAKU belum punya SKU kerudung/bawahan di Shopee. Atasan memakai SKU asli.</p>
+      </details>
+    </section>
+  </main>
+
+  <p class="sr" aria-live="polite" data-live></p>
+
+  <script src="../shared/js/brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

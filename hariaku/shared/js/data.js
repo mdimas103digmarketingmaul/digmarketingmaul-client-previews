@@ -105,6 +105,26 @@
     }
   ];
 
+  // clean ghost-mannequin packshots (Magnific "Product Only" page), cut out to transparent WebP at one
+  // shared scale (same shoulder width, each product its own length); Option 04/05 hang these on a rail
+  var CLEAN = {
+    'love-button-cardigan': { blue: 'top-03-misty-blue', cream: 'top-03-cream', latte: 'top-03-latte' },
+    'eyelet-cotton-shirt': { pink: 'top-02-dusty-pink', cream: 'top-02-cream' },
+    'babydoll-evening': { black: 'top-04-hitam' },
+    'denim-soft-jeans-bordir': { lightwash: 'top-07-light-wash' },
+    'velvet-bludru': { teal: 'top-01-teal', navy: 'top-01-navy', 'dusty-pink': 'top-01-dusty-pink', charcoal: 'top-01-charcoal' },
+    'tunik-bunga-maebae': { champagne: 'top-09-champagne', sky: 'top-09-sky' },
+    'gold-button-cardigan': { black: 'top-06-hitam' },
+    'sailor-korea-bordir': { white: 'top-05-putih-navy' },
+    'daisy-kancing-pita': { white: 'top-08-putih' }
+  };
+  window.HK.products.forEach(function (p) {
+    p.colors.forEach(function (c) {
+      var f = CLEAN[p.slug] && CLEAN[p.slug][c.id];
+      if (f) c.cut = 'img/products/clean/' + f + '.webp';
+    });
+  });
+
   window.HK.product = function (slug) {
     return window.HK.products.filter(function (p) { return p.slug === slug; })[0];
   };

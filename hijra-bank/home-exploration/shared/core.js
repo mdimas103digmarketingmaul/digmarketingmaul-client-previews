@@ -3,7 +3,9 @@
 (function () {
   'use strict';
 
-  var ICONS = 'shared/assets/icons/';
+  // Pages outside home-exploration set window.HB_ROOT (e.g. '../home-exploration/') before loading this file.
+  var ROOT = window.HB_ROOT || '';
+  var ICONS = ROOT + 'shared/assets/icons/';
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Nominal is illustrative. Icon set comes from the app's "Choose icons" sheet.
@@ -141,7 +143,7 @@
       '<svg width="46" height="13" viewBox="0 0 46 13" fill="#011419" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="24" y="1.5" width="19" height="10" rx="3" fill="none" stroke="#011419" stroke-width="1.2"/><rect x="26" y="3.5" width="13" height="6" rx="1.4"/></svg>' +
       '</span></div><div class="app__head"><div class="app__title">Bank</div><div class="app__bal"><small>Total Saldo</small><b data-total></b></div></div>' +
       '<div class="app__list"><div class="app__scroll"><div class="app__row"><h4>Daftar Box</h4><span class="app__add">+ Tambah Box</span></div><div class="app__grid"></div></div></div>' +
-      '<img class="app__tab" src="shared/assets/brand/tabbar.webp" alt=""></div>';
+      '<img class="app__tab" src="' + ROOT + 'shared/assets/brand/tabbar.webp" alt=""></div>';
 
     var grid = host.querySelector('.app__grid'), scroll = host.querySelector('.app__scroll');
     var totalEl = host.querySelector('[data-total]'), cards = [], total = 2750000 + 7400000;

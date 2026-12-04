@@ -186,6 +186,7 @@
       if (ch > mh) { ch = mh; cw = ch / 1.38; }
       G.cw = cw; G.ch = ch; G.cx = W / 2; G.cy = H - (G.mob ? 24 : Math.max(28, H * .06)) - ch / 2;
       G.gap = G.mob ? 12 : Math.max(18, W * .018); G.sw = cw * .92; G.sh = ch * .9;
+      G.s1 = cw / 2 + G.gap + G.sw / 2; G.s2 = G.sw + G.gap; G.ox = G.mob ? snapX(idx) : 0;
       next.style.top = Math.max(0, G.cy - ch / 2 - next.offsetHeight - (G.mob ? 18 : 30)) + 'px';
       G.run = Math.max(1, sec.offsetHeight - H);
       cards.forEach(function (c) {
@@ -195,7 +196,7 @@
     }
     function render(p) {
       var e = ease(clamp((p - .04) / .7)), e2 = ease(clamp((p - .5) / .4)), ec = clamp(p / .28);
-      var sc = 1 + (F.s - 1) * e, dx = (G.cx - G.sx) * e, dy = (G.cy - G.sy) * e;
+      var off = (G.ox || 0) * e2, sc = 1 + (F.s - 1) * e, dx = (G.cx - G.sx) * e + off, dy = (G.cy - G.sy) * e;
       art.style.transform = G.base + 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
       var fw = G.cw * sc / F.s, fh = G.ch * sc / F.s, fx = G.sx + dx - fw / 2, fy = G.sy + dy - fh / 2;
       frame.style.width = fw + 'px'; frame.style.height = fh + 'px';
@@ -209,10 +210,46 @@
       next.style.opacity = e2; next.style.transform = 'translateY(' + (30 * (1 - e2)).toFixed(1) + 'px)';
       cards.forEach(function (c) {
         var q = c._k === 1 ? e2 : ease(clamp((p - .6) / .36));
-        c.style.opacity = q; c.style.transform = 'translate(' + c._x.toFixed(1) + 'px,' + (c._y + 70 * (1 - q)).toFixed(1) + 'px) scale(' + (.94 + .06 * q).toFixed(3) + ')';
+        c.style.opacity = q; c.style.transform = 'translate(' + (c._x + off).toFixed(1) + 'px,' + (c._y + 70 * (1 - q)).toFixed(1) + 'px) scale(' + (.94 + .06 * q).toFixed(3) + ')';
       });
       sec.classList.toggle('is-on', e2 > .5);
     }
+    /* on a phone the finished row can be swiped sideways, one card at a time */
+    var idx = 0, drag = null, dots = document.createElement('div');
+    function snapX(k) { return k === 0 ? 0 : -(k < 0 ? -1 : 1) * (G.s1 + (Math.abs(k) - 1) * G.s2); }
+    function nearest(o) { var best = 0, d = Infinity; for (var k = -2; k <= 2; k++) { var dd = Math.abs(snapX(k) - o); if (dd < d) { d = dd; best = k; } } return best; }
+    function paintDots() { $$('i', dots).forEach(function (d, n) { d.classList.toggle('is-on', n === idx + 2); }); }
+    dots.className = 'hs__dots'; dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+    st.appendChild(dots); paintDots();
+    function settle(k) {
+      idx = k; paintDots();
+      var f = G.ox, to = snapX(k);
+      HB.tween(R ? 1 : 420, function (q) { G.ox = f + (to - f) * q; if (last >= 0) render(last); });
+    }
+    st.addEventListener('pointerdown', function (e) {
+      if (!G.mob || !sec.classList.contains('is-on')) return;
+      drag = { x: e.clientX, y: e.clientY, o: G.ox, on: false };
+    });
+    st.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var mx = e.clientX - drag.x, my = e.clientY - drag.y;
+      if (!drag.on) { if (Math.abs(mx) < 8) return; if (Math.abs(my) > Math.abs(mx)) { drag = null; return; } drag.on = true; }
+      var lim = G.s1 + G.s2, o = drag.o + mx;
+      if (o > lim) o = lim + (o - lim) * .3; if (o < -lim) o = -lim + (o + lim) * .3;
+      G.ox = o; render(last);
+    });
+    function release(e) {
+      if (!drag) return;
+      if (drag.on) {
+        var mx = e.clientX - drag.x, k = nearest(G.ox), k0 = nearest(drag.o);
+        if (k === k0 && Math.abs(mx) > 36) k = Math.max(-2, Math.min(2, k0 + (mx < 0 ? 1 : -1)));
+        settle(k);
+      }
+      drag = null;
+    }
+    st.addEventListener('pointerup', release);
+    st.addEventListener('pointercancel', function () { if (drag && drag.on) settle(nearest(G.ox)); drag = null; });
+
     var raf = 0, last = -1;
     function update() {
       raf = 0;
@@ -381,12 +418,13 @@
       kiblat:  { busy: 'Mencari arah kiblat…', sub: 'Membaca kompas', more: 'Maghrib 17.58 WIB · 1 j 12 m lagi' },
       quran:   { busy: 'Membuka surah…', sub: 'Al-Qur’an Hijra', more: '<span class="chip__eq"><i></i><i></i><i></i><i></i></span>Murottal · ayat 10 dari 110' }
     };
+    var small = matchMedia('(max-width: 720px)');
     $$('.sc').forEach(function (sc) {
       var img = $('.sc__ph img[src*="scene-"]', sc), chip = $('.chip:not(.chip--voice)', sc);
       if (!img || !chip) return;
       var key = (img.getAttribute('src').match(/scene-(\w+)/) || [])[1], c = CFG[key]; if (!c) return;
       var b = $('b', chip), sm = $('small', chip), st = $('strong', chip), ic = chip.firstElementChild;
-      var doneB = b.textContent, doneS = sm.textContent, doneSt = st ? st.textContent : '', val = st ? +doneSt.replace(/\D/g, '') : 0;
+      var doneB = b.textContent, doneS = sm.innerHTML, doneSt = st ? st.textContent : '', val = st ? +doneSt.replace(/\D/g, '') : 0;
       ic.insertAdjacentHTML('beforeend', '<em class="chip__ok" aria-hidden="true"></em>');
       chip.insertAdjacentHTML('beforeend', '<span class="chip__more">' + c.more + '</span>');
       var hover = false, t1 = 0, t2 = 0, t3 = 0;
@@ -406,8 +444,9 @@
         }
         t1 = setTimeout(function () {
           if (phone) { phone.dataset.st = 'done'; voice.classList.remove('is-say'); void voice.offsetWidth; voice.classList.add('is-say'); }
-          chip.classList.remove('is-busy'); void chip.offsetWidth; chip.classList.add('is-done', 'is-open');
-          b.textContent = doneB; sm.textContent = doneS;
+          chip.classList.remove('is-busy'); void chip.offsetWidth; chip.classList.add('is-done');
+          if (!small.matches) chip.classList.add('is-open');
+          b.textContent = doneB; sm.innerHTML = doneS;
           if (st) HB.tween(700, function (p) { st.textContent = HB.fmt(Math.round(val * p / 500) * 500); }, HB.ease.out || HB.ease.inOut);
           t2 = setTimeout(function () { if (!hover) chip.classList.remove('is-open'); }, 3200);
         }, wait);

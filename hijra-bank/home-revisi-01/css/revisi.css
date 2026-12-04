@@ -277,9 +277,6 @@ a.social__ic:hover { transform: translateY(-3px); }
 @media (max-width: 720px) {
   .sc-pair { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .safe__list { grid-template-columns: minmax(0, 1fr); }
-  .chip { transform-origin: left bottom; scale: .86; }
-  .chip--voice { transform-origin: right top; }
-  .chip--voice { display: none; }
   .goal { height: 720px; }
   .goal::after { background: linear-gradient(0deg, rgba(1, 16, 22, .82) 0%, rgba(1, 16, 22, .5) 55%, rgba(1, 16, 22, 0) 85%); }
   .goal__ph img { object-position: 62% 50%; }
@@ -288,8 +285,9 @@ a.social__ic:hover { transform: translateY(-3px); }
   .ft__top { grid-template-columns: 1fr; }
   .hero__t { font-size: clamp(28px, 7.8vw, 44px); }
   .hero .toast-g { display: none; }
-  .hero__art { width: 165%; transform: translateX(-60%); }
-  .hero--langit .hero__art { width: 150%; transform: translateX(-58%); }
+  /* the photo grows with the screen height so the subject fills the space above the copy */
+  .hero__art { width: min(250%, calc((var(--hh) - 384px) * 2.56)); transform: translateX(-62%); }
+  .hero--langit .hero__art { width: min(250%, calc((var(--hh) - 304px) * 1.791)); transform: translateX(-67%); }
   .hero__copy { padding-bottom: 28px; }
   .toast-g { min-width: 0; }
 }
@@ -574,3 +572,69 @@ html.js .sc.in .chip { opacity: 1; translate: 0 0; }
 .hero__screen .app__scroll { padding: 2px 24px 150px; }
 .hero__screen .app__list::after { content: ""; position: absolute; z-index: 5; inset: auto 0 0; height: 120px; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, 0), #fff 58%); }
 .hero__screen .app__tab { left: 7%; right: 7%; bottom: 26px; }
+
+/* ---------- phone layout (round 10) ---------- */
+.hs__dots { display: none; }
+.hs__stage { touch-action: pan-y; }
+@media (max-width: 720px) {
+  .h2 { font-size: clamp(30px, 8.6vw, 40px); }
+  .xp { left: auto; right: 12px; bottom: auto; top: calc(var(--nav) + 10px); transform: none; }
+
+  /* stage: the trust strip stacks, so the full OJK line fits */
+  .hs__trust { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; height: auto; padding: 9px 12px; }
+  .hs__trust span:first-child { max-width: none; }
+  .hs__trust em { white-space: nowrap; }
+  .hs__trust i { display: none; }
+  .hero--langit .hs__bal--hero { top: 62%; }
+  .hs__dots { display: flex; position: absolute; z-index: 6; left: 50%; bottom: 8px; gap: 6px; translate: -50% 0; opacity: 0; transition: opacity .3s; }
+  .hs.is-on .hs__dots { opacity: 1; }
+  .hs__dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(1, 20, 25, .2); transition: width .3s var(--e), background-color .3s; }
+  .hs__dots i.is-on { width: 18px; background: var(--ink); }
+
+  /* Hijra Box deck: three boxes side by side with air between them */
+  .bx__deck { --bs: 7.6px; }
+  .bx__deck.in .tile { transform: translate(calc(var(--k) * 16em), calc(var(--k) * var(--k) * .6em)) rotate(calc(var(--k) * 3deg)); }
+
+  /* goal: photo on top, text and box below it, so nothing covers the subject */
+  .goal { height: auto; background: #12222a; }
+  .goal::after { display: none; }
+  .goal__ph { position: relative; height: min(112vw, 460px); overflow: hidden; }
+  .goal__ph::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, #12222a 0%, rgba(18, 34, 42, .55) 18%, rgba(18, 34, 42, 0) 38%); }
+  .goal__ph img[data-g="haji"] { object-position: 46% 50%; }
+  .goal__ph img[data-g="qurban"] { object-position: 86% 50%; }
+  .goal__ph img[data-g="rumah"] { object-position: 39% 50%; }
+  .goal__in { height: auto; gap: 26px; margin-top: -58px; padding-bottom: 44px; }
+  .goal__t { margin-top: 18px; font-size: clamp(28px, 8vw, 36px); }
+  .goal__card { --bs: 8.6px; }
+  .goal__note { top: 14px; }
+
+  /* lifestyle chips: compact, and the detail line opens only on tap */
+  .sc .chip { max-width: 76%; column-gap: 9px; padding: 7px 12px 7px 7px; border-radius: 15px; }
+  .sc:hover .chip, .sc .chip.is-open { scale: 1; }
+  .chip b { font-size: 13px; }
+  .chip small { font-size: 11px; }
+  .chip strong { margin-left: 0; font-size: 12.5px; }
+  .chip__qris, .chip__ic { width: 32px; height: 32px; border-radius: 10px; }
+  .chip__qris { font-size: 8.5px; }
+  .chip__ic svg { width: 17px; height: 17px; }
+  .dial, .chip--quran .chip__ar { width: 34px; height: 34px; }
+  .chip--quran .chip__ar { border-radius: 10px; font-size: 11.5px; }
+  .dial i { height: 24px; margin-top: -12px; width: 3px; margin-left: -1.5px; }
+  .chip.is-busy .chip__qris::after, .chip.is-busy .chip__ic::after { inset: 8px; border-width: 2px; }
+  .chip__ok { width: 15px; height: 15px; right: -4px; top: -4px; background-size: 10px; }
+  .chip__more { padding-left: 41px; font-size: 10.5px; }
+  .chip--quran .chip__more, .chip--compass .chip__more { padding-left: 43px; }
+  .sc .chip.is-open .chip__more { max-height: 18px; margin-top: 4px; }
+  .chip--voice { gap: 7px; padding: 5px 11px 5px 5px; font-size: 11.5px; }
+  .chip--voice i { width: 20px; height: 20px; background-size: 12px; }
+  .chip--tl, .chip--compass { left: 3.5%; top: 4.5%; }
+  .chip--bl { left: 3.5%; bottom: 4.5%; }
+  .chip--tr { right: 3.5%; top: 4.5%; }
+  .chip--voice { right: 3.5%; bottom: 4.5%; }
+  .sc h3 { margin-top: 20px; }
+  .sc .chip:not(.is-open) .chip__more { display: none; }
+  .chip__lg { display: none; }
+  .chip--bl.chip--mt { top: 4.5%; bottom: auto; }
+  .bx__band { padding-bottom: 56px; }
+  .bx__deck { height: 160px; }
+}

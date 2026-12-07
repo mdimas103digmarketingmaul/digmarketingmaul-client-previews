@@ -15,6 +15,9 @@ Option A Genggam was chosen, but its colour felt too brown and warm. Management 
 | 5 | Nav is white over the dark hero and turns ink as the photo shrinks into the stage card | Done |
 | 6 | Magnific Space panel 11 "Revisi 02 — tone cerulean": Hero A v4 (hand and phone on an ink-cerulean studio set), Soundbox still life v3 (ink-cerulean stage), Unduh v4 (cool limestone and cool daylight) | Waiting for generate |
 
+| 7 | "Satu rekening." disappeared from the stage heading (it inherited the hero's white text) | Stage heading set to ink | Done |
+| 8 | Panel 11 results: Soundbox v3 and Unduh v4 approved; Hero A v4 phone too small | Hero, cards, goals, Box tiles and lifestyle scenes all rebuilt as prompt nodes on the Space page "Revisi 02 — tone cerulean (generate ulang semua aset)", each with its old photo as composition reference; four Kling loops wired to the new scene stills | Waiting for generate |
+
 When the panel 11 images are generated, the hero quad must be re-measured, and the Soundbox section needs light text if the dark v3 still life is used.
 
 ## Revisi 01

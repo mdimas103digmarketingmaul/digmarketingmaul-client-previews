@@ -676,3 +676,5 @@ html.js .sc.in .chip { opacity: 1; translate: 0 0; }
   .hero:not(.hero--langit) .hero__art { width: 170%; transform: translateX(-64%); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   .hero:not(.hero--langit) .toast-g { left: 50%; top: 84%; }
 }
+/* the stage heading sits on white after the hero shrinks: keep it ink (the hero itself is white text) */
+.hs__next { color: var(--ink); }

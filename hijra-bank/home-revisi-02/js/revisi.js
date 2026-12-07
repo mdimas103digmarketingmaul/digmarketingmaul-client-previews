@@ -83,7 +83,7 @@
     $('.hero__lead').textContent = 'Bayar, menabung, dan atur setiap tujuan dari satu aplikasi yang sesuai syariah.';
   } else {
     var screen = $('[data-hero-screen]');
-    pin(art, screen, [[0.54206, 0.13624], [0.73822, 0.13534], [0.73748, 0.90667], [0.54353, 0.90766]], 1.004);
+    pin(art, screen, [[0.52545, 0.27679], [0.61854, 0.25607], [0.71432, 0.66396], [0.61578, 0.70162]], 1.006);
     var app = HB.phone(screen, ['haji', 'qurban', 'rumah', 'darurat', 'sedekah', 'didik', 'liburan', 'nikah']);
     screen.insertAdjacentHTML('beforeend', '<i class="island"></i>');
     if (!R) {
@@ -170,7 +170,7 @@
   (function stage() {
     var sec = $('[data-hs]'), st = $('[data-hs-stage]'), media = $('[data-hs-media]'), frame = $('[data-hs-frame]');
     var next = $('[data-hs-next]'), copy = $('.hero__copy', sec), toastEl = $('[data-toast]'), cards = $$('[data-hs-card]');
-    var F = heroNo === '2' ? { x: .665, y: .47, s: .8 } : { x: .64, y: .52, s: .5 };
+    var F = heroNo === '2' ? { x: .665, y: .47, s: .8 } : { x: .62, y: .5, s: .75 };
     var G = {}, K = { l2: -2, l1: -1, r1: 1, r2: 2 };
     art.style.transformOrigin = (F.x * 100) + '% ' + (F.y * 100) + '%';
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }

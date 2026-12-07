@@ -18,7 +18,10 @@ Option A Genggam was chosen, but its colour felt too brown and warm. Management 
 | 7 | "Satu rekening." disappeared from the stage heading (it inherited the hero's white text) | Stage heading set to ink | Done |
 | 8 | Panel 11 results: Soundbox v3 and Unduh v4 approved; Hero A v4 phone too small | Hero, cards, goals, Box tiles and lifestyle scenes all rebuilt as prompt nodes on the Space page "Revisi 02 — tone cerulean (generate ulang semua aset)", each with its old photo as composition reference; four Kling loops wired to the new scene stills | Waiting for generate |
 
-When the panel 11 images are generated, the hero quad must be re-measured, and the Soundbox section needs light text if the dark v3 still life is used.
+| 9 | Hero background looked like studio smoke; the city versions were too busy | Hero A v8a: the revisi 01 hand angle at a calm lake at blue hour (`hero-danau.webp`, screen punched out, quad re-measured). The aurora is removed and a soft ink veil on the left keeps the headline readable. On phones the photo is larger | Done |
+| 10 | Text on the soundbox card was garbled; the Netzme badge and Hijra wordmark on the base broke | Dark Soundbox v4 (`produk-soundbox-v4.webp`): the base logos are painted out and the three step captions are redrawn in code ("Scan QRIS", "Masukkan Nominal & PIN", "Transaksi Sukses"). The section is now ink with white text | Done |
+| 11 | New cards and goals from the Space page | Kartu: Pendidikan v3 (the child draws a landscape, no living beings), Umrah v2, Rumah v3, Qurban v3. Tujuan: Umrah v2, Qurban v2, Rumah v3 (graded cool) | Done |
+| 12 | Box tiles and lifestyle scenes | The new stills are approved, but the scenes are waiting for their Kling loops, so the old graded tiles and scenes stay for now | Waiting for video generate |
 
 ## Revisi 01
 

@@ -678,3 +678,28 @@ html.js .sc.in .chip { opacity: 1; translate: 0 0; }
 }
 /* the stage heading sits on white after the hero shrinks: keep it ink (the hero itself is white text) */
 .hs__next { color: var(--ink); }
+
+/* ==========================================================================
+   Revisi 02b (8 Des 2026): hero A is now a real location photo (calm lake at
+   blue hour), so the aurora is gone and a soft ink veil keeps the headline
+   readable. The soundbox still life moves to the dark ink-cerulean set.
+   ========================================================================== */
+.hero:not(.hero--langit) .hero__art::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(1, 20, 25, .62) 0%, rgba(1, 20, 25, .34) 30%, rgba(1, 20, 25, 0) 50%), linear-gradient(rgba(1, 20, 25, .28), rgba(1, 20, 25, 0) 22%); }
+.hero:not(.hero--langit) { --toast-x: 70%; --toast-y: 20%; }
+@media (max-width: 1100px) {
+  .hero:not(.hero--langit) .hero__art::after { background: linear-gradient(rgba(1, 20, 25, .3), rgba(1, 20, 25, 0) 26%); }
+  .hero:not(.hero--langit) .toast-g { top: 13%; }
+}
+.sbx { color: #fff; background: #040b11; }
+.sbx .h2 { color: #fff; }
+.sbx .mute { color: var(--blue-l); }
+.sbx .sbx__copy > p.sbx__lead, .sbx__copy > p:not(.sbx__first):not(.sbx__by) { color: rgba(255, 255, 255, .78); }
+.sbx__by { color: rgba(255, 255, 255, .6); }
+.sbx__by > img { filter: brightness(0) invert(1); }
+.sbx__feat { border-top-color: rgba(255, 255, 255, .14); }
+.sbx__feat li { color: rgba(255, 255, 255, .92); }
+.sbx__cta { color: var(--ink); background: #fff; }
+.sbx__cta:hover { box-shadow: 0 14px 28px -14px rgba(17, 184, 228, .55); }
+@media (max-width: 720px) {
+  .hero:not(.hero--langit) .hero__art { width: 232%; transform: translateX(-62%); -webkit-mask-image: linear-gradient(#000 70%, transparent 92%); mask-image: linear-gradient(#000 70%, transparent 92%); }
+}

@@ -30,5 +30,14 @@ window.DM_PROJECTS = [
     updated: "21 Nov 2026",
     options: 1,
     accent: "#B55B32"
+  },
+  {
+    name: "YOUR MOVE (yrmv)",
+    slug: "yrmv",
+    type: "Viewer 360° · Try-on Style",
+    status: "Feature Exploration",
+    updated: "7 Dec 2026",
+    options: 1,
+    accent: "#8A8A3C"
   }
 ];

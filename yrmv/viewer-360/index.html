@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>C1 Olive Men — Viewer 360° &amp; Try-on Style · YOUR MOVE</title>
+  <meta name="description" content="Putar 360°, zoom, dan lihat sepatu YOUR MOVE C1 Olive (Men) dipadukan dengan berbagai gaya.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#DEDFD9">
+  <link rel="icon" href="./assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css?v=6">
+</head>
+<body>
+  <div class="app">
+    <section class="stage" aria-label="Sepatu C1 Olive Men, foto 360°">
+      <div class="spin" id="spin-view" tabindex="0" role="slider"
+           aria-label="Putar sepatu" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="0°, sisi luar">
+        <img id="frame" src="./assets/spin/olive-men/lg/00.jpg" width="1440" height="900"
+             alt="Sepatu YOUR MOVE C1 Olive Men" draggable="false" decoding="async">
+      </div>
+
+      <div class="loader" id="loader" aria-hidden="true"><span></span></div>
+
+      <div class="hint" id="hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M15 10V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L3.6 14.3a1.5 1.5 0 0 1 2.3-1.9L9 15V11"/></svg>
+        <span id="hint-text">Geser untuk memutar · scroll untuk zoom</span>
+      </div>
+
+      <div class="dial" id="dial" aria-hidden="true"></div>
+
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="in" aria-label="Perbesar">+</button>
+        <button type="button" data-zoom="out" aria-label="Perkecil">−</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <p class="brandline">YOUR MOVE</p>
+
+      <div class="title">
+        <p class="eyebrow">C1 · Chapter One</p>
+        <h1>Olive</h1>
+        <p class="sub">Men · Low-top sneaker</p>
+      </div>
+
+      <p class="tagline">Putar. Dekati.<br>Lihat setiap detail.</p>
+
+      <div class="views" role="group" aria-label="Pilih sudut pandang">
+        <button type="button" data-view="0">Sisi luar</button>
+        <button type="button" data-view="6">Depan</button>
+        <button type="button" data-view="12">Sisi dalam</button>
+        <button type="button" data-view="18">Belakang</button>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="toggle is-on" id="autoplay" aria-pressed="true">
+          <span class="dot" aria-hidden="true"></span>Putar otomatis
+        </button>
+        <button type="button" class="ghost" id="reset">Reset</button>
+      </div>
+
+      <a class="tolooks" href="#looks">Lihat saat dipakai · 8 gaya <span aria-hidden="true">↓</span></a>
+
+      <a class="cta" href="https://www.yrmv.store/products/c1-olive-men" target="_blank" rel="noopener">Lihat di yrmv.store ↗</a>
+
+      <p class="note">Preview 360° &amp; Try-on Style</p>
+    </aside>
+  </div>
+
+  <section class="looks" id="looks" aria-labelledby="looks-title">
+    <figure class="look-stage">
+      <img id="look-img" src="./assets/looks/olive-men/00.jpg" width="900" height="1200"
+           alt="Model memakai C1 Olive dengan kaos putih dan chino" decoding="async">
+    </figure>
+
+    <div class="look-panel">
+      <p class="eyebrow">Try-on Style</p>
+      <h2 id="looks-title">Satu sepatu,<br><em>semua momen.</em></h2>
+      <p class="look-lead">Lihat C1 Olive dipadukan dengan gaya sehari-hari, kantor, formal, sampai ibadah. Pilih yang paling mirip dengan gayamu.</p>
+
+      <div class="look-now" aria-live="polite">
+        <p class="look-cat" id="look-cat">Daily</p>
+        <p class="look-name" id="look-name">Kaos putih &amp; chino</p>
+      </div>
+
+      <div class="look-list" role="listbox" aria-label="Pilih gaya" id="look-list"></div>
+    </div>
+  </section>
+
+  <script src="./js/viewer.js?v=5" defer></script>
+  <script src="./js/looks.js?v=1" defer></script>
+</body>
+</html>

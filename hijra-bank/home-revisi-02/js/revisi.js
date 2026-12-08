@@ -19,10 +19,10 @@
   function tile(id) {
     var b = HB.byId(id), el = document.createElement('div');
     el.className = 'tile'; el.style.setProperty('--c', b.hex);
-    el.innerHTML = '<img src="assets/photo/tile-' + id + '.webp" alt="" width="566" height="539" loading="lazy">' +
+    el.innerHTML = '<img src="assets/photo/tile-' + id + '-v3.webp?v=4" alt="" width="566" height="539" loading="lazy">' +
       '<div class="tile__face"><span class="tile__n">' + b.name + '</span><b class="tile__a"></b>' +
       '<span class="tile__bar"><i></i></span><span class="tile__t"><span class="tile__pct"></span><span>' + HB.fmt(b.target) + '</span></span></div><i class="tile__glare"></i><i class="shine"></i>';
-    var sh = $('.shine', el), mu = 'url("' + new URL('assets/photo/tile-' + id + '.webp', location.href).href + '")';
+    var sh = $('.shine', el), mu = 'url("' + new URL('assets/photo/tile-' + id + '-v3.webp?v=4', location.href).href + '")';
     sh.style.webkitMaskImage = mu; sh.style.maskImage = mu;
     el._b = { amount: b.amount, target: b.target, full: b.amount };
     paintTile(el);
@@ -71,19 +71,41 @@
     if (window.ResizeObserver) new ResizeObserver(apply).observe(box);
   }
 
-  /* ---------- hero: A Genggam (default) or B Langit ---------- */
-  var hero = $('[data-hero]'), heroNo = query.get('hero') === '2' ? '2' : '1';
+  /* ---------- hero: A Genggam (default), B Langit, C Studio, then the minimal v11 set D–G ---------- */
+  var hero = $('[data-hero]'), heroNo = /^[1-7]$/.test(query.get('hero') || '') ? query.get('hero') : '1';
   var nav = $('[data-nav]'), art = $('[data-art]'), img = $('[data-hero-img]');
-  if (heroNo === '2') nav.classList.add('nav--ink');
+  /* v11 options: photo, screen quad (TL TR BR BL), stage focal point, and whether the copy is white (dark photo) */
+  var V11 = {
+    '4': { cls: 'hero--kaca', dark: true, src: 'hero-kaca.webp?v=6', q: [[0.47226, 0.29961], [0.57241, 0.24789], [0.67996, 0.69453], [0.5718, 0.74846]], F: { x: .573, y: .50, s: .75 },
+      alt: 'Tangan memegang ponsel yang membuka daftar Hijra Box di aplikasi Hijra Bank, di depan partisi kaca bergaris dengan cahaya biru cerulean' },
+    '5': { cls: 'hero--plester', dark: false, src: 'hero-plester.webp?v=5', q: [[0.47123, 0.29466], [0.57133, 0.24024], [0.6672, 0.6849], [0.57444, 0.75536]], F: { x: .573, y: .49, s: .75 },
+      alt: 'Tangan memegang ponsel yang membuka daftar Hijra Box di aplikasi Hijra Bank, di depan dinding plester biru keabuan dengan bayangan jendela pagi' },
+    '6': { cls: 'hero--backdrop', dark: true, src: 'hero-backdrop.webp?v=5', q: [[0.37805, 0.25579], [0.48892, 0.20423], [0.60774, 0.63691], [0.49866, 0.69551]], F: { x: .493, y: .448, s: .75 },
+      alt: 'Tangan memegang ponsel yang membuka daftar Hijra Box di aplikasi Hijra Bank, di studio dengan latar biru cerulean polos' },
+    '7': { cls: 'hero--beton', dark: false, src: 'hero-beton.webp?v=5', q: [[0.47433, 0.29417], [0.57598, 0.25694], [0.67914, 0.68236], [0.57485, 0.7474]], F: { x: .578, y: .50, s: .75 },
+      alt: 'Tangan memegang ponsel yang membuka daftar Hijra Box di aplikasi Hijra Bank, di depan dinding beton putih dan langit biru cerah' }
+  }[heroNo];
+  var heroDark = heroNo === '1' || heroNo === '3' || !!(V11 && V11.dark);
+  if (!heroDark) nav.classList.add('nav--ink');
   if (heroNo === '2') {
     hero.classList.add('hero--langit');
-    img.src = 'assets/photo/hero-langit.webp'; img.width = 2400; img.height = 1340;
-    img.alt = 'Pria muda berkemeja krem berdiri dengan latar langit biru, melihat ponselnya';
+    img.src = 'assets/photo/hero-langit-v4.webp'; img.width = 2400; img.height = 1340;
+    img.alt = 'Pria muda berkemeja putih berdiri dengan latar langit biru cerah, melihat ponselnya';
     $('[data-hero-t]').innerHTML = 'Uang tertata.<br>Hidup lebih lapang.';
     $('.hero__lead').textContent = 'Bayar, menabung, dan atur setiap tujuan dari satu aplikasi yang sesuai syariah.';
   } else {
     var screen = $('[data-hero-screen]');
-    pin(art, screen, [[0.52545, 0.27679], [0.61854, 0.25607], [0.71432, 0.66396], [0.61578, 0.70162]], 1.006);
+    if (heroDark) hero.classList.add('hero--ink');
+    if (heroNo === '1') hero.classList.add('hero--senja');
+    if (V11) {
+      hero.classList.add('hero--v11', V11.cls);
+      img.src = 'assets/photo/' + V11.src; img.alt = V11.alt;
+    }
+    if (heroNo === '3') {
+      img.src = 'assets/photo/hero-studio.webp';
+      img.alt = 'Tangan memegang ponsel yang membuka daftar Hijra Box di aplikasi Hijra Bank, di studio biru tinta dengan cahaya cerulean';
+    }
+    pin(art, screen, V11 ? V11.q : heroNo === '3' ? [[0.52328, 0.27729], [0.62028, 0.25566], [0.7194, 0.67521], [0.61752, 0.71806]] : [[0.4745, 0.2995], [0.5732, 0.2459], [0.6714, 0.6787], [0.5727, 0.7324]], 1.006);
     var app = HB.phone(screen, ['haji', 'qurban', 'rumah', 'darurat', 'sedekah', 'didik', 'liburan', 'nikah']);
     screen.insertAdjacentHTML('beforeend', '<i class="island"></i>');
     if (!R) {
@@ -163,14 +185,14 @@
       '</div><div class="rcx rcx--ok"></div>';
     receiptClean($('.rcx--ok', el), '38.000');
     el.dataset.st = 'done';
-    pin(art, el, [[0.41758, 0.46809], [0.4686, 0.46032], [0.53468, 0.6534], [0.48108, 0.66163]], 1.012);
+    pin(art, el, [[0.41669, 0.46768], [0.47001, 0.45932], [0.53598, 0.65486], [0.48085, 0.66231]], 1.012);
   })();
 
   /* ---------- scroll stage: hero photo → the middle Hijra Box card, side cards slide in (Revolut-style) ---------- */
   (function stage() {
     var sec = $('[data-hs]'), st = $('[data-hs-stage]'), media = $('[data-hs-media]'), frame = $('[data-hs-frame]');
     var next = $('[data-hs-next]'), copy = $('.hero__copy', sec), toastEl = $('[data-toast]'), cards = $$('[data-hs-card]');
-    var F = heroNo === '2' ? { x: .665, y: .47, s: .8 } : { x: .62, y: .5, s: .75 };
+    var F = V11 ? V11.F : heroNo === '2' ? { x: .665, y: .47, s: .8 } : heroNo === '1' ? { x: .575, y: .49, s: .75 } : { x: .62, y: .5, s: .75 };
     var G = {}, K = { l2: -2, l1: -1, r1: 1, r2: 2 };
     art.style.transformOrigin = (F.x * 100) + '% ' + (F.y * 100) + '%';
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -213,7 +235,8 @@
         c.style.opacity = q; c.style.transform = 'translate(' + (c._x + off).toFixed(1) + 'px,' + (c._y + 70 * (1 - q)).toFixed(1) + 'px) scale(' + (.94 + .06 * q).toFixed(3) + ')';
       });
       sec.classList.toggle('is-on', e2 > .5);
-      if (heroNo !== '2') nav.classList.toggle('nav--ink', e > .3);
+      /* light heroes (B, E, G) keep an ink nav; dark ones (A, C, D, F) turn it ink once the photo leaves */
+      if (heroDark) nav.classList.toggle('nav--ink', e > .3);
     }
     /* on a phone the finished row can be swiped sideways, one card at a time */
     var idx = 0, drag = null, dots = document.createElement('div');
@@ -268,11 +291,11 @@
 
   (function switcher() {
     if (query.has('clean')) return;
-    var names = ['Genggam', 'Langit'], bar = document.createElement('nav');
+    var names = ['Genggam', 'Langit', 'Studio', 'Kaca', 'Plester', 'Backdrop', 'Beton'], bar = document.createElement('nav');
     bar.className = 'xp'; bar.setAttribute('aria-label', 'Pilih hero');
     bar.innerHTML = names.map(function (n, i) {
       var no = String(i + 1);
-      return '<a href="?hero=' + no + '"' + (no === heroNo ? ' aria-current="page"' : '') + '>' + 'AB'[i] + '<span> ' + n + '</span></a>';
+      return '<a href="?hero=' + no + '"' + (no === heroNo ? ' aria-current="page"' : '') + '>' + 'ABCDEFG'[i] + '<span> ' + n + '</span></a>';
     }).join('');
     document.body.appendChild(bar);
     function vis() { bar.classList.toggle('xp--off', window.scrollY > window.innerHeight * .55); }
@@ -461,7 +484,7 @@
 
   /* ---------- lifestyle loops: the Kling clips play muted over the photo once they exist ---------- */
   (function loops() {
-    var LOOPS = { listrik: 'assets/video/loop-listrik.mp4', pulsa: 'assets/video/loop-pulsa.mp4', kiblat: 'assets/video/loop-kiblat.mp4', quran: 'assets/video/loop-quran.mp4' };
+    var LOOPS = { listrik: 'assets/video/loop-listrik-v4.mp4', pulsa: 'assets/video/loop-pulsa-v4.mp4', kiblat: 'assets/video/loop-kiblat-v4.mp4', quran: 'assets/video/loop-quran-v4.mp4' };
     Object.keys(LOOPS).forEach(function (k) {
       var img = $('.sc__ph img[src*="scene-' + k + '"]'); if (!img || R) return;
       var v = document.createElement('video');
@@ -580,6 +603,6 @@
     var ua = navigator.userAgent;
     if (/iPhone|iPad|iPod/.test(ua)) document.body.dataset.os = 'ios';
     else if (/Android/.test(ua)) document.body.dataset.os = 'android';
-    pin($('[data-dl-art]'), $('[data-dl-screen]'), [[0.62556, 0.1916], [0.77973, 0.166], [0.78121, 0.84197], [0.62654, 0.82132]], 1.01);
+    pin($('[data-dl-art]'), $('[data-dl-screen]'), [[0.62442, 0.18427], [0.78148, 0.15753], [0.78311, 0.85152], [0.62495, 0.82955]], 1.012);
   })();
 })();

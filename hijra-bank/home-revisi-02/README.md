@@ -29,6 +29,7 @@ Option A Genggam was chosen, but its colour felt too brown and warm. Management 
 | 17 | Hero A, Unduh and Kartu Qurban | Hero A is now v9b, the curtain room at blue hour (`hero-senja.webp`, white copy, screen re-measured, centred on phones). Unduh v5b: phone on a brushed aluminium block in the ink-cerulean studio, matching the Soundbox section (white copy). Kartu Qurban v4: light blue-grey koko so it matches the other cards. New hero node prompts v11a–f (realistic, minimal) in panel 01d | Done, local preview, waiting for deploy OK |
 | 18 | Use v11f, v11a, v11b and v11c as hero options; check whether the reflective Box tiles need a remake | Four more heroes in the switcher (A–G): D Kaca `?hero=4` (fluted glass, white copy), E Plester `?hero=5` (blue-grey wall, ink copy), F Backdrop `?hero=6` (cerulean studio, white copy), G Beton `?hero=7` (white concrete and sky, ink copy). Screens punched with rounded corners so the app sits inside the glass; each photo is placed so its phone lands where A's does, centred on phones. Tiles v3 (panel 04b, one master shape so all five match: same angle, rim and white face) cut to `tile-<id>-v3.webp`; the copy on the face moved a little inside the rim | Done, local preview, waiting for deploy OK |
 | 19 | Tile cut untidy (pale band and halo on dark); soundbox base looks bent; Hero E thumb edge jagged and UI touching the palm | Heroes D–G: screen glass re-measured; the hole now stops a bezel-width inside the phone outline, fingers on the glass stay in front with a soft edge, so the app never reaches the hand. Tiles v3 re-cut from the front face plus measured rim width, so the pale glass side is gone and the edge is clean on light and dark. Soundbox: the bent base came from an earlier logo removal; now the original Soundbox v4 (straight base) is retouched in Magnific with a mask over only the Netzme badge and hijra wordmark, saved as `produk-soundbox-v5.webp` (node "Soundbox v5" generated but rejected) | Done, local preview, waiting for deploy OK |
+| 20 | Drop hero option B Langit; stop at F | Switcher now A Genggam, B Studio, C Kaca, D Plester, E Backdrop, F Beton (`?hero=1..6`) | Done, local preview, waiting for deploy OK |
 
 ## Revisi 01
 
@@ -37,8 +38,9 @@ Revision of the Hijra Bank homepage after the client feedback of 3 Dec 2026. Bui
 Preview from the repo root, for example `npx http-server -p 4179 -c-1`, then open <http://127.0.0.1:4179/hijra-bank/home-revisi-02/>.
 
 - `?hero=1` (default) Genggam: a hand holds the phone on ink with a cerulean glow (revisi 01: a bright cream room), and the live Hijra Box list runs inside the phone.
-- `?hero=2` Langit: a young man against a soft blue sky, checking his phone.
-- `?hero=4` Kaca, `?hero=5` Plester, `?hero=6` Backdrop, `?hero=7` Beton: the same hand and phone on four minimal backgrounds (v11f, v11a, v11b, v11c).
+- `?hero=2` Studio: the same hand on the ink-cerulean studio, white copy.
+- `?hero=3` Kaca, `?hero=4` Plester, `?hero=5` Backdrop, `?hero=6` Beton: the same hand and phone on four minimal backgrounds (v11f, v11a, v11b, v11c).
+- Langit (the old option B) is retired; the switcher runs A–F.
 - `?clean` hides the hero switcher.
 
 The lifestyle loops are `assets/video/loop-<listrik|pulsa|kiblat|quran>.mp4`, listed in `LOOPS` in `js/revisi.js`. `produk-soundbox-v2.webp` has a plain black screen; the receipt is pinned onto it in code (quad in the `soundbox()` block).

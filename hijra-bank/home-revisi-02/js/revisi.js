@@ -71,9 +71,9 @@
     if (window.ResizeObserver) new ResizeObserver(apply).observe(box);
   }
 
-  /* ---------- hero: A Genggam (default), B Studio, then the minimal v11 set C–F (internal codes 1, 3, 4–7) ---------- */
-  // ?hero=1..6 → A–F. Langit (old code 2) is retired, so the URL number maps onto the internal code below.
-  var HERO_CODES = ['1', '3', '4', '5', '6', '7'];
+  /* ---------- hero: A Genggam (default), then B Kaca, C Backdrop, D Beton (internal codes 1, 4, 6, 7) ---------- */
+  // ?hero=1..4 → A–D. Langit, Studio and Plester (old codes 2, 3, 5) are retired, so the URL number maps onto the internal code below.
+  var HERO_CODES = ['1', '4', '6', '7'];
   var hero = $('[data-hero]'), heroNo = HERO_CODES[(+query.get('hero') || 1) - 1] || '1';
   var nav = $('[data-nav]'), art = $('[data-art]'), img = $('[data-hero-img]');
   /* v11 options: photo, screen quad (TL TR BR BL), stage focal point, and whether the copy is white (dark photo) */
@@ -293,11 +293,11 @@
 
   (function switcher() {
     if (query.has('clean')) return;
-    var names = ['Genggam', 'Studio', 'Kaca', 'Plester', 'Backdrop', 'Beton'], bar = document.createElement('nav');
+    var names = ['Genggam', 'Kaca', 'Backdrop', 'Beton'], bar = document.createElement('nav');
     bar.className = 'xp'; bar.setAttribute('aria-label', 'Pilih hero');
     bar.innerHTML = names.map(function (n, i) {
       var no = String(i + 1);
-      return '<a href="?hero=' + no + '"' + (HERO_CODES[i] === heroNo ? ' aria-current="page"' : '') + '>' + 'ABCDEF'[i] + '<span> ' + n + '</span></a>';
+      return '<a href="?hero=' + no + '"' + (HERO_CODES[i] === heroNo ? ' aria-current="page"' : '') + '>' + 'ABCD'[i] + '<span> ' + n + '</span></a>';
     }).join('');
     document.body.appendChild(bar);
     function vis() { bar.classList.toggle('xp--off', window.scrollY > window.innerHeight * .55); }

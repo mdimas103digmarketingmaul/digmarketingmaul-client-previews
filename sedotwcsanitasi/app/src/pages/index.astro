@@ -1,0 +1,279 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import SystemDiagram from '../components/SystemDiagram.astro';
+import ProblemSelector from '../components/ProblemSelector.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, isPhoneActive } from '../config/business.ts';
+import { services, servicePath } from '../config/services.ts';
+import { priceFactors, pricing } from '../config/pricing.ts';
+import { areas, areaPath } from '../config/areas.ts';
+import { generalFaq } from '../config/faq.ts';
+import { waMessages } from '../config/messages.ts';
+import { url, isPreview, canonicalFor } from '../lib/site.ts';
+
+const orgId = `${business.siteUrl}/#organization`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${business.siteUrl}/#website`,
+    name: business.brand,
+    url: canonicalFor('/'),
+    inLanguage: 'id-ID',
+    publisher: { '@id': orgId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: business.brand,
+    url: canonicalFor('/'),
+    // contactPoint WA, logo, sameAs ditambahkan setelah data terverifikasi (lihat PROJECT-NOTES.md).
+    ...(isPhoneActive() ? { telephone: `+${business.phoneNumber}` } : {}),
+    ...(business.address
+      ? { address: { '@type': 'PostalAddress', streetAddress: 'Jln. Poris Raya No.27 RT 006 / RW 013, Rawabacang, Jatirahayu', addressLocality: 'Pondok Melati, Bekasi', postalCode: '17414', addressRegion: 'Jawa Barat', addressCountry: 'ID' } }
+      : {}),
+    ...(business.whatsappVerified
+      ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${business.whatsappNumber}`, availableLanguage: 'id' } }
+      : {}),
+  },
+];
+
+const mainArea = areas.find((a) => a.hasPage)!;
+const otherAreas = areas.filter((a) => !a.hasPage && a.listed);
+
+const commitments = [
+  { icon: 'chat', title: 'Konsultasi dulu', body: 'Ceritakan kendala dan kirim foto kondisi lewat chat, tanpa registrasi atau akun.' },
+  { icon: 'check-circle', title: 'Estimasi sebelum kerja', body: 'Biaya dan jadwal dikonfirmasi bersama Anda sebelum teknisi datang.' },
+  { icon: 'calendar', title: 'Jadwal disepakati', body: 'Pilih waktu yang Anda inginkan; ketersediaan teknisi dikonfirmasi oleh tim.' },
+  { icon: 'lock', title: 'Data tidak disimpan', body: 'Form booking tidak menyimpan data Anda. Isinya hanya masuk ke pesan WhatsApp yang Anda kirim.' },
+];
+---
+<Base
+  fullTitle={`Jasa Sedot WC, WC Mampet & Saluran Mampet | ${business.brand}`}
+  title="Beranda"
+  description="Jasa sedot WC, pengurasan septic tank, WC mampet, dan saluran mampet. Konsultasikan kendala lewat WhatsApp, dapatkan estimasi biaya dan jadwal sebelum pengerjaan."
+  path="/"
+  schema={schema}
+  waMessage={waMessages.home}
+>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <div class="hero__eyebrow">
+          <span class="chip chip--dot">Sedot WC</span>
+          <span class="chip">WC mampet</span>
+          <span class="chip">Saluran mampet</span>
+        </div>
+        <h1 id="hero-title" class="display">Jasa Sedot WC &amp; Sanitasi, <span class="hl-under">solusi saat WC bermasalah.</span></h1>
+        <p class="lead">Septic tank penuh, WC mampet, atau saluran tersumbat? Ceritakan kendalanya. Tim kami bantu cek kebutuhan layanan, lalu konfirmasi estimasi biaya dan jadwal sebelum pengerjaan.</p>
+        <div class="hero__actions">
+          <WaButton message={waMessages.home} location="hero" size="lg" label="Chat WhatsApp" />
+          <a class="btn btn--secondary btn--lg" href={url('/booking/')}><Icon name="list" size={20} /><span>Isi form booking</span></a>
+        </div>
+        <ul class="assure">
+          <li><Icon name="check" size={18} />Tanpa registrasi</li>
+          <li><Icon name="check" size={18} />Estimasi dikonfirmasi dulu</li>
+          <li><Icon name="check" size={18} />Kirim foto lewat chat</li>
+        </ul>
+        <ReviewFlag text={`Area utama (Bekasi) belum dikonfirmasi; headline belum dilokalkan. Garansi 30 hari & kontak 24 jam sudah dikonfirmasi owner; baru dipakai di Preview 2.`} />
+      </div>
+
+      <div class="hero__visual">
+        <div class="bubble" aria-hidden="true">
+          <div class="bubble__head"><Icon name="whatsapp" size={14} />Draf pesan otomatis</div>
+          <p>Halo, saya mendapatkan informasi dari <strong>{business.brand}</strong>. Saya ingin menanyakan jasa sedot WC…</p>
+          <span class="bubble__meta">terisi otomatis · Anda tinggal kirim</span>
+        </div>
+        <figure class="drawing">
+          <div class="drawing__canvas"><SystemDiagram id="hero-sys" variant="hero" /></div>
+          <figcaption class="drawing__legend">
+            <span><b>A</b>Kloset</span><span><b>B</b>Pipa pembuangan</span><span><b>C</b>Septic tank</span><span><b>D</b>Saluran</span>
+          </figcaption>
+          <div class="drawing__block"><span><strong>Gbr. 01</strong> · Potongan sistem sanitasi rumah</span><span>Ilustrasi</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="section" id="layanan" aria-labelledby="svc-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <Label n="01" text="Layanan" />
+          <h2 id="svc-title" class="h2">Tiga kendala yang paling sering kami bantu.</h2>
+        </div>
+        <p class="lead">Pilih layanan sesuai gejala yang Anda alami. Jika belum yakin, gunakan pemilih masalah di bawah atau langsung konsultasi.</p>
+      </div>
+      <div class="svc-grid">
+        {services.map((s, i) => (
+          <article class="svc">
+            <div class="svc__top">
+              <span class="svc__icon"><Icon name={s.icon} /></span>
+              <span class="svc__n">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
+            </div>
+            <h3><a href={url(servicePath(s.id))}>{s.name}</a></h3>
+            <p>{s.summary}</p>
+            <div class="svc__foot">
+              <span class="link-arrow">Lihat detail <Icon name="arrow" size={18} /></span>
+              <WaButton message={s.whatsappMessage} location="service_card" service={s.id} variant="plain" label="Tanya" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM SELECTOR -->
+  <section class="section section--mint" id="cek-masalah" aria-labelledby="sel-title">
+    <div class="container">
+      <div class="section-head">
+        <Label n="02" text="Cek masalah" />
+        <h2 id="sel-title" class="h2">Apa masalah yang Anda alami?</h2>
+        <p class="lead">Pilih gejala yang paling mirip. Kami tunjukkan bagian sistem yang biasanya terkait dan layanan yang bisa Anda konsultasikan.</p>
+      </div>
+
+      <ProblemSelector />
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section class="section" id="cara-kerja" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <Label n="03" text="Cara kerja" />
+        <h2 id="how-title" class="h2">Tiga langkah, tanpa ribet.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__n">1</span>
+          <div><h3>Konsultasi</h3><p>Chat WhatsApp atau isi form booking. Ceritakan kendala, lokasi, dan kirim foto kondisi bila ada.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__n">2</span>
+          <div><h3>Konfirmasi estimasi &amp; jadwal</h3><p>Tim menjelaskan perkiraan biaya dan menyepakati waktu kedatangan bersama Anda.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__n">3</span>
+          <div><h3>Teknisi mengerjakan</h3><p>Pekerjaan dilakukan sesuai kesepakatan. Temuan baru di lapangan dikonfirmasi dulu sebelum dikerjakan.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section class="section dark" id="harga" aria-labelledby="price-title">
+    <div class="container price-grid">
+      <div>
+        <Label n="04" text="Harga" tone="dark" />
+        <h2 id="price-title" class="h2">Biaya mengikuti kondisi lokasi, bukan tebakan.</h2>
+        <p class="lead" style="margin-top:16px">Setiap rumah dan tempat usaha berbeda. Agar estimasi lebih akurat, tim akan menanyakan beberapa hal berikut sebelum pengerjaan.</p>
+        <div class="price-note">
+          <Icon name="chat" />
+          <span>{pricing.neutralCopy} Estimasi dikonfirmasi lewat WhatsApp sebelum teknisi datang.</span>
+        </div>
+        <div class="btn-row" style="margin-top:28px">
+          <WaButton message={waMessages.harga} location="pricing_section" variant="lime" label="Tanya estimasi biaya" />
+          <a class="btn btn--outline-light" href={url('/harga/')}><span>Pelajari faktor harga</span><Icon name="arrow" size={18} /></a>
+        </div>
+        {!pricing.showNumbers && <ReviewFlag text="Harga numerik disembunyikan sampai disetujui client (website lama: mulai Rp350.000 / Rp400.000)." />}
+      </div>
+      <ul class="factors">
+        {priceFactors.map((f) => (
+          <li class="factor">
+            <span class="factor__icon"><Icon name={f.icon} /></span>
+            <div><h3>{f.title}</h3><p>{f.body}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- AREA -->
+  <section class="section" id="area" aria-labelledby="area-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <Label n="05" text="Area layanan" />
+          <h2 id="area-title" class="h2">Fokus di {mainArea.name}. Cek lokasi Anda lewat chat.</h2>
+        </div>
+        <p class="lead">Kami hanya mencantumkan area yang benar-benar dilayani. Untuk lokasi lain, tanyakan ketersediaan teknisi terlebih dahulu.</p>
+      </div>
+      <div class="area-grid">
+        <div class="area-main">
+          <svg class="area-main__pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Z"/></svg>
+          <span class="annot" style="margin:0">Area utama</span>
+          <h3>Sedot WC {mainArea.name}</h3>
+          <p class="muted">Rumah, kos/kontrakan, ruko, dan tempat usaha di wilayah {mainArea.name}. Sampaikan kecamatan dan kondisi akses jalan agar tim dapat menyiapkan kunjungan.</p>
+          <ReviewFlag text="Cakupan kecamatan Kota/Kabupaten Bekasi perlu dikonfirmasi." />
+          <div class="btn-row">
+            <a class="btn btn--primary" href={url(areaPath(mainArea.slug))}><span>Info area {mainArea.name}</span><Icon name="arrow" size={18} /></a>
+            <WaButton message={mainArea.whatsappMessage} location="area_section" area={mainArea.slug} variant="secondary" label="Chat" />
+          </div>
+        </div>
+        <div class="area-other">
+          <h3 class="h3">Wilayah lain di Jabodetabek</h3>
+          <p class="muted">Ketersediaan di wilayah berikut perlu dicek terlebih dahulu.</p>
+          <ul>
+            {otherAreas.map((a) => (
+              <li>
+                <WaButton message={a.whatsappMessage} location="area_section" area={a.slug} variant="plain" label={a.name} class="area-row">
+                  <small>Tanyakan ketersediaan</small>
+                </WaButton>
+              </li>
+            ))}
+          </ul>
+          <ReviewFlag text="Jakarta/Depok/Bogor/Tangerang disebut di website lama — belum dikonfirmasi untuk brand baru." />
+          <a class="link-arrow" href={url('/area-layanan/')}>Lihat detail area layanan <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section section--mint" id="cara-kami-bekerja" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="section-head">
+        <Label n="06" text="Yang bisa Anda harapkan" />
+        <h2 id="trust-title" class="h2">Proses yang jelas dari chat pertama.</h2>
+      </div>
+      <div class="commit-grid">
+        {commitments.map((c) => (
+          <div class="commit"><Icon name={c.icon} /><h3>{c.title}</h3><p>{c.body}</p></div>
+        ))}
+      </div>
+      {isPreview && (
+        <div>
+          <div class="doc-slot" aria-hidden="true">
+            {['Foto armada', 'Teknisi bekerja', 'Sebelum / sesudah', 'Review pelanggan'].map((t) => (
+              <div class="doc-slot__item"><Icon name="photo" />{t}</div>
+            ))}
+          </div>
+          <ReviewFlag block text="Slot dokumentasi & review asli — hanya tampil di preview. Di production, bagian ini otomatis tersembunyi sampai aset berizin tersedia." />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="faq-grid__aside">
+        <Label n="07" text="FAQ" />
+        <h2 id="faq-title" class="h2">Pertanyaan yang sering diajukan.</h2>
+        <p class="lead" style="margin:16px 0 24px">Belum menemukan jawaban? Tanyakan langsung, tim kami bantu jelaskan.</p>
+        <WaButton message={waMessages.general} location="faq" label="Tanya lewat WhatsApp" variant="secondary" />
+      </div>
+      <FaqList items={generalFaq} />
+    </div>
+  </section>
+
+  <CtaBand message={waMessages.home} location="final_cta" />
+</Base>

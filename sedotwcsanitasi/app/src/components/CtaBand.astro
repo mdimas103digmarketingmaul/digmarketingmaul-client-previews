@@ -1,0 +1,26 @@
+---
+import WaButton from './WaButton.astro';
+import Icon from './Icon.astro';
+import { url } from '../lib/site.ts';
+interface Props { message: string; location: string; service?: string; area?: string; bookingQuery?: string; title?: string; body?: string }
+const {
+  message, location, service, area, bookingQuery = '',
+  title = 'Ceritakan kendala Anda. Kami bantu cek kebutuhan layanan.',
+  body = 'Chat langsung lewat WhatsApp, atau isi form singkat agar informasi lokasi dan jadwal tersusun rapi.',
+} = Astro.props;
+---
+<section class="cta-band" aria-labelledby={`cta-${location}`}>
+  <div class="container cta-band__inner">
+    <svg class="cta-band__pipe" viewBox="0 0 400 200" aria-hidden="true"><path d="M-10 150h120a40 40 0 0 0 40-40V70a40 40 0 0 1 40-40h220" /></svg>
+    <div class="cta-band__copy">
+      <h2 id={`cta-${location}`}>{title}</h2>
+      <p>{body}</p>
+    </div>
+    <div class="cta-band__actions">
+      <WaButton message={message} location={location} service={service} area={area} variant="lime" size="lg" label="Chat WhatsApp sekarang" />
+      <a class="btn btn--outline-light btn--lg" href={url(`/booking/${bookingQuery}`)}>
+        <Icon name="list" size={20} /><span>Isi form booking</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+/** Isi <head>: meta SEO, canonical, OG/Twitter, JSON-LD, GTM loader (hanya jika ID valid). */
+import { business } from '../config/business.ts';
+import { isPreview, gtmId, canonicalFor, asset } from '../lib/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Route production, mis. "/layanan/sedot-wc/". */
+  path: string;
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, path, schema = [], noindex = false } = Astro.props;
+const canonical = canonicalFor(path);
+const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
+const ogImage = canonicalFor('/og-image.png');
+const validGtm = /^GTM-[A-Z0-9]+$/.test(gtmId) ? gtmId : '';
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#123524" />
+<link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:site_name" content={business.brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
+{validGtm && <script is:inline src={asset('/js/gtm-loader.js')} data-gtm-id={validGtm} async></script>}

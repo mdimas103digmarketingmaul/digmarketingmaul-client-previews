@@ -1,0 +1,1 @@
+import{t as c}from"./analytics.CG4R9mfB.js";document.addEventListener("click",e=>{const a=e.target?.closest("[data-wa-cta], [data-tel-cta]");if(!a)return;const t=a.dataset;a.hasAttribute("data-wa-cta")?c("click_whatsapp",{cta_location:t.ctaLocation,service_id:t.serviceId,area_slug:t.areaSlug}):c("click_phone",{cta_location:t.ctaLocation})});

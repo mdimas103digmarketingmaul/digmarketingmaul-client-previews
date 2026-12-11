@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import { business } from '../config/business.ts';
+import { gtmId } from '../lib/site.ts';
+import { url } from '../lib/site.ts';
+const updated = '11 Desember 2026';
+const analyticsActive = /^GTM-[A-Z0-9]+$/.test(gtmId);
+---
+<Base
+  title="Kebijakan Privasi"
+  description={`Kebijakan privasi ${business.brand}: bagaimana form booking, tautan WhatsApp, dan analytics menangani data Anda.`}
+  path="/kebijakan-privasi/"
+>
+  <PageHero
+    crumbs={[{ label: 'Kebijakan Privasi', path: '/kebijakan-privasi/' }]}
+    label="Privasi" icon="lock"
+    title="Kebijakan privasi"
+    lead={`Halaman ini menjelaskan cara ${business.brand} menangani informasi saat Anda menggunakan website ini. Terakhir diperbarui ${updated}.`}
+  />
+  <section class="section">
+    <div class="container">
+      <ReviewFlag block text="Draf berdasarkan implementasi teknis aktual. Wajib direview client/penasihat hukum (identitas pengelola & kontak privasi) sebelum production." />
+      <div class="prose">
+        <h2>1. Ringkasan</h2>
+        <p>Website ini tidak memiliki akun pengguna, sistem pembayaran, atau database pelanggan. Form booking berjalan di browser Anda dan tidak mengirim data ke server kami.</p>
+
+        <h2>2. Form booking</h2>
+        <p>Informasi yang Anda isi (misalnya nama, jenis layanan, lokasi, alamat atau link Maps, waktu yang diinginkan, dan keluhan) hanya digunakan untuk menyusun draf pesan WhatsApp. Saat Anda menekan tombol <strong>Lanjutkan ke WhatsApp</strong>, aplikasi atau situs WhatsApp terbuka dengan pesan tersebut, dan pesan baru terkirim setelah Anda sendiri menekan Kirim.</p>
+        <ul>
+          <li>Isi form tidak disimpan di server, <em>cookie</em>, maupun <em>localStorage</em>.</li>
+          <li>Isi form tidak dimasukkan ke URL halaman website dan tidak dikirim ke layanan analytics.</li>
+          <li>Isi form hilang ketika Anda menutup atau memuat ulang halaman.</li>
+        </ul>
+
+        <h2>3. WhatsApp</h2>
+        <p>Percakapan melalui WhatsApp tunduk pada ketentuan dan kebijakan privasi WhatsApp/Meta. Informasi yang Anda kirim lewat chat digunakan oleh tim kami untuk menanggapi pertanyaan, memberikan estimasi biaya, dan mengatur jadwal layanan.</p>
+
+        <h2>4. Analytics</h2>
+        {analyticsActive ? (
+          <p>Kami menggunakan Google Tag Manager/Google Analytics untuk memahami penggunaan website secara agregat, misalnya jumlah klik tombol WhatsApp dan halaman yang dikunjungi. Data yang dikirim terbatas pada jenis tombol, halaman, dan kategori layanan, tanpa nama, nomor telepon, alamat, maupun isi pesan Anda.</p>
+        ) : (
+          <p>Saat ini website tidak memuat alat analytics atau iklan pihak ketiga. Jika di kemudian hari analytics digunakan, data yang dikirim akan dibatasi pada informasi non-pribadi (seperti jenis tombol yang diklik dan halaman yang dikunjungi), dan kebijakan ini akan diperbarui.</p>
+        )}
+
+        <h2>5. Hosting</h2>
+        <p>Seperti umumnya website, penyedia hosting dapat mencatat data teknis (misalnya alamat IP, jenis browser, dan waktu akses) untuk keamanan dan keandalan layanan.</p>
+
+        <h2>6. Hak Anda</h2>
+        <p>Anda dapat meminta informasi, koreksi, atau penghapusan data yang telah Anda kirimkan kepada kami melalui WhatsApp dengan menghubungi kami lewat <a href={url('/kontak/')}>halaman kontak</a>.</p>
+
+        <h2>7. Perubahan kebijakan</h2>
+        <p>Kebijakan ini dapat diperbarui mengikuti perubahan layanan atau implementasi website. Tanggal pembaruan tercantum di bagian atas halaman.</p>
+      </div>
+    </div>
+  </section>
+</Base>

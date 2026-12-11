@@ -1,0 +1,6 @@
+---
+/** Label anotasi gaya gambar teknik: "01 — Layanan". */
+interface Props { n?: string; text: string; tone?: 'light' | 'dark' }
+const { n, text, tone = 'light' } = Astro.props;
+---
+<p class:list={['annot', `annot--${tone}`]}>{n && <span class="annot__n">{n}</span>}<span>{text}</span></p>

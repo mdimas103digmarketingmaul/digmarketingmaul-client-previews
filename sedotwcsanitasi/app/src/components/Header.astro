@@ -1,0 +1,58 @@
+---
+import Wordmark from './Wordmark.astro';
+import WaButton from './WaButton.astro';
+import Icon from './Icon.astro';
+import { mainNav } from '../config/pages.ts';
+import { url } from '../lib/site.ts';
+interface Props { current: string; waMessage: string; waLocation?: string }
+const { current, waMessage } = Astro.props;
+const isActive = (p: string) => current === p || (p !== '/' && current.startsWith(p));
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href={url('/')} aria-label="sedotwcsanitasi.id — Beranda"><Wordmark /></a>
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+        <span class="site-nav__icon-open"><Icon name="menu" /></span>
+        <span class="site-nav__icon-close"><Icon name="close" /></span>
+        <span class="sr-only" data-nav-label>Buka menu</span>
+      </button>
+      <div class="site-nav__panel" id="site-menu" data-nav-panel>
+        <ul>
+          {mainNav.map((n) => (
+            <li><a href={url(n.path)} aria-current={isActive(n.path) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+          <li class="site-nav__mobile-only"><a href={url('/kontak/')} aria-current={isActive('/kontak/') ? 'page' : undefined}>Kontak</a></li>
+          <li class="site-nav__mobile-only"><a href={url('/booking/')} aria-current={isActive('/booking/') ? 'page' : undefined}>Booking</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="site-header__cta">
+      <a class="btn btn--ghost btn--sm site-header__booking" href={url('/booking/')}>Booking</a>
+      <WaButton message={waMessage} location="header" size="sm" label="WhatsApp" />
+    </div>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+  const label = document.querySelector<HTMLElement>('[data-nav-label]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (toggle && panel && header) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('nav-open', open);
+      if (label) label.textContent = open ? 'Tutup menu' : 'Buka menu';
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); toggle.focus(); }
+    });
+    panel.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    matchMedia('(min-width: 960px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+    const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

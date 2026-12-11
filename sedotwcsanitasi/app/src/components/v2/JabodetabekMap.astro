@@ -1,0 +1,40 @@
+---
+/**
+ * Peta Jabodetabek interaktif (SVG inline). Batas wilayah: geoBoundaries IDN ADM2 (CC BY 3.0 IGO).
+ * Hover/fokus chip area (di luar komponen, atribut data-region) menyorot wilayah lewat CSS :has().
+ */
+import { mapViewBox, mapRegions, mapPin } from '../../data/jabodetabek-map.ts';
+interface Props { idPrefix?: string }
+const { idPrefix = 'jmap' } = Astro.props;
+const labelNudge: Record<string, [number, number]> = { jakarta: [-6, -6], bogor: [0, 30], depok: [6, 4], tangerang: [10, 22], bekasi: [8, 16] };
+---
+<figure class="jmap">
+  <svg viewBox={`0 0 ${mapViewBox.w} ${mapViewBox.h}`} role="img" aria-labelledby={`${idPrefix}-t`}>
+    <title id={`${idPrefix}-t`}>Peta wilayah Jabodetabek: Jakarta, Bogor, Depok, Tangerang, dan Bekasi, dengan penanda kantor di Pondok Melati, Bekasi</title>
+    <defs>
+      <pattern id={`${idPrefix}-grid`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e3efe6" stroke-width="1.5" /></pattern>
+    </defs>
+    <rect width={mapViewBox.w} height={mapViewBox.h} fill={`url(#${idPrefix}-grid)`} />
+    <text class="jmap__sea" x={mapViewBox.w / 2} y="38" text-anchor="middle">Laut Jawa</text>
+    <g class="jmap__regions">
+      {mapRegions.map((r) => <path class={`jmap__r jmap__r--${r.id}`} d={r.d} data-region-shape={r.id} />)}
+    </g>
+    <g class="jmap__labels" aria-hidden="true">
+      {mapRegions.map((r) => {
+        const [dx, dy] = labelNudge[r.id] ?? [0, 0];
+        return <text class={`jmap__label jmap__label--${r.id}`} x={r.label.x + dx} y={r.label.y + dy} text-anchor="middle">{r.name}</text>;
+      })}
+    </g>
+    <g class="jmap__pin" transform={`translate(${mapPin.x} ${mapPin.y})`}>
+      <circle class="jmap__pulse" r="18" />
+      <circle class="jmap__pulse jmap__pulse--2" r="18" />
+      <path d="M0 0c-3-9-15-15-15-28a15 15 0 0 1 30 0C15-15 3-9 0 0Z" fill="#dc2626" stroke="#fff" stroke-width="3" />
+      <circle cy="-28" r="5.5" fill="#fff" />
+      <g class="jmap__tag" transform="translate(22 -44)">
+        <rect width="212" height="40" rx="20" />
+        <text x="106" y="25" text-anchor="middle">Kantor · Pondok Melati</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption class="jmap__credit">Batas wilayah: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> (CC BY 3.0 IGO), disederhanakan. Posisi penanda perkiraan.</figcaption>
+</figure>

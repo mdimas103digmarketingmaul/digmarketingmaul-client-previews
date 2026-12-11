@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business } from '../config/business.ts';
+import { services } from '../config/services.ts';
+import { waMessages } from '../config/messages.ts';
+const principles = [
+  { icon: 'chat', title: 'Mudah dihubungi', body: 'Konsultasi lewat WhatsApp tanpa registrasi, akun, atau aplikasi tambahan.' },
+  { icon: 'check-circle', title: 'Estimasi yang dijelaskan', body: 'Faktor biaya dijelaskan sebelum pengerjaan, bukan setelah pekerjaan selesai.' },
+  { icon: 'calendar', title: 'Jadwal yang disepakati', body: 'Waktu kedatangan dikonfirmasi bersama Anda sesuai ketersediaan teknisi.' },
+  { icon: 'lock', title: 'Menghormati privasi', body: 'Website tidak menyimpan data form. Informasi hanya dikirim lewat chat yang Anda pilih.' },
+];
+---
+<Base
+  title="Tentang Kami"
+  description={`Tentang ${business.brand}: layanan sedot WC, WC mampet, dan saluran mampet yang mudah dihubungi dengan proses estimasi yang jelas.`}
+  path="/tentang-kami/"
+  waMessage={waMessages.about}
+>
+  <PageHero
+    crumbs={[{ label: 'Tentang Kami', path: '/tentang-kami/' }]}
+    label="Tentang" icon="home"
+    title={`Tentang ${business.brand}`}
+    lead={`${business.brand} membantu rumah tangga dan tempat usaha menangani kendala sanitasi, dari septic tank penuh hingga saluran tersumbat, dengan proses konsultasi yang praktis dan estimasi yang jelas.`}
+  >
+    <WaButton message={waMessages.about} location="about_hero" size="lg" label="Chat WhatsApp" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="prose">
+        <Label n="01" text="Yang kami kerjakan" />
+        <h2>Fokus pada kendala sanitasi sehari-hari</h2>
+        <p>Kami melayani kebutuhan berikut untuk rumah, kos/kontrakan, ruko, dan tempat usaha:</p>
+        <ul>{services.map((s) => <li><strong>{s.name}</strong>: {s.summary}</li>)}</ul>
+        <p>Setiap permintaan diawali konsultasi agar tim memahami kondisi lokasi sebelum memberikan estimasi dan jadwal.</p>
+      </div>
+      <div class="stack">
+        <ReviewFlag block text="Bagian profil bisnis (sejak kapan beroperasi, jumlah teknisi/armada, badan usaha, izin, praktik pembuangan limbah) sengaja tidak ditulis sampai ada data terverifikasi dari client." />
+        <div class="callout">
+          <Icon name="flag" />
+          <div>
+            <h3>Informasi bisnis yang kami tampilkan</h3>
+            <p>Kami hanya mencantumkan informasi yang dapat dipertanggungjawabkan. Detail operasional seperti jam layanan dan cakupan area dikonfirmasi langsung oleh tim melalui WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container">
+      <div class="section-head"><Label n="02" text="Prinsip kerja" /><h2 class="h2">Cara kami melayani</h2></div>
+      <div class="commit-grid">
+        {principles.map((c) => <div class="commit"><Icon name={c.icon} /><h3>{c.title}</h3><p>{c.body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand message={waMessages.about} location="about_final_cta" />
+</Base>

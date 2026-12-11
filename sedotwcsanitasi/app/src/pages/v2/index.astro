@@ -1,0 +1,420 @@
+---
+/**
+ * PREVIEW 2 — one-page. Semua informasi dalam satu halaman, form booking di bagian bawah.
+ * Selalu noindex (opsi desain) sampai dipilih menjadi beranda.
+ */
+import '@fontsource-variable/plus-jakarta-sans';
+import '../../styles/global.css';
+import '../../styles/v2.css';
+import SeoHead from '../../components/SeoHead.astro';
+import GtmNoscript from '../../components/GtmNoscript.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import Icon from '../../components/Icon.astro';
+import Label from '../../components/Label.astro';
+import WaButton from '../../components/WaButton.astro';
+import ReviewFlag from '../../components/ReviewFlag.astro';
+import ReviewPanel from '../../components/ReviewPanel.astro';
+import StickyCta from '../../components/StickyCta.astro';
+import FaqList from '../../components/FaqList.astro';
+import ProblemSelector from '../../components/ProblemSelector.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import ColorIcon from '../../components/v2/ColorIcon.astro';
+import StoryScene from '../../components/v2/StoryScene.astro';
+import JabodetabekMap from '../../components/v2/JabodetabekMap.astro';
+import { business, isPhoneActive, mapsUrl } from '../../config/business.ts';
+import { waMessages } from '../../config/messages.ts';
+import { services, extraServices } from '../../config/services.ts';
+import { problems } from '../../config/problems.ts';
+import { areas } from '../../config/areas.ts';
+import { generalFaq } from '../../config/faq.ts';
+import { pricing, priceFactors, priceCards, priceFootnote, showPriceCards } from '../../config/pricing.ts';
+import {
+  heroProblems, perks, storySteps, mainServiceCards, extraServiceIcons, whenToCall, v2Review,
+} from '../../config/v2.ts';
+import { isPreview, asset, canonicalFor } from '../../lib/site.ts';
+import { buildWhatsAppUrl } from '../../lib/whatsapp.ts';
+
+const phone = isPhoneActive();
+const maps = mapsUrl();
+const svcMsg = (id: string) => services.find((s) => s.id === id)?.whatsappMessage ?? waMessages.services;
+const probMsg = (id: string) => problems.find((p) => p.id === id)?.whatsappMessage ?? waMessages.general;
+
+// Kartu harga: production hanya jika angka disetujui; preview menampilkan layout dengan placeholder.
+const priceMode: 'cards' | 'factors' = showPriceCards() ? 'cards' : 'factors';
+
+// Urutan area di chip: kantor (Bekasi) dulu.
+const areaOrder = ['bekasi', 'jakarta', 'depok', 'bogor', 'tangerang'];
+const areaList = areaOrder.map((s) => areas.find((a) => a.slug === s)).filter((a) => a !== undefined);
+
+const faqItems = [generalFaq[0], generalFaq[1], generalFaq[2], generalFaq[3], generalFaq[5]];
+
+const orgId = `${business.siteUrl}/#organization`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: business.brand,
+    url: canonicalFor('/'),
+    ...(phone ? { telephone: `+${business.phoneNumber}` } : {}),
+    ...(business.address
+      ? { address: { '@type': 'PostalAddress', streetAddress: 'Jln. Poris Raya No.27 RT 006 / RW 013, Rawabacang, Jatirahayu', addressLocality: 'Pondok Melati, Bekasi', postalCode: '17414', addressRegion: 'Jawa Barat', addressCountry: 'ID' } }
+      : {}),
+  },
+];
+const title = `Sedot WC & Perbaikan Sanitasi Jabodetabek | ${business.brand}`;
+const description = 'Sedot WC, kuras septic tank, WC mampet, dan saluran mampet di Jabodetabek. Kantor di Pondok Melati, Bekasi. Chat WhatsApp atau isi form booking 3 langkah.';
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <SeoHead title={title} description={description} path="/v2/" schema={schema} noindex />
+    <link rel="preload" as="image" href={asset('/img/armada-800.webp')} imagesrcset={`${asset('/img/armada-800.webp')} 800w, ${asset('/img/armada-1400.webp')} 1400w`} imagesizes="(min-width: 1024px) 600px, 92vw" fetchpriority="high" />
+  </head>
+  <body class:list={['p2', { 'is-preview': isPreview }]}>
+    <GtmNoscript />
+    <a class="skip-link" href="#main">Langsung ke konten</a>
+
+    <header class="p2-header" data-header>
+      <div class="container p2-header__in">
+        <a class="p2-header__brand" href="#top" aria-label={`${business.brand} — kembali ke atas`}><Wordmark /></a>
+        <nav class="p2-nav" aria-label="Navigasi halaman">
+          <ul>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#cek-masalah">Cek masalah</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#area">Area</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="p2-header__cta">
+          <a class="btn btn--ghost btn--sm p2-header__book" href="#booking">Booking</a>
+          <WaButton message={waMessages.home} location="header" size="sm" label="WhatsApp" />
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- HERO -->
+      <section class="p2-hero" id="top" aria-labelledby="p2-h1">
+        <div class="container p2-hero__grid">
+          <div class="p2-hero__head">
+            {business.addressShort && maps && (
+              <a class="p2-addr" href={maps} target="_blank" rel="noopener noreferrer">
+                <ColorIcon name="pin" size={20} /><span>{business.addressShort}</span><Icon name="external" size={14} />
+              </a>
+            )}
+            <h1 id="p2-h1" class="p2-h1">Sedot WC dan Perbaikan Sanitasi <span class="p2-hl">Jabodetabek</span></h1>
+          </div>
+
+          <div class="p2-hero__visual">
+            <div class="p2-stage">
+              <span class="p2-stage__road" aria-hidden="true"></span>
+              <img
+                class="p2-stage__truck"
+                src={asset('/img/armada-800.webp')}
+                srcset={`${asset('/img/armada-800.webp')} 800w, ${asset('/img/armada-1400.webp')} 1400w`}
+                sizes="(min-width: 1024px) 600px, 92vw"
+                width="1400" height="932"
+                alt={`Truk sedot WC armada ${business.brand} berwarna merah dengan tangki dan selang biru`}
+                fetchpriority="high"
+              />
+              <span class="p2-stage__tag"><Icon name="check-circle" size={16} />Armada kami</span>
+            </div>
+          </div>
+
+          <div class="p2-hero__body">
+            <p class="p2-ask">Lagi mengalami ini?</p>
+            <ul class="p2-probs">
+              {heroProblems.map((p) => (
+                <li>
+                  <a class="p2-prob" href={buildWhatsAppUrl(p.message)} target="_blank" rel="noopener noreferrer" data-wa-cta data-cta-location="hero_problem">
+                    <span class="p2-prob__ico"><ColorIcon name={p.icon} size={42} /></span>
+                    <span class="p2-prob__t"><strong>{p.label}</strong><span>{p.hint}</span></span>
+                    <span class="p2-prob__go" aria-hidden="true"><Icon name="whatsapp" size={18} /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="p2-hero__actions">
+              <WaButton message={waMessages.home} location="hero" size="lg" label="Chat WhatsApp" />
+              <a class="btn btn--secondary btn--lg" href="#booking"><Icon name="list" size={20} /><span>Isi form booking</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <ul class="p2-perks" aria-label="Keunggulan">
+            {perks.map((k) => <li><ColorIcon name={k.icon} size={34} flat /><span>{k.label}</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <!-- CERITA -->
+      <section class="p2-sec p2-story" aria-labelledby="story-title">
+        <div class="container">
+          <div class="p2-head p2-head--center">
+            <h2 id="story-title" class="h2">Dari mampet jadi lega.</h2>
+          </div>
+          <ol class="p2-story__list">
+            {storySteps.map((s) => (
+              <li class:list={['p2-frame', `p2-frame--${s.scene}`, 'p2-reveal']}>
+                <div class="p2-frame__art"><StoryScene scene={s.scene} title={s.title} /></div>
+                <div class="p2-frame__body">
+                  <span class="p2-frame__n">{String(s.scene).padStart(2, '0')}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.caption}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- LAYANAN -->
+      <section class="p2-sec" id="layanan" aria-labelledby="svc-title">
+        <div class="container">
+          <div class="p2-head">
+            <Label n="01" text="Layanan" />
+            <h2 id="svc-title" class="h2">Layanan kami</h2>
+          </div>
+          <div class="p2-svc">
+            {mainServiceCards.map((c) => (
+              <article class="p2-card p2-reveal">
+                <div class:list={['p2-card__media', { 'p2-card__media--photo': c.id === 'sedot-wc' }]}>
+                  {c.id === 'sedot-wc'
+                    ? <img src={asset('/img/armada-800.webp')} width="800" height="532" alt="" loading="lazy" decoding="async" />
+                    : <ColorIcon name={c.icon} size={168} />}
+                  {c.id === 'sedot-wc' && <span class="p2-card__badge">Armada kami</span>}
+                </div>
+                <div class="p2-card__body">
+                  <h3>{c.title}</h3>
+                  <p>{c.line}</p>
+                </div>
+                <div class="p2-card__foot">
+                  <a class="btn p2-btn-outline" href="#booking" data-book-service={c.id} data-cta-location="service_card">Pesan layanan</a>
+                  <WaButton message={svcMsg(c.id)} location="service_card" service={c.id} variant="plain" label={`Chat WhatsApp soal ${c.title}`} class="p2-wa-ico" />
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h3 class="p2-subtitle">Layanan lainnya</h3>
+          <div class="p2-extra">
+            {extraServices.map((x) => (
+              <article class="p2-mini p2-reveal">
+                <span class="p2-mini__ico"><ColorIcon name={extraServiceIcons[x.id]} size={30} flat /></span>
+                <div>
+                  <h4>{x.name}</h4>
+                  <p>{x.summary}</p>
+                  <div class="p2-mini__links">
+                    <a class="btn p2-btn-outline p2-btn-outline--sm" href="#booking" data-book-extra={x.id} data-cta-location="extra_service">Pesan layanan</a>
+                    <WaButton message={x.whatsappMessage} location="extra_service" variant="plain" label={`Chat WhatsApp soal ${x.name}`} class="p2-wa-ico p2-wa-ico--sm" />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <ReviewFlag text="Layanan lainnya dari daftar layanan website existing; deskripsi ditulis ulang." />
+        </div>
+      </section>
+
+      <!-- KAPAN HARUS PANGGIL -->
+      <section class="p2-sec p2-sec--tight" aria-labelledby="when-title">
+        <div class="container">
+          <div class="p2-when">
+            <h2 id="when-title" class="h2 p2-when__title">Kapan harus panggil jasa sedot WC?</h2>
+            <div class="p2-when__grid">
+              <div class="p2-when__card p2-when__card--signs p2-reveal">
+                <h3><ColorIcon name="warning" size={26} />{whenToCall.signs.title}</h3>
+                <ul>{whenToCall.signs.items.map((t) => <li>{t}</li>)}</ul>
+                <a class="p2-when__cta" href="#booking" data-book-service="sedot-wc" data-book-problem="septic-penuh" data-cta-location="when_to_call">Booking sedot septic tank <Icon name="arrow" size={16} /></a>
+              </div>
+              <div class="p2-when__card p2-when__card--causes p2-reveal">
+                <h3><ColorIcon name="ban" size={26} />{whenToCall.causes.title}</h3>
+                <ul>{whenToCall.causes.items.map((t) => <li>{t}</li>)}</ul>
+                <WaButton message={probMsg('saluran-tersumbat')} location="when_to_call" variant="plain" label="Tanya soal mampet" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CEK MASALAH -->
+      <section class="p2-sec section--mint" id="cek-masalah" aria-labelledby="sel-title">
+        <div class="container">
+          <div class="p2-head">
+            <Label n="02" text="Cek masalah" />
+            <h2 id="sel-title" class="h2">Apa masalah yang Anda alami?</h2>
+          </div>
+          <ProblemSelector booking="inpage" intro="Bagian sistem yang terkait akan disorot, lengkap dengan tombol chat atau booking." />
+        </div>
+      </section>
+
+      <!-- HARGA -->
+      <section class="p2-sec" id="harga" aria-labelledby="price-title">
+        <div class="container">
+          <div class="p2-head">
+            <Label n="03" text="Harga" />
+            <h2 id="price-title" class="h2">Harga jelas sebelum dikerjakan.</h2>
+          </div>
+
+          {priceMode === 'cards' ? (
+            <div>
+              <div class="p2-prices">
+                {priceCards.map((c, i) => (
+                  <article class:list={['p2-price', 'p2-reveal', { 'p2-price--main': i === 0 }]}>
+                    {c.badge && <span class="p2-price__badge">{c.badge}</span>}
+                    <h3>{c.title}</h3>
+                    {c.price
+                      ? <p class="p2-price__num">{c.price}</p>
+                      : c.highlight
+                        ? <p class="p2-price__num p2-price__num--hl">{c.highlight}</p>
+                        : <p class="p2-price__num p2-price__num--ask">Tanya harga</p>}
+                    <p class="p2-price__unit">{c.unit}</p>
+                    <p class="p2-price__note">{c.note}</p>
+                    {c.price
+                      ? <a class="p2-price__cta" href="#booking" data-book-service={c.service} data-cta-location="price_card">Pesan <Icon name="arrow" size={16} /></a>
+                      : <WaButton message={`Halo, saya dari ${business.brand}. Saya ingin tanya harga: ${c.title.toLowerCase()}.`} location="price_card" variant="plain" label="Tanya harga" class="p2-price__cta" />}
+                  </article>
+                ))}
+              </div>
+              <p class="p2-price-foot"><Icon name="check-circle" size={20} /><span>{priceFootnote}</span></p>
+              <ReviewFlag block text="Rp450.000 mengikuti referensi harga yang dikirim owner — mohon dicek sebelum live. Harga lain: Tanya harga." />
+            </div>
+          ) : (
+            <div class="p2-factors-wrap">
+              <ul class="p2-factors">
+                {priceFactors.map((f) => <li><Icon name={f.icon} size={20} />{f.title}</li>)}
+              </ul>
+              <p class="muted">{pricing.neutralCopy}</p>
+            </div>
+          )}
+          <div class="btn-row p2-price-cta">
+            <WaButton message={waMessages.harga} location="pricing_section" label="Tanya estimasi biaya" />
+          </div>
+        </div>
+      </section>
+
+      <!-- AREA -->
+      <section class="p2-sec section--mint" id="area" aria-labelledby="area-title">
+        <div class="container p2-area">
+          <JabodetabekMap />
+          <div class="p2-area__aside">
+            <Label n="04" text="Area layanan" />
+            <h2 id="area-title" class="h2">Melayani Jabodetabek.</h2>
+            <p class="lead">Kantor di Pondok Melati, Bekasi. Cek lokasi Anda lewat chat.</p>
+            <ul class="p2-areas">
+              {areaList.map((a) => (
+                <li>
+                  <WaButton message={a.whatsappMessage} location="area_section" area={a.slug} variant="plain" label={a.name} class="p2-area-chip" data-region={a.slug}>
+                    {a.slug === 'bekasi' ? <small class="p2-area-chip__k">Kantor</small> : <small>Cek lokasi</small>}
+                  </WaButton>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="p2-sec" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="faq-grid__aside">
+            <Label n="05" text="FAQ" />
+            <h2 id="faq-title" class="h2">Pertanyaan umum.</h2>
+            <div style="margin-top:20px"><WaButton message={waMessages.general} location="faq" label="Tanya lewat WhatsApp" variant="secondary" /></div>
+          </div>
+          <FaqList items={faqItems} />
+        </div>
+      </section>
+
+      <!-- BOOKING -->
+      <section class="p2-sec p2-booking" id="booking" aria-labelledby="book-title">
+        <div class="container">
+          <div class="p2-head p2-head--center">
+            <Label n="06" text="Booking" />
+            <h2 id="book-title" class="h2">Pesan sekarang, jadwal kami atur bersama Anda.</h2>
+            <p class="lead">Tiga langkah singkat. Hasilnya pesan WhatsApp yang tinggal Anda kirim.</p>
+          </div>
+          <div class="bk-grid">
+            <div class="bk-card"><BookingForm heading="h3" /></div>
+            <aside class="p2-side" aria-label="Preview pesan & kontak">
+              <figure class="p2-chat" aria-labelledby="chat-cap">
+                <div class="p2-chat__bar">
+                  <span class="p2-chat__avatar" aria-hidden="true"><Icon name="whatsapp" size={18} /></span>
+                  <div><strong>{business.brand}</strong><span>Preview pesan WhatsApp</span></div>
+                </div>
+                <div class="p2-chat__body">
+                  <p class="p2-chat__hint" id="chat-cap">Pesan ini ikut berubah sesuai isian form. Belum terkirim sampai Anda menekan Kirim di WhatsApp.</p>
+                  <div class="p2-chat__bubble"><pre data-live-preview aria-live="off">Halo {business.brand}, saya ingin memesan / konsultasi layanan.</pre><span class="p2-chat__meta" aria-hidden="true">draf <Icon name="check" size={14} /></span></div>
+                </div>
+              </figure>
+              <div class="p2-contact">
+                <div class="p2-contact__row">
+                  <span class="p2-contact__ico p2-contact__ico--wa"><Icon name="whatsapp" /></span>
+                  <div><span class="p2-contact__k">WhatsApp & telepon{business.serviceHours && ` · ${business.serviceHours}`}</span><strong>{business.whatsappDisplay}</strong></div>
+                </div>
+                <div class="p2-contact__btns">
+                  <WaButton message={waMessages.booking} location="booking_aside" label="Chat tanpa form" />
+                  {phone && <a class="btn btn--secondary" href={`tel:+${business.phoneNumber}`} data-tel-cta data-cta-location="booking_aside" aria-label={`Telepon ${business.phoneDisplay}`}><Icon name="phone" size={20} /></a>}
+                </div>
+                {business.address && maps && (
+                  <a class="p2-contact__row p2-contact__row--link" href={maps} target="_blank" rel="noopener noreferrer">
+                    <span class="p2-contact__ico p2-contact__ico--pin"><Icon name="pin" /></span>
+                    <div><span class="p2-contact__k">Alamat · buka Maps</span><span class="p2-contact__addr">{business.address}</span></div>
+                  </a>
+                )}
+                <p class="p2-contact__note"><Icon name="lock" size={16} />Form tidak menyimpan data Anda. Tanpa akun, OTP, atau pembayaran.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="p2-footer">
+      <div class="container p2-footer__in">
+        <div class="p2-footer__brand">
+          <Wordmark tone="light" />
+          <p>Sedot WC, kuras septic tank, WC & saluran mampet di Jabodetabek. Garansi 30 hari, utamakan tanpa bongkar.</p>
+        </div>
+        <ul class="p2-footer__list">
+          {business.address && <li><Icon name="pin" size={18} /><span>{business.address}</span></li>}
+          <li><Icon name="whatsapp" size={18} /><span><a href={buildWhatsAppUrl(waMessages.kontak)} target="_blank" rel="noopener noreferrer" data-wa-cta data-cta-location="footer">{business.whatsappDisplay}</a>{phone && <> · <a href={`tel:+${business.phoneNumber}`} data-tel-cta data-cta-location="footer">Telepon</a></>}{business.serviceHours && <> · {business.serviceHours}</>}</span></li>
+        </ul>
+      </div>
+      <div class="container p2-footer__bottom">
+        <span>© {new Date().getFullYear()} {business.brand}</span>
+      </div>
+    </footer>
+
+    <StickyCta message={waMessages.home} bookingHref="#booking" showBookingWithPhone />
+    <ReviewPanel items={v2Review} />
+
+    <script>
+      import '../../scripts/cta-tracking.ts';
+      import '../../scripts/booking-form.ts';
+      const html = document.documentElement;
+      document.addEventListener('focusin', (e) => {
+        if ((e.target as HTMLElement).matches('input:not([type=radio]):not([type=checkbox]), textarea, select')) html.classList.add('kb-open');
+      });
+      document.addEventListener('focusout', () => html.classList.remove('kb-open'));
+
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Reveal halus saat elemen masuk viewport (konten tetap terlihat tanpa JS / reduced motion).
+      const items = document.querySelectorAll<HTMLElement>('.p2-reveal');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.classList.add('p2-anim');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

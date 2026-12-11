@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { areas, areaPath, type Area } from '../config/areas.ts';
+import { services, servicePath } from '../config/services.ts';
+import { url } from '../lib/site.ts';
+import { serviceSchema } from '../lib/schema.ts';
+
+/** Landing page lokal — hanya untuk area dengan hasPage (konten lokal siap). */
+export function getStaticPaths() {
+  return areas.filter((a) => a.hasPage).map((a) => ({ params: { area: a.slug }, props: { area: a } }));
+}
+const { area: a } = Astro.props as { area: Area };
+const path = areaPath(a.slug);
+const q = `?layanan=sedot-wc&area=${a.slug}`;
+const faq = [
+  { q: `Apakah seluruh wilayah ${a.name} bisa dilayani?`, a: `Sampaikan kecamatan atau link lokasi Anda. Tim akan mengonfirmasi apakah lokasi tersebut terjangkau beserta jadwal yang tersedia.` },
+  { q: 'Rumah saya di gang sempit. Apakah tetap bisa?', a: 'Pilih "Gang sempit" di form atau ceritakan lewat chat. Akses kendaraan dan jarak selang akan dicek bersama sebelum jadwal dikonfirmasi.' },
+  { q: `Berapa biaya sedot WC di ${a.name}?`, a: 'Biaya bergantung pada volume septic tank, akses kendaraan, jarak selang, dan jenis kendala. Estimasi dikonfirmasi lewat WhatsApp sebelum pengerjaan.' },
+  { q: 'Apakah perlu ada orang di lokasi?', a: 'Sebaiknya ada penghuni atau perwakilan yang dapat menunjukkan titik septic tank dan akses lokasi. Hal ini bisa dikoordinasikan saat konfirmasi jadwal.' },
+];
+const contexts = [
+  { icon: 'home', title: 'Perumahan & cluster', body: 'Sampaikan nama perumahan atau cluster dan apakah perlu izin masuk dari pihak pengelola.' },
+  { icon: 'truck', title: 'Gang & jalan sempit', body: 'Jelaskan lebar akses dan perkiraan jarak dari tempat parkir terdekat ke titik septic tank.' },
+  { icon: 'kos', title: 'Kos & kontrakan', body: 'Untuk banyak kamar mandi, sebutkan jumlah kloset yang bermasalah dan jumlah penghuni.' },
+  { icon: 'store', title: 'Ruko & tempat usaha', body: 'Informasikan jam operasional usaha agar jadwal pengerjaan tidak mengganggu aktivitas.' },
+];
+---
+<Base
+  title={`Jasa Sedot WC ${a.name}`}
+  description={`Jasa sedot WC dan septic tank di ${a.name}. Konsultasikan lokasi, akses kendaraan, dan jadwal melalui WhatsApp. Estimasi biaya dikonfirmasi sebelum pengerjaan.`}
+  path={path}
+  waMessage={a.whatsappMessage}
+  area={a.slug}
+  service="sedot-wc"
+  bookingQuery={q}
+  schema={[serviceSchema({ name: `Sedot WC ${a.name}`, serviceType: 'Sedot WC & Septic Tank', description: `Layanan sedot WC dan septic tank wilayah ${a.name}.`, path })]}
+>
+  <PageHero
+    crumbs={[{ label: 'Area Layanan', path: '/area-layanan/' }, { label: `Sedot WC ${a.name}`, path }]}
+    label="Area" icon="pin"
+    title={`Jasa Sedot WC ${a.name}`}
+    lead={`Septic tank penuh atau WC mampet di ${a.name}? Kirim kecamatan dan kondisi akses lokasi Anda. Tim kami bantu cek kebutuhan, estimasi biaya, dan jadwal kunjungan.`}
+  >
+    <WaButton message={a.whatsappMessage} location="area_hero" area={a.slug} service="sedot-wc" size="lg" label={`Chat untuk ${a.name}`} />
+    <a class="btn btn--secondary btn--lg" href={url(`/booking/${q}`)}><Icon name="list" size={20} /><span>Booking</span></a>
+    <ReviewFlag slot="after" text="Konfirmasi cakupan (Kota/Kabupaten, kecamatan) & tambahkan dokumentasi lokal asli agar halaman ini punya nilai lokal penuh." />
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <Label n="01" text={`Lokasi di ${a.name}`} />
+        <h2 class="h2">Setiap lokasi punya kondisi akses yang berbeda</h2>
+        <p class="lead">Informasi berikut membantu tim menyiapkan kendaraan dan peralatan yang sesuai.</p>
+      </div>
+      <div class="commit-grid">
+        {contexts.map((c) => <div class="commit"><Icon name={c.icon} /><h3>{c.title}</h3><p>{c.body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container two-col">
+      <div>
+        <Label n="02" text="Kecamatan" />
+        <h2 class="h2">Tulis kecamatan Anda saat konsultasi</h2>
+        <p class="lead" style="margin-top:16px">Ketik kecamatan di form booking (tersedia saran otomatis) atau sebutkan di chat. Ketersediaan dan jadwal dikonfirmasi oleh tim.</p>
+      </div>
+      <div class="panel">
+        <h3 class="h3" style="margin-bottom:14px">Kecamatan di Kota {a.name}</h3>
+        <ul class="district-list">{a.districts.map((d) => <li>{d}</li>)}</ul>
+        <ReviewFlag block text="Daftar ini data administratif, bukan klaim cakupan. Ubah label menjadi 'Area yang dilayani' setelah dikonfirmasi." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><Label n="03" text="Layanan" /><h2 class="h2">Layanan yang bisa dikonsultasikan</h2></div>
+      <div class="related">
+        {services.map((s) => <a href={url(servicePath(s.id))}><Icon name={s.icon} /><span>{s.name}</span><Icon name="arrow" size={18} /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container faq-grid">
+      <div class="faq-grid__aside"><Label n="04" text="FAQ" /><h2 class="h2">Pertanyaan seputar sedot WC {a.name}</h2></div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand message={a.whatsappMessage} location="area_final_cta" area={a.slug} service="sedot-wc" bookingQuery={q} />
+</Base>

@@ -1,0 +1,20 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './Icon.astro';
+interface Props { crumbs: { label: string; path: string }[]; label?: string; title: string; lead: string; icon?: string }
+const { crumbs, title, lead, icon } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-hero__grid">
+      <div>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="btn-row"><slot /></div>
+        <slot name="after" />
+      </div>
+      {icon && <div class="page-hero__icon" aria-hidden="true"><Icon name={icon} /></div>}
+    </div>
+  </div>
+</section>

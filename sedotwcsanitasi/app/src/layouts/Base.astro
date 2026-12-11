@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import ReviewPanel from '../components/ReviewPanel.astro';
+import { business } from '../config/business.ts';
+import { waMessages } from '../config/messages.ts';
+import SeoHead from '../components/SeoHead.astro';
+import GtmNoscript from '../components/GtmNoscript.astro';
+import { isPreview } from '../lib/site.ts';
+
+interface Props {
+  /** Judul halaman (tanpa brand). Untuk beranda gunakan fullTitle. */
+  title: string;
+  fullTitle?: string;
+  description: string;
+  /** Route production, mis. "/layanan/sedot-wc/". */
+  path: string;
+  schema?: Record<string, unknown>[];
+  waMessage?: string;
+  service?: string;
+  area?: string;
+  bookingQuery?: string;
+  hideStickyBooking?: boolean;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title, fullTitle, description, path, schema = [],
+  waMessage = waMessages.general, service, area, bookingQuery, hideStickyBooking = false,
+  noindex = false, bodyClass,
+} = Astro.props;
+
+const pageTitle = fullTitle ?? `${title} | ${business.brand}`;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <SeoHead title={pageTitle} description={description} path={path} schema={schema} noindex={noindex} />
+  </head>
+  <body class:list={[bodyClass, { 'is-preview': isPreview }]}>
+    <GtmNoscript />
+    <a class="skip-link" href="#main">Langsung ke konten</a>
+    <Header current={path} waMessage={waMessage} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <StickyCta message={waMessage} service={service} area={area} bookingQuery={bookingQuery} hideBooking={hideStickyBooking} />
+    <ReviewPanel />
+    <script>
+      import '../scripts/cta-tracking.ts';
+      // Sembunyikan sticky CTA ketika keyboard virtual terbuka (input fokus).
+      const html = document.documentElement;
+      document.addEventListener('focusin', (e) => {
+        if ((e.target as HTMLElement).matches('input:not([type=radio]):not([type=checkbox]), textarea, select')) html.classList.add('kb-open');
+      });
+      document.addEventListener('focusout', () => html.classList.remove('kb-open'));
+    </script>
+  </body>
+</html>

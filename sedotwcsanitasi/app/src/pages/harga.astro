@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pricing, priceFactors } from '../config/pricing.ts';
+import { waMessages } from '../config/messages.ts';
+import { generalFaq } from '../config/faq.ts';
+import { url } from '../lib/site.ts';
+const faq = [
+  generalFaq[1],
+  { q: 'Mengapa tidak ada harga pasti di website?', a: 'Kondisi setiap lokasi berbeda, misalnya ukuran septic tank, akses kendaraan, dan jarak selang. Agar tidak menyesatkan, estimasi diberikan setelah tim memahami kondisi Anda.' },
+  { q: 'Apakah ada biaya tambahan di lokasi?', a: 'Jika ditemukan kondisi yang berbeda dari informasi awal, tim akan menjelaskan dan mengonfirmasi dengan Anda terlebih dahulu sebelum melanjutkan pekerjaan.' },
+  { q: 'Bagaimana cara mendapatkan estimasi lebih cepat?', a: 'Isi form booking atau kirim informasi lokasi, akses kendaraan, perkiraan jarak selang, dan foto kondisi sekaligus di chat pertama.' },
+];
+---
+<Base
+  title="Harga Sedot WC: Faktor Biaya & Cara Estimasi"
+  description="Faktor yang memengaruhi harga sedot WC, WC mampet, dan saluran mampet: volume, akses, jarak selang, kendala, dan area. Konsultasikan estimasi via WhatsApp."
+  path="/harga/"
+  waMessage={waMessages.harga}
+>
+  <PageHero
+    crumbs={[{ label: 'Harga', path: '/harga/' }]}
+    label="Harga" icon="ruler"
+    title="Harga sedot WC: transparan sejak estimasi"
+    lead={`${pricing.neutralCopy} Tim akan menjelaskan perkiraan biaya berdasarkan informasi yang Anda berikan, sebelum pengerjaan dimulai.`}
+  >
+    <WaButton message={waMessages.harga} location="pricing_hero" size="lg" label="Tanya estimasi biaya" />
+    <a class="btn btn--secondary btn--lg" href={url('/booking/')}><Icon name="list" size={20} /><span>Isi form agar estimasi lebih cepat</span></a>
+  </PageHero>
+
+  {pricing.showNumbers && pricing.items.length > 0 && (
+    <section class="section section--tight">
+      <div class="container">
+        <ul class="factors factors--light">
+          {pricing.items.map((p) => <li class="factor"><span class="factor__icon"><Icon name="check" /></span><div><h3>{p.label}: {p.price} / {p.unit}</h3><p>{p.terms}</p></div></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <Label n="01" text="Faktor biaya" />
+        <h2 class="h2">Lima hal yang menentukan estimasi</h2>
+        <p class="lead" style="margin:16px 0">Semakin lengkap informasi di awal, semakin cepat dan akurat estimasi yang bisa diberikan tim.</p>
+        <ReviewFlag block text="Tabel harga siap ditampilkan via pricing.ts (showNumbers + items) setelah tarif, satuan, dan syarat disetujui client." />
+      </div>
+      <ul class="factors factors--light">
+        {priceFactors.map((f) => <li class="factor"><span class="factor__icon"><Icon name={f.icon} /></span><div><h3>{f.title}</h3><p>{f.body}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container">
+      <div class="section-head"><Label n="02" text="Alur estimasi" /><h2 class="h2">Bagaimana estimasi diberikan</h2></div>
+      <ol class="steps">
+        <li class="step"><span class="step__n">1</span><div><h3>Kirim informasi</h3><p>Jenis kendala, lokasi, akses kendaraan, dan foto kondisi.</p></div></li>
+        <li class="step"><span class="step__n">2</span><div><h3>Terima estimasi</h3><p>Tim menjelaskan perkiraan biaya beserta hal yang dapat memengaruhinya.</p></div></li>
+        <li class="step"><span class="step__n">3</span><div><h3>Sepakati jadwal</h3><p>Pekerjaan dimulai setelah Anda menyetujui estimasi dan jadwal.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-grid">
+      <div class="faq-grid__aside"><Label n="03" text="FAQ" /><h2 class="h2">Pertanyaan seputar biaya</h2></div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand message={waMessages.harga} location="pricing_final_cta" title="Dapatkan estimasi sesuai kondisi lokasi Anda." />
+</Base>

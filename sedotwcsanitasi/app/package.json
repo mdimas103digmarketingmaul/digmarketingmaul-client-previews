@@ -1,0 +1,31 @@
+{
+  "name": "sedotwcsanitasi-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Conversion-first website sedotwcsanitasi.id (Astro + TypeScript, static-first)",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:preview": "PUBLIC_PREVIEW=true astro dev",
+    "build": "astro build",
+    "build:preview": "PUBLIC_PREVIEW=true PREVIEW_BASE=/sedotwcsanitasi/preview/ PREVIEW_OUT=../preview astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}

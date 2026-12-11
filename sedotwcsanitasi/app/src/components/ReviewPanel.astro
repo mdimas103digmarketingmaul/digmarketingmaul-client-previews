@@ -1,0 +1,26 @@
+---
+/** Panel catatan review untuk Maul/client — HANYA di mode preview. */
+import { isPreview } from '../lib/site.ts';
+import { reviewBlockers } from '../config/review.ts';
+import Icon from './Icon.astro';
+interface Props { items?: { title: string; detail: string }[] }
+const items = Astro.props.items ?? reviewBlockers;
+---
+{isPreview && (
+  <details class="review-panel" data-review-panel>
+    <summary><Icon name="flag" size={16} /><span>Catatan review</span><span class="review-panel__count">{items.length}</span></summary>
+    <div class="review-panel__body">
+      <p class="review-panel__intro">Preview internal, tidak diindeks. Item berikut harus dikonfirmasi sebelum production:</p>
+      <ol>
+        {items.map((r) => <li><strong>{r.title}</strong><span>{r.detail}</span></li>)}
+      </ol>
+      <label class="review-panel__toggle"><input type="checkbox" data-hide-flags /> Sembunyikan penanda "Perlu konfirmasi"</label>
+    </div>
+  </details>
+)}
+{isPreview && (
+  <script>
+    const cb = document.querySelector<HTMLInputElement>('[data-hide-flags]');
+    cb?.addEventListener('change', () => document.documentElement.classList.toggle('hide-review-flags', cb.checked));
+  </script>
+)}

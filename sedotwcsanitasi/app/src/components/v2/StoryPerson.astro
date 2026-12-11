@@ -1,0 +1,65 @@
+---
+/** Karakter sederhana untuk ilustrasi cerita. Titik (x,y) = posisi kaki. */
+interface Props { x: number; y: number; kind?: 'owner' | 'tech'; mood?: 'worried' | 'disgust' | 'happy' | 'wave' | 'hold'; scale?: number }
+const { x, y, kind = 'owner', mood = 'happy', scale = 1 } = Astro.props;
+const ink = 'var(--ink)';
+const skin = kind === 'owner' ? '#c68a5e' : '#b07650';
+// Pemilik rumah: laki-laki, kaos kuning mustard (sinkron dengan prompt node story v2 di Magnific).
+const shirt = kind === 'owner' ? '#f2b632' : '#22c55e';
+const pants = kind === 'owner' ? '#14532d' : '#123524';
+const sleeve = kind === 'owner' ? skin : shirt; // owner: lengan pendek → lengan bawah kulit; teknisi: lengan panjang
+// lengan: [bahu → tangan]
+const arms: Record<string, [number, number, number, number][]> = {
+  worried: [[-16, -58, -11, -82], [16, -58, 11, -82]],
+  disgust: [[-17, -58, -22, -34], [16, -58, 3, -84]],
+  happy: [[-17, -58, -22, -34], [17, -58, 29, -82]],
+  wave: [[-17, -58, -22, -34], [17, -58, 27, -86]],
+  hold: [[-15, -58, 12, -44], [16, -58, 16, -42]],
+};
+const armPath = (a: number, b: number, c: number, d: number) => `M${a} ${b}Q${(a + c) / 2 + (c > a ? 4 : -4)} ${(b + d) / 2 + 4} ${c} ${d}`;
+const hands = arms[mood];
+---
+<g transform={`translate(${x} ${y}) scale(${scale})`} class="sp">
+  <path d="M-11 -34h22v30a4 4 0 0 1-4 4h-14a4 4 0 0 1-4-4Z" fill={pants} stroke={ink} stroke-width="2" />
+  <path d="M0 -26V-1" stroke={ink} stroke-width="1.4" opacity=".5" />
+  <path d="M-14 0h10M4 0h10" stroke={ink} stroke-width="3.6" stroke-linecap="round" />
+  <path d="M-20 -31c0-14 2-27 8-32h24c6 5 8 18 8 32Z" fill={shirt} stroke={ink} stroke-width="2" stroke-linejoin="round" />
+  <path d="M-6 -66h12v5H-6Z" fill={skin} stroke={ink} stroke-width="1.6" />
+  <ellipse cx="0" cy="-86" rx="10.5" ry="12" fill={skin} stroke={ink} stroke-width="1.7" />
+  {kind === 'owner' && <path d="M-11 -88c-1.5-10 4-17 11-17s12.5 7 11 17c-2.5-4.5-6.5-7-11-7s-8.5 2.5-11 7Z" fill="#1f2937" stroke={ink} stroke-width="1.6" stroke-linejoin="round" />}
+  {kind === 'tech' && (
+    <g>
+      <path d="M-11.5 -90a11.5 11 0 0 1 23 0Z" fill="#15803d" stroke={ink} stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M9 -90.5h9" stroke={ink} stroke-width="2.6" stroke-linecap="round" />
+    </g>
+  )}
+  {hands.map(([a, b, c, d]) => (
+    <g>
+      <path d={armPath(a, b, c, d)} fill="none" stroke={ink} stroke-width="8.5" stroke-linecap="round" />
+      <path d={armPath(a, b, c, d)} fill="none" stroke={sleeve} stroke-width="5" stroke-linecap="round" />
+      {kind === 'owner' && <circle cx={a} cy={b + 2} r="5.6" fill={shirt} stroke={ink} stroke-width="1.6" />}
+      <circle cx={c} cy={d} r="4.2" fill={skin} stroke={ink} stroke-width="1.6" />
+    </g>
+  ))}
+  {mood === 'happy' && <path d="M29 -86v-6" stroke={ink} stroke-width="3" stroke-linecap="round" />}
+  {mood === 'worried' && (
+    <g stroke={ink} stroke-linecap="round" fill="none" stroke-width="1.6">
+      <path d="M-8 -92l5-2.6M8 -92l-5-2.6" /><circle cx="-4.5" cy="-87" r="1.4" fill={ink} stroke="none" /><circle cx="4.5" cy="-87" r="1.4" fill={ink} stroke="none" />
+      <ellipse cx="0" cy="-79" rx="2.2" ry="2.6" fill={ink} stroke="none" />
+    </g>
+  )}
+  {mood === 'disgust' && (
+    <g stroke={ink} stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6">
+      <path d="M-7.5 -89.5l3.2 2-3.2 2M7.5 -89.5l-3.2 2 3.2 2" /><path d="M-4.5 -78q2.2-2 4.4 0t4.4 0" />
+    </g>
+  )}
+  {(mood === 'happy' || mood === 'wave' || mood === 'hold') && (
+    <g stroke={ink} stroke-linecap="round" fill="none" stroke-width="1.6">
+      {mood === 'happy'
+        ? <path d="M-7 -86.5q2.5-3 5 0M2 -86.5q2.5-3 5 0" />
+        : <g><circle cx="-4.5" cy="-87" r="1.4" fill={ink} stroke="none" /><circle cx="4.5" cy="-87" r="1.4" fill={ink} stroke="none" /></g>}
+      <path d="M-4.8 -80.5q4.8 4.6 9.6 0" />
+      <circle cx="-7.2" cy="-81.5" r="2" fill="#f2a08b" stroke="none" opacity=".7" /><circle cx="7.2" cy="-81.5" r="2" fill="#f2a08b" stroke="none" opacity=".7" />
+    </g>
+  )}
+</g>

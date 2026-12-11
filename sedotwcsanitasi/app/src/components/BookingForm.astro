@@ -1,0 +1,181 @@
+---
+/**
+ * Smart Booking Form (markup). Logika di scripts/booking-form.ts — hanya satu form per halaman.
+ * `heading`: level heading tiap langkah (h2 di halaman /booking/, h3 bila form berada di bawah H2 section).
+ */
+import Icon from './Icon.astro';
+import WaButton from './WaButton.astro';
+import { business } from '../config/business.ts';
+import { waMessages } from '../config/messages.ts';
+import { locationSuggestions } from '../config/areas.ts';
+import { bookingOptions as o, complaintChips, LIMITS } from '../lib/booking.ts';
+
+interface Props { heading?: 'h2' | 'h3' }
+const { heading = 'h2' } = Astro.props;
+const H = heading;
+const Sub = heading === 'h2' ? 'h3' : 'h4';
+const serviceIcons: Record<string, string> = { 'sedot-wc': 'tank', 'wc-mampet': 'toilet', 'saluran-mampet': 'drain', lainnya: 'wrench', konsultasi: 'question' };
+const propertyIcons: Record<string, string> = { rumah: 'home', kos: 'kos', ruko: 'store', gedung: 'building', lainnya: 'dots' };
+const steps = ['Kebutuhan', 'Lokasi & akses', 'Waktu & kontak'];
+---
+<noscript>
+  <div class="bk-noscript">
+    <p><strong>Form ini membutuhkan JavaScript.</strong> Anda tetap bisa langsung konsultasi lewat WhatsApp.</p>
+    <WaButton message={waMessages.booking} location="booking_noscript" label="Chat WhatsApp" />
+  </div>
+</noscript>
+
+<form class="bk" id="booking-form" novalidate autocomplete="on" data-booking hidden>
+  <ol class="bk-progress" aria-label="Langkah booking">
+    {steps.map((s, i) => (
+      <li data-step-indicator={i + 1} aria-current={i === 0 ? 'step' : undefined}>
+        <span class="bk-progress__bar" aria-hidden="true"></span>
+        <span class="bk-progress__label"><span class="bk-progress__n">{i + 1}</span>{s}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="sr-only" aria-live="polite" data-step-status></p>
+
+  <!-- STEP 1 -->
+  <section class="bk-step" data-step="1" aria-labelledby="bk-h1">
+    <H id="bk-h1" tabindex="-1">Layanan apa yang Anda butuhkan?</H>
+
+    <fieldset class="bk-field" data-field="service" aria-describedby="err-service">
+      <legend>Jenis layanan <span class="bk-req">wajib</span></legend>
+      <div class="bk-cards">
+        {o.service.map((opt) => (
+          <label class="bk-card-opt">
+            <input type="radio" name="service" value={opt.value} required />
+            <span class="bk-card-opt__ico"><Icon name={serviceIcons[opt.value]} /></span>
+            <span class="bk-card-opt__t">{opt.label}</span>
+          </label>
+        ))}
+      </div>
+      <p class="bk-error" id="err-service" data-error-for="service" hidden></p>
+    </fieldset>
+
+    <fieldset class="bk-field" data-field="property" aria-describedby="err-property">
+      <legend>Jenis properti <span class="bk-req">wajib</span></legend>
+      <div class="bk-chips">
+        {o.property.map((opt) => (
+          <label class="bk-chip">
+            <input type="radio" name="property" value={opt.value} required />
+            <span><Icon name={propertyIcons[opt.value]} size={18} />{opt.label}</span>
+          </label>
+        ))}
+      </div>
+      <p class="bk-error" id="err-property" data-error-for="property" hidden></p>
+    </fieldset>
+
+    <div class="bk-field" data-field="complaint">
+      <label for="bk-complaint">Keluhan <span class="bk-opt">opsional</span></label>
+      <div class="bk-quick" role="group" aria-label="Isi cepat keluhan">
+        {complaintChips.map((c) => <button type="button" class="bk-quick__btn" data-chip={c}>+ {c}</button>)}
+      </div>
+      <textarea id="bk-complaint" name="complaint" rows="3" maxlength={LIMITS.complaint} placeholder="Contoh: air di kloset tidak turun sejak kemarin, ada bau dari floor drain." aria-describedby="hint-complaint err-complaint"></textarea>
+      <div class="bk-hintrow"><span id="hint-complaint" class="bk-hint">Foto/video kondisi bisa dikirim langsung di chat WhatsApp.</span><span class="bk-count" data-count-for="complaint" aria-hidden="true">0/{LIMITS.complaint}</span></div>
+      <p class="bk-error" id="err-complaint" data-error-for="complaint" hidden></p>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="bk-step" data-step="2" aria-labelledby="bk-h2" hidden>
+    <H id="bk-h2" tabindex="-1">Di mana lokasinya?</H>
+
+    <div class="bk-field" data-field="location">
+      <label for="bk-location">Kota / kecamatan <span class="bk-req">wajib</span></label>
+      <input id="bk-location" name="location" type="text" list="bk-locations" maxlength={LIMITS.location} autocomplete="address-level2" placeholder="Contoh: Jatiasih, Bekasi" required aria-describedby="err-location" />
+      <datalist id="bk-locations">{locationSuggestions().map((l) => <option value={l} />)}</datalist>
+      <p class="bk-error" id="err-location" data-error-for="location" hidden></p>
+    </div>
+
+    <div class="bk-field" data-field="address">
+      <label for="bk-address">Alamat singkat atau link Google Maps <span class="bk-opt">opsional</span></label>
+      <input id="bk-address" name="address" type="text" maxlength={LIMITS.address} autocomplete="street-address" placeholder="Nama jalan / perumahan, atau https://maps.app.goo.gl/…" aria-describedby="hint-address err-address" />
+      <span id="hint-address" class="bk-hint">Boleh dikosongkan, admin dapat melengkapinya di chat. Kami tidak meminta akses lokasi perangkat Anda.</span>
+      <p class="bk-error" id="err-address" data-error-for="address" hidden></p>
+    </div>
+
+    <fieldset class="bk-field" data-field="vehicleAccess">
+      <legend>Akses mobil / truk ke lokasi <span class="bk-opt">opsional</span></legend>
+      <div class="bk-chips">
+        {o.vehicleAccess.map((opt) => <label class="bk-chip"><input type="radio" name="vehicleAccess" value={opt.value} /><span>{opt.label}</span></label>)}
+      </div>
+    </fieldset>
+
+    <div class="bk-septic" data-septic hidden>
+      <p class="bk-septic__note"><Icon name="tank" size={18} />Khusus sedot WC / septic tank. Pilih "Belum tahu" bila tidak yakin.</p>
+      <fieldset class="bk-field" data-field="hoseDistance">
+        <legend>Perkiraan jarak parkir kendaraan ke titik septic tank <span class="bk-opt">opsional</span></legend>
+        <div class="bk-chips">
+          {o.hoseDistance.map((opt) => <label class="bk-chip"><input type="radio" name="hoseDistance" value={opt.value} /><span>{opt.label}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset class="bk-field" data-field="tankAccess">
+        <legend>Akses tutup septic tank <span class="bk-opt">opsional</span></legend>
+        <div class="bk-chips">
+          {o.tankAccess.map((opt) => <label class="bk-chip"><input type="radio" name="tankAccess" value={opt.value} /><span>{opt.label}</span></label>)}
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="bk-step" data-step="3" aria-labelledby="bk-h3" hidden>
+    <H id="bk-h3" tabindex="-1">Kapan, dan atas nama siapa?</H>
+
+    <div class="bk-field" data-field="name">
+      <label for="bk-name">Nama <span class="bk-req">wajib</span></label>
+      <input id="bk-name" name="name" type="text" maxlength={LIMITS.name} autocomplete="name" placeholder="Nama Anda" required aria-describedby="err-name" />
+      <p class="bk-error" id="err-name" data-error-for="name" hidden></p>
+    </div>
+
+    <fieldset class="bk-field" data-field="timing" aria-describedby="err-timing">
+      <legend>Waktu yang diinginkan <span class="bk-req">wajib</span></legend>
+      <div class="bk-chips">
+        {o.timing.map((opt) => <label class="bk-chip"><input type="radio" name="timing" value={opt.value} required /><span>{opt.label}</span></label>)}
+      </div>
+      <p class="bk-error" id="err-timing" data-error-for="timing" hidden></p>
+    </fieldset>
+
+    <div class="bk-field" data-field="date" data-date-wrap hidden>
+      <label for="bk-date">Tanggal yang diinginkan <span class="bk-req">wajib</span></label>
+      <input id="bk-date" name="date" type="date" aria-describedby="hint-date err-date" />
+      <span id="hint-date" class="bk-hint">Ketersediaan teknisi pada tanggal ini akan dikonfirmasi oleh tim.</span>
+      <p class="bk-error" id="err-date" data-error-for="date" hidden></p>
+    </div>
+
+    <div class="bk-summary">
+      <Sub>Ringkasan</Sub>
+      <dl data-summary></dl>
+      <details class="bk-preview">
+        <summary>Lihat isi pesan WhatsApp</summary>
+        <pre data-preview></pre>
+      </details>
+    </div>
+
+    <p class="bk-privacy"><Icon name="lock" size={18} /><span>Informasi ini akan dimasukkan ke pesan WhatsApp agar tim dapat membantu pengecekan biaya dan jadwal. Pesanan belum terkonfirmasi sampai tim kami menyetujuinya.</span></p>
+  </section>
+
+  <!-- HASIL (setelah klik) -->
+  <section class="bk-done" data-done hidden aria-labelledby="bk-done-h">
+    <span class="bk-done__icon"><Icon name="whatsapp" size={28} /></span>
+    <H id="bk-done-h" tabindex="-1">Satu langkah lagi: tekan <em>Kirim</em> di WhatsApp</H>
+    <p>Pesan Anda sudah kami siapkan di WhatsApp. <strong>Pesanan belum terkonfirmasi</strong> sampai tim membalas dan menyepakati estimasi biaya serta jadwal dengan Anda.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer" data-done-link><Icon name="whatsapp" size={20} /><span>Buka WhatsApp lagi</span></a>
+      <button type="button" class="btn btn--secondary" data-copy-message><Icon name="copy" size={18} /><span>Salin pesan</span></button>
+    </div>
+    <div class="bk-fallback">
+      <p><strong>WhatsApp tidak terbuka?</strong> Salin pesan di bawah, lalu kirim ke <span class="nowrap">{business.whatsappDisplay}</span> dari aplikasi WhatsApp Anda.</p>
+      <pre data-done-message></pre>
+    </div>
+    <p class="sr-only" aria-live="polite" data-copy-status></p>
+    <button type="button" class="link-arrow bk-edit-again" data-edit-again><Icon name="arrow-left" size={18} />Ubah data</button>
+  </section>
+
+  <div class="bk-nav" data-nav>
+    <button type="button" class="btn btn--ghost" data-back hidden><Icon name="arrow-left" size={18} /><span>Kembali</span></button>
+    <button type="submit" class="btn btn--primary bk-next" data-next><span data-next-label>Lanjut</span><Icon name="arrow" size={18} /></button>
+  </div>
+</form>

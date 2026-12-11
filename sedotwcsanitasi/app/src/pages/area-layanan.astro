@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { areas, areaPath } from '../config/areas.ts';
+import { waMessages } from '../config/messages.ts';
+import { url } from '../lib/site.ts';
+const main = areas.filter((a) => a.hasPage);
+const others = areas.filter((a) => !a.hasPage && a.listed);
+---
+<Base
+  title="Area Layanan Sedot WC"
+  description="Cek area layanan sedot WC dan sanitasi. Fokus wilayah Bekasi; untuk lokasi lain di Jabodetabek, konsultasikan ketersediaan teknisi melalui WhatsApp."
+  path="/area-layanan/"
+  waMessage={waMessages.area}
+>
+  <PageHero
+    crumbs={[{ label: 'Area Layanan', path: '/area-layanan/' }]}
+    label="Area" icon="pin"
+    title="Area layanan: cek lokasi Anda sebelum memesan"
+    lead="Kami hanya mencantumkan wilayah yang benar-benar dilayani. Kirim kota/kecamatan Anda, tim akan mengonfirmasi ketersediaan teknisi dan jadwal."
+  >
+    <WaButton message={waMessages.area} location="area_hero" size="lg" label="Cek area via WhatsApp" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container area-grid">
+      {main.map((a) => (
+        <div class="area-main">
+          <span class="annot" style="margin:0">Area utama</span>
+          <h2 class="h2" style="font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)">{a.name}</h2>
+          <p class="muted">Halaman khusus wilayah {a.name} berisi informasi akses lokasi dan cara konsultasi.</p>
+          <ReviewFlag text="Cakupan kecamatan & Kabupaten Bekasi perlu dikonfirmasi sebelum ditampilkan sebagai daftar layanan." />
+          <div class="btn-row">
+            <a class="btn btn--primary" href={url(areaPath(a.slug))}><span>Sedot WC {a.name}</span><Icon name="arrow" size={18} /></a>
+            <WaButton message={a.whatsappMessage} location="area_page" area={a.slug} variant="secondary" label="Chat" />
+          </div>
+        </div>
+      ))}
+      <div class="area-other">
+        <h2 class="h3">Wilayah lain</h2>
+        <p class="muted">Untuk wilayah berikut, tanyakan ketersediaan terlebih dahulu. Halaman lokal akan ditambahkan setelah cakupan dikonfirmasi.</p>
+        <ul>
+          {others.map((a) => (
+            <li>
+              <WaButton message={a.whatsappMessage} location="area_page" area={a.slug} variant="plain" label={a.name} class="area-row">
+                <small>Tanyakan ketersediaan</small>
+              </WaButton>
+            </li>
+          ))}
+        </ul>
+        <ReviewFlag text="Wilayah ini disebut di website lama; belum dikonfirmasi untuk brand baru." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container two-col">
+      <div>
+        <Label n="01" text="Sebelum chat" />
+        <h2 class="h2">Informasi lokasi yang membantu</h2>
+        <p class="lead" style="margin-top:16px">Dengan detail ini, tim dapat memastikan area, menyiapkan kendaraan, dan memberikan estimasi yang lebih tepat.</p>
+      </div>
+      <ol class="numlist panel">
+        <li><span><strong>Kota & kecamatan</strong>, misalnya "Jatiasih, Bekasi".</span></li>
+        <li><span><strong>Akses jalan</strong>: kendaraan bisa masuk ke depan lokasi atau melewati gang sempit.</span></li>
+        <li><span><strong>Patokan atau link Google Maps</strong> agar lokasi mudah ditemukan (bisa dikirim di chat).</span></li>
+        <li><span><strong>Jenis properti</strong>: rumah, kos/kontrakan, ruko, atau kantor.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand message={waMessages.area} location="area_final_cta" title="Belum yakin lokasi Anda terjangkau?" body="Kirim kota atau kecamatan Anda. Tim akan mengonfirmasi ketersediaan sebelum jadwal disepakati." />
+</Base>

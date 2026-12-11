@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Label from '../../components/Label.astro';
+import WaButton from '../../components/WaButton.astro';
+import ReviewFlag from '../../components/ReviewFlag.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, servicePath, type Service } from '../../config/services.ts';
+import { priceFactors } from '../../config/pricing.ts';
+import { generalFaq } from '../../config/faq.ts';
+import { url } from '../../lib/site.ts';
+import { serviceSchema } from '../../lib/schema.ts';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { id: s.id }, props: { service: s } }));
+}
+const { service: s } = Astro.props as { service: Service };
+const path = servicePath(s.id);
+const others = services.filter((o) => o.id !== s.id);
+const faq = [...s.faq, ...generalFaq.slice(0, 3)];
+---
+<Base
+  title={s.seo.title}
+  description={s.seo.description}
+  path={path}
+  waMessage={s.whatsappMessage}
+  service={s.id}
+  bookingQuery={`?layanan=${s.id}`}
+  schema={[serviceSchema({ name: s.name, description: s.seo.description, path })]}
+>
+  <PageHero
+    crumbs={[{ label: 'Layanan', path: '/layanan/' }, { label: s.name, path }]}
+    label="Layanan" title={s.h1} lead={s.lead} icon={s.icon}
+  >
+    <WaButton message={s.whatsappMessage} location="service_hero" service={s.id} size="lg" label="Chat WhatsApp" />
+    <a class="btn btn--secondary btn--lg" href={url(`/booking/?layanan=${s.id}`)}><Icon name="list" size={20} /><span>Booking {s.shortName}</span></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="panel">
+        <Label n="A" text="Tanda-tanda umum" />
+        <h2>Kapan perlu menghubungi kami?</h2>
+        <ul class="checklist">
+          {s.signs.map((t) => <li><Icon name="check-circle" /><span>{t}</span></li>)}
+        </ul>
+      </div>
+      <div class="panel panel--mint">
+        <Label n="B" text="Persiapan" />
+        <h2>Informasi yang membantu tim</h2>
+        <ol class="numlist">
+          {s.prepare.map((t) => <li><span>{t}</span></li>)}
+        </ol>
+        <p class="muted" style="margin-top:18px">Tidak tahu sebagian jawabannya? Tidak masalah, tim akan menanyakan detail yang diperlukan lewat chat.</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:20px">
+      <div class="callout">
+        <Icon name="question" />
+        <div><h2>{s.note.title}</h2><p>{s.note.body}</p></div>
+      </div>
+      {s.reviewNotes.map((n) => <ReviewFlag block text={n} />)}
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container">
+      <div class="section-head">
+        <Label n="C" text="Proses" />
+        <h2 class="h2">Dari chat sampai pengerjaan</h2>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__n">1</span><div><h3>Ceritakan kondisi</h3><p>Lewat WhatsApp atau form. Sertakan lokasi dan foto bila ada.</p></div></li>
+        <li class="step"><span class="step__n">2</span><div><h3>Estimasi &amp; jadwal</h3><p>Tim mengonfirmasi perkiraan biaya dan waktu kedatangan.</p></div></li>
+        <li class="step"><span class="step__n">3</span><div><h3>Pengerjaan</h3><p>Dikerjakan sesuai kesepakatan; temuan tambahan dikonfirmasi dulu.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <Label n="D" text="Biaya" />
+        <h2 class="h2">Apa yang memengaruhi biaya?</h2>
+        <p class="lead" style="margin:16px 0 24px">Estimasi dikonfirmasi lewat WhatsApp setelah tim memahami kondisi lokasi Anda.</p>
+        <a class="link-arrow" href={url('/harga/')}>Lihat penjelasan faktor harga <Icon name="arrow" size={18} /></a>
+      </div>
+      <ul class="factors factors--light">
+        {priceFactors.slice(0, 4).map((f) => (
+          <li class="factor"><span class="factor__icon"><Icon name={f.icon} /></span><div><h3>{f.title}</h3><p>{f.body}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="container faq-grid">
+      <div class="faq-grid__aside">
+        <Label n="E" text="FAQ" />
+        <h2 class="h2">Pertanyaan seputar {s.shortName}</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <h2 class="h3" style="margin-bottom:16px">Layanan lainnya</h2>
+      <div class="related">
+        {others.map((o) => (
+          <a href={url(servicePath(o.id))}><Icon name={o.icon} /><span>{o.name}</span><Icon name="arrow" size={18} /></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand message={s.whatsappMessage} location="service_final_cta" service={s.id} bookingQuery={`?layanan=${s.id}`} />
+</Base>

@@ -14,6 +14,15 @@
 
 window.DM_PROJECTS = [
   {
+    name: "sedotwcsanitasi.id",
+    slug: "sedotwcsanitasi",
+    type: "Website MVP · WhatsApp + Smart Booking",
+    status: "Design Review",
+    updated: "11 Dec 2026",
+    options: 2,
+    accent: "#22C55E"
+  },
+  {
     name: "Hijra Bank",
     slug: "hijra-bank",
     type: "Homepage Redesign Exploration",

@@ -1,0 +1,17 @@
+---
+/** Sticky CTA mobile: WhatsApp utama + booking/telepon sekunder. Disembunyikan saat keyboard terbuka. */
+import WaButton from './WaButton.astro';
+import Icon from './Icon.astro';
+import { business, isPhoneActive } from '../config/business.ts';
+import { url } from '../lib/site.ts';
+interface Props { message: string; service?: string; area?: string; bookingQuery?: string; hideBooking?: boolean; bookingHref?: string; showBookingWithPhone?: boolean }
+const { message, service, area, bookingQuery = '', hideBooking = false, bookingHref, showBookingWithPhone = false } = Astro.props;
+const bHref = bookingHref ?? url(`/booking/${bookingQuery}`);
+---
+<div class="sticky-cta" data-sticky-cta>
+  <WaButton message={message} location="sticky_mobile" service={service} area={area} label="Chat WhatsApp" block />
+  {showBookingWithPhone && !hideBooking && <a class="btn btn--secondary" href={bHref} aria-label="Booking"><Icon name="list" size={20} /></a>}
+  {isPhoneActive()
+    ? <a class="btn btn--secondary" href={`tel:+${business.phoneNumber}`} data-tel-cta data-cta-location="sticky_mobile" aria-label={`Telepon ${business.phoneDisplay}`}><Icon name="phone" size={20} /></a>
+    : !hideBooking && !showBookingWithPhone && <a class="btn btn--secondary" href={bHref}><Icon name="list" size={20} /><span>Booking</span></a>}
+</div>

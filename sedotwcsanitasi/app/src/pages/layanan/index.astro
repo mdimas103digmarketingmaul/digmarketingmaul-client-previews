@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import WaButton from '../../components/WaButton.astro';
+import ReviewFlag from '../../components/ReviewFlag.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, servicePath, pendingServices } from '../../config/services.ts';
+import { waMessages } from '../../config/messages.ts';
+import { url, isPreview } from '../../lib/site.ts';
+---
+<Base
+  title="Layanan Sedot WC, WC Mampet & Saluran Mampet"
+  description="Daftar layanan sanitasi: sedot WC dan pengurasan septic tank, pelancaran WC mampet, serta pembersihan saluran dan wastafel tersumbat."
+  path="/layanan/"
+  waMessage={waMessages.services}
+>
+  <PageHero
+    crumbs={[{ label: 'Layanan', path: '/layanan/' }]}
+    label="Layanan"
+    title="Layanan sanitasi untuk rumah dan tempat usaha"
+    lead="Pilih layanan sesuai kendala Anda. Belum yakin penyebabnya? Konsultasikan gejalanya, tim kami bantu tentukan layanan yang sesuai."
+  >
+    <WaButton message={waMessages.services} location="services_hero" size="lg" label="Konsultasi via WhatsApp" />
+    <a class="btn btn--secondary btn--lg" href={url('/booking/')}><Icon name="list" size={20} /><span>Isi form booking</span></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="svc-grid">
+        {services.map((s, i) => (
+          <article class="svc">
+            <div class="svc__top">
+              <span class="svc__icon"><Icon name={s.icon} /></span>
+              <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h2 class="h3"><a href={url(servicePath(s.id))}>{s.name}</a></h2>
+            <p>{s.summary}</p>
+            <div class="svc__foot">
+              <span class="link-arrow">Lihat detail <Icon name="arrow" size={18} /></span>
+              <WaButton message={s.whatsappMessage} location="services_list" service={s.id} variant="plain" label="Tanya" />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {isPreview && (
+        <div style="margin-top:40px">
+          <h2 class="h3" style="margin-bottom:8px">Layanan tambahan (menunggu validasi)</h2>
+          <ReviewFlag block text="Kartu di bawah HANYA tampil di preview. Aktifkan setelah client mengonfirmasi layanan, kapasitas, dan izin." />
+          <div class="svc-grid" style="margin-top:16px">
+            {pendingServices.map((p) => (
+              <div class="svc svc--pending">
+                <span class="svc__icon"><Icon name={p.icon} /></span>
+                <h3 class="h3">{p.name}</h3>
+                <p>{p.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--mint section--tight">
+    <div class="container">
+      <div class="callout">
+        <Icon name="question" />
+        <div>
+          <h2>Tidak menemukan layanan yang Anda cari?</h2>
+          <p>Pilih "Layanan Lainnya" di form booking atau ceritakan kebutuhan Anda lewat chat. Tim akan menginformasikan apakah kebutuhan tersebut bisa dibantu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand message={waMessages.services} location="services_final_cta" />
+</Base>

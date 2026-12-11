@@ -1,0 +1,22 @@
+---
+import { url, canonicalFor } from '../lib/site.ts';
+interface Props { items: { label: string; path: string }[] }
+const trail = [{ label: 'Beranda', path: '/' }, ...Astro.props.items];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.label, item: canonicalFor(t.path) })),
+};
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((t, i) => (
+      <li>
+        {i < trail.length - 1
+          ? <a href={url(t.path)}>{t.label}</a>
+          : <span aria-current="page">{t.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

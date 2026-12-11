@@ -1,0 +1,55 @@
+---
+import Wordmark from './Wordmark.astro';
+import WaButton from './WaButton.astro';
+import ReviewFlag from './ReviewFlag.astro';
+import { business, isPhoneActive, isSingleNumber, mapsUrl } from '../config/business.ts';
+import { services, servicePath } from '../config/services.ts';
+import { areas, areaPath } from '../config/areas.ts';
+import { waMessages } from '../config/messages.ts';
+import { url } from '../lib/site.ts';
+const social = Object.entries(business.social).filter(([, v]) => Boolean(v)) as [string, string][];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Wordmark tone="light" />
+        <p>Jasa sedot WC, WC mampet, dan saluran mampet. Konsultasikan kendala sanitasi Anda, tim kami bantu cek kebutuhan layanan, estimasi biaya, dan jadwal.</p>
+        <WaButton message={waMessages.kontak} location="footer" variant="lime" size="sm" label="Chat WhatsApp" />
+      </div>
+      <nav class="site-footer__col" aria-label="Layanan">
+        <h2>Layanan</h2>
+        <ul>
+          {services.map((s) => <li><a href={url(servicePath(s.id))}>{s.name}</a></li>)}
+          <li><a href={url('/layanan/')}>Semua layanan</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Informasi">
+        <h2>Informasi</h2>
+        <ul>
+          <li><a href={url('/area-layanan/')}>Area layanan</a></li>
+          {areas.filter((a) => a.hasPage).map((a) => <li><a href={url(areaPath(a.slug))}>Sedot WC {a.name}</a></li>)}
+          <li><a href={url('/harga/')}>Faktor harga</a></li>
+          <li><a href={url('/booking/')}>Booking</a></li>
+          <li><a href={url('/tentang-kami/')}>Tentang kami</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__col">
+        <h2>Kontak</h2>
+        <ul class="site-footer__contact">
+          <li><span class="site-footer__k">{isSingleNumber() ? 'WhatsApp & telepon' : 'WhatsApp'}</span><a href={url('/kontak/')}>{business.whatsappDisplay}</a></li>
+          {isPhoneActive() && !isSingleNumber() && <li><span class="site-footer__k">Telepon</span><a href={`tel:+${business.phoneNumber}`} data-tel-cta data-cta-location="footer">{business.phoneDisplay}</a></li>}
+          {business.address && <li><span class="site-footer__k">Alamat</span><a href={mapsUrl()!} target="_blank" rel="noopener noreferrer">{business.address}</a></li>}
+          {business.serviceHours && <li><span class="site-footer__k">Jam layanan</span><span>{business.serviceHours}</span></li>}
+          {social.map(([k, v]) => <li><span class="site-footer__k">{k === 'instagram' ? 'Instagram' : 'TikTok'}</span><a href={v} target="_blank" rel="noopener noreferrer">{v.replace(/^https?:\/\/(www\.)?/, '')}</a></li>)}
+        </ul>
+        {!business.whatsappVerified && <ReviewFlag text="Nomor WA provisional; jam layanan & sosial media disembunyikan." />}
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} {business.brand}</p>
+      <a href={url('/kebijakan-privasi/')}>Kebijakan privasi</a>
+    </div>
+  </div>
+</footer>

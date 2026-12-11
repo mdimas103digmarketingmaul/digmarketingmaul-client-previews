@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import WaButton from '../components/WaButton.astro';
+import { waMessages } from '../config/messages.ts';
+import { url } from '../lib/site.ts';
+---
+<Base title="Halaman tidak ditemukan" description="Halaman yang Anda cari tidak ditemukan." path="/404/" noindex>
+  <section class="container nf">
+    <span class="nf__code">404</span>
+    <h1 class="h2">Halaman ini tidak ditemukan.</h1>
+    <p class="lead">Mungkin tautannya sudah berubah. Kembali ke beranda atau langsung ceritakan kendala Anda.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn--secondary" href={url('/')}><Icon name="arrow-left" size={18} /><span>Ke beranda</span></a>
+      <WaButton message={waMessages.general} location="404" label="Chat WhatsApp" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import { waMessages } from '../config/messages.ts';
+import BookingForm from '../components/BookingForm.astro';
+---
+<Base
+  title="Booking Layanan Sedot WC & Sanitasi"
+  description="Isi form booking 3 langkah: kebutuhan layanan, lokasi dan akses, serta waktu yang diinginkan. Hasilnya menjadi pesan WhatsApp yang siap Anda kirim ke tim kami."
+  path="/booking/"
+  waMessage={waMessages.booking}
+  hideStickyBooking
+  bodyClass="page-booking"
+>
+  <section class="bk-head">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Booking', path: '/booking/' }]} />
+      <h1>Smart booking</h1>
+      <p class="lead">Tiga langkah singkat, sekitar satu menit. Hasilnya menjadi pesan WhatsApp rapi yang tinggal Anda kirim. Tidak perlu akun atau pembayaran.</p>
+    </div>
+  </section>
+
+  <section class="bk-wrap">
+    <div class="container bk-grid">
+      <div class="bk-card">
+        <BookingForm />
+      </div>
+
+      <aside class="bk-aside">
+        <div class="bk-aside__card bk-aside__card--wa">
+          <h2>Lebih suka chat langsung?</h2>
+          <p>Lewati form dan ceritakan kendala Anda langsung di WhatsApp.</p>
+          <WaButton message={waMessages.booking} location="booking_aside" label="Chat WhatsApp" variant="lime" block />
+          <ReviewFlag text="Nomor WA provisional." />
+        </div>
+        <div class="bk-aside__card">
+          <h2>Setelah Anda mengirim pesan</h2>
+          <ol class="numlist">
+            <li><span>Tim membaca informasi dan menanyakan detail bila perlu.</span></li>
+            <li><span>Anda menerima estimasi biaya dan pilihan jadwal.</span></li>
+            <li><span>Pesanan terkonfirmasi setelah Anda dan tim sepakat.</span></li>
+          </ol>
+        </div>
+        <p class="bk-aside__note"><Icon name="lock" size={16} />Form tidak menyimpan data Anda. Tidak ada akun, OTP, atau pembayaran.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/booking-form.ts';
+</script>

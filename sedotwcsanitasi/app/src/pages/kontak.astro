@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import WaButton from '../components/WaButton.astro';
+import ReviewFlag from '../components/ReviewFlag.astro';
+import { business, isPhoneActive, isSingleNumber, mapsUrl } from '../config/business.ts';
+import { waMessages } from '../config/messages.ts';
+import { url } from '../lib/site.ts';
+const social = Object.entries(business.social).filter(([, v]) => Boolean(v)) as [string, string][];
+---
+<Base
+  title="Kontak & Cara Pemesanan"
+  description={`Hubungi ${business.brand} melalui WhatsApp atau isi form booking untuk konsultasi layanan sedot WC, WC mampet, dan saluran mampet.`}
+  path="/kontak/"
+  waMessage={waMessages.kontak}
+>
+  <PageHero
+    crumbs={[{ label: 'Kontak', path: '/kontak/' }]}
+    label="Kontak" icon="chat"
+    title="Kontak & cara pemesanan"
+    lead="Pilih cara yang paling nyaman: chat langsung atau isi form singkat agar informasi tersusun rapi. Pesanan terkonfirmasi setelah tim membalas dan menyepakati estimasi serta jadwal."
+  />
+
+  <section class="section">
+    <div class="container contact-cards">
+      <div class="contact-card">
+        <span class="contact-card__icon"><Icon name="whatsapp" /></span>
+        <h2>{isSingleNumber() ? 'WhatsApp & telepon' : 'WhatsApp'}</h2>
+        <p>Cara tercepat untuk konsultasi. Anda bisa mengirim foto atau video kondisi lokasi langsung di chat.</p>
+        <span class="big-number" data-wa-display>{business.whatsappDisplay}</span>
+        {!business.whatsappVerified && <ReviewFlag text="Nomor provisional dari website lama — wajib dikonfirmasi." />}
+        <div class="copy-row">
+          <WaButton message={waMessages.kontak} location="contact_page" label="Buka WhatsApp" />
+          {isSingleNumber() && <a class="btn btn--secondary" href={`tel:+${business.phoneNumber}`} data-tel-cta data-cta-location="contact_page"><Icon name="phone" size={18} /><span>Telepon</span></a>}
+          <button type="button" class="btn btn--secondary" data-copy={business.whatsappDisplay} data-copy-done="Nomor disalin"><Icon name="copy" size={18} /><span>Salin nomor</span></button>
+        </div>
+        <p class="muted" style="font-size:.875rem">WhatsApp tidak terbuka? Salin nomor di atas dan simpan di kontak, lalu kirim pesan dari aplikasi WhatsApp Anda.</p>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
+      </div>
+
+      <div class="contact-card">
+        <span class="contact-card__icon"><Icon name="list" /></span>
+        <h2>Form booking</h2>
+        <p>Tiga langkah singkat: kebutuhan layanan, lokasi & akses, lalu waktu yang diinginkan. Hasilnya menjadi pesan WhatsApp yang siap Anda kirim.</p>
+        <div><a class="btn btn--primary" href={url('/booking/')}><span>Isi form booking</span><Icon name="arrow" size={18} /></a></div>
+      </div>
+
+      {isSingleNumber() ? null : isPhoneActive() ? (
+        <div class="contact-card">
+          <span class="contact-card__icon"><Icon name="phone" /></span>
+          <h2>Telepon</h2>
+          <a class="big-number" href={`tel:+${business.phoneNumber}`} data-tel-cta data-cta-location="contact_page">{business.phoneDisplay}</a>
+        </div>
+      ) : <ReviewFlag block text="Kartu Telepon otomatis muncul setelah phoneNumber + phoneVerified diisi di business.ts." />}
+
+      {business.address && (
+        <div class="contact-card">
+          <span class="contact-card__icon"><Icon name="pin" /></span>
+          <h2>Alamat</h2>
+          <p>{business.address}</p>
+          <div><a class="btn btn--secondary" href={mapsUrl()!} target="_blank" rel="noopener noreferrer"><Icon name="external" size={18} /><span>Buka di Google Maps</span></a></div>
+        </div>
+      )}
+      {business.serviceHours && (
+        <div class="contact-card"><span class="contact-card__icon"><Icon name="clock" /></span><h2>Jam layanan</h2><p>{business.serviceHours}</p></div>
+      )}
+      {social.length > 0 && (
+        <div class="contact-card">
+          <h2>Media sosial</h2>
+          <ul>{social.map(([k, v]) => <li><a href={v} target="_blank" rel="noopener noreferrer">{k}</a></li>)}</ul>
+        </div>
+      )}
+    </div>
+    <div class="container"><ReviewFlag block text="Jam layanan, email, dan media sosial disembunyikan sampai dikonfirmasi." /></div>
+  </section>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      const status = document.querySelector('[data-copy-status]');
+      const label = btn.querySelector('span');
+      const original = label?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (label) label.textContent = btn.dataset.copyDone ?? 'Disalin';
+        if (status) status.textContent = 'Nomor WhatsApp disalin ke clipboard.';
+      } catch {
+        if (status) status.textContent = `Salin manual: ${text}`;
+        if (label) label.textContent = text;
+      }
+      setTimeout(() => { if (label) label.textContent = original; }, 2200);
+    });
+  });
+</script>

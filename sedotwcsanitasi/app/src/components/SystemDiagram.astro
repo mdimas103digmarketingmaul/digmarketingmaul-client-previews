@@ -1,0 +1,120 @@
+---
+/**
+ * Ilustrasi potongan (section drawing) sistem sanitasi rumah.
+ * Ini ILUSTRASI penjelas, bukan dokumentasi pekerjaan. Zona: wc, pipe, tank, drain.
+ * variant "hero": lengkap dengan armada & aliran animasi.
+ * variant "selector": zona di-highlight oleh CSS (:has) dari problem selector.
+ */
+interface Props { id: string; variant?: 'hero' | 'selector'; class?: string }
+const { id, variant = 'hero', class: cls = '' } = Astro.props;
+const p = (s: string) => `${id}-${s}`;
+const showTruck = variant === 'hero';
+---
+<svg
+  class:list={['sys', `sys--${variant}`, cls]}
+  viewBox="0 0 600 420"
+  role="img"
+  aria-labelledby={p('t')}
+>
+  <title id={p('t')}>Ilustrasi potongan sistem sanitasi rumah: kloset, pipa pembuangan, septic tank, dan saluran wastafel</title>
+  <defs>
+    <pattern id={p('grid')} width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="var(--sys-grid)" stroke-width="1" />
+    </pattern>
+    <pattern id={p('soil')} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="var(--sys-hatch)" stroke-width="2" />
+    </pattern>
+    <clipPath id={p('tankclip')}>
+      <rect x="362" y="264" width="176" height="126" rx="18" />
+    </clipPath>
+  </defs>
+
+  <!-- latar: kertas grid di atas tanah, arsir di bawah -->
+  <rect x="0" y="0" width="600" height="230" fill={`url(#${p('grid')})`} />
+  <rect x="0" y="230" width="600" height="190" fill="var(--sys-soil)" />
+  <rect x="0" y="230" width="600" height="190" fill={`url(#${p('soil')})`} />
+
+  <!-- rumah -->
+  <g class="sys-house">
+    <path d="M40 230V104L176 34l136 70v126" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M176 104v126" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 5" />
+    <rect x="36" y="226" width="280" height="10" rx="2" fill="var(--ink)" />
+  </g>
+
+  <!-- D · saluran / wastafel -->
+  <g class="z z-drain">
+    <rect x="64" y="168" width="76" height="8" rx="2" fill="var(--ink)" />
+    <path d="M74 176h56v4a20 20 0 0 1-20 20h-16a20 20 0 0 1-20-20Z" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" />
+    <path d="M120 168v-14h-12" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" />
+    <path class="pipe" d="M102 200v100H30" fill="none" />
+    <path class="flow" d="M102 200v100H30" fill="none" />
+    <rect x="6" y="230" width="26" height="92" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2" />
+    <path d="M6 236h26M6 242h26" stroke="var(--ink)" stroke-width="1.5" />
+  </g>
+
+  <!-- A · kloset -->
+  <g class="z z-wc">
+    <rect x="274" y="142" width="24" height="54" rx="4" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" />
+    <path d="M204 196h70v30h-40l3-9c-19-3-33-11-33-21Z" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M200 194h76" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- B · pipa pembuangan -->
+  <g class="z z-pipe">
+    <path class="pipe" d="M252 226v58h110" fill="none" />
+    <path class="flow" d="M252 226v58h110" fill="none" />
+  </g>
+
+  <!-- C · septic tank -->
+  <g class="z z-tank">
+    <rect x="360" y="262" width="180" height="130" rx="20" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" />
+    <g clip-path={`url(#${p('tankclip')})`}>
+      <path class="sys-liquid" d="M350 302c15-6 30-6 45 0s30 6 45 0 30-6 45 0 30 6 45 0 30-6 45 0V400H350Z" fill="var(--sys-liquid)" />
+      <path d="M350 362c20-5 40-5 60 0s40 5 60 0 40-5 60 0 40 5 60 0V400H350Z" fill="var(--sys-sludge)" />
+    </g>
+    <path d="M454 270v82" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 5" />
+    <rect x="396" y="226" width="42" height="38" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" />
+    <rect x="390" y="222" width="54" height="8" rx="2" fill="var(--ink)" />
+  </g>
+
+  {showTruck && (
+    <g class="sys-truck">
+      <path class="hose" d="M474 196c-26 2-44 6-55 26" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" />
+      <rect x="470" y="166" width="84" height="40" rx="20" fill="var(--brand)" stroke="var(--ink)" stroke-width="2.5" />
+      <path d="M488 178h48" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity=".5" />
+      <path d="M554 210v-38h20l14 18v20Z" fill="var(--sys-paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M560 178h12l9 12h-21Z" fill="var(--sys-glass)" />
+      <rect x="466" y="206" width="124" height="8" rx="3" fill="var(--ink)" />
+      <circle cx="494" cy="218" r="11" fill="var(--ink)" /><circle cx="494" cy="218" r="4" fill="var(--sys-paper)" />
+      <circle cx="568" cy="218" r="11" fill="var(--ink)" /><circle cx="568" cy="218" r="4" fill="var(--sys-paper)" />
+    </g>
+  )}
+
+  <line x1="0" y1="230" x2="600" y2="230" stroke="var(--ink)" stroke-width="2.5" />
+
+  <!-- penanda zona -->
+  <g class="sys-tags" font-weight="800" font-size="13" text-anchor="middle">
+    <g class="tag tag-wc"><circle cx="240" cy="132" r="14" /><text x="240" y="137">A</text></g>
+    <g class="tag tag-pipe"><circle cx="306" cy="316" r="14" /><text x="306" y="321">B</text></g>
+    <g class="tag tag-tank"><circle cx="500" cy="330" r="14" /><text x="500" y="335">C</text></g>
+    <g class="tag tag-drain"><circle cx="66" cy="338" r="14" /><text x="66" y="343">D</text></g>
+  </g>
+</svg>
+
+<style>
+  .sys { display: block; width: 100%; height: auto; overflow: visible;
+    --sys-grid: #e2eee5; --sys-soil: #eef6f0; --sys-hatch: #d5e6da; --sys-paper: #fff;
+    --sys-liquid: #c9efd5; --sys-sludge: #9fd8b2; --sys-glass: #d8f5e1; }
+  .pipe { stroke: var(--action); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+  .flow { stroke: var(--lime); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 2 16; animation: sys-flow 1.4s linear infinite; }
+  .sys-liquid { animation: sys-wave 5s ease-in-out infinite alternate; }
+  .tag circle { fill: var(--sys-paper); stroke: var(--ink); stroke-width: 2; transition: fill .25s, stroke .25s; }
+  .tag text { fill: var(--ink); font-family: var(--font-mono); transition: fill .25s; }
+  .z { transition: opacity .3s ease, filter .3s ease; }
+  @keyframes sys-flow { to { stroke-dashoffset: -18; } }
+  @keyframes sys-wave { from { transform: translateX(0); } to { transform: translateX(-30px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .sys-liquid { animation: none; }
+  }
+</style>

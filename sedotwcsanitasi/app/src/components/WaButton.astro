@@ -1,0 +1,42 @@
+---
+/**
+ * CTA WhatsApp kontekstual. Link native (berfungsi tanpa JavaScript).
+ * Atribut data-* hanya berisi parameter aman untuk analytics (tanpa isi pesan / PII).
+ */
+import Icon from './Icon.astro';
+import { buildWhatsAppUrl } from '../lib/whatsapp.ts';
+
+interface Props {
+  message: string;
+  location: string;
+  service?: string;
+  area?: string;
+  label?: string;
+  variant?: 'primary' | 'secondary' | 'lime' | 'ghost' | 'plain';
+  size?: 'sm' | 'md' | 'lg';
+  block?: boolean;
+  class?: string;
+  /** Atribut tambahan yang aman (mis. data-region untuk highlight peta). */
+  [key: `data-${string}`]: string | undefined;
+}
+const {
+  message, location, service, area, label = 'Chat WhatsApp',
+  variant = 'primary', size = 'md', block = false, class: cls = '', ...rest
+} = Astro.props;
+const href = buildWhatsAppUrl(message);
+---
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[variant === 'plain' ? 'link-wa' : ['btn', `btn--${variant}`, `btn--${size}`], { 'btn--block': block }, cls]}
+  data-wa-cta
+  data-cta-location={location}
+  data-service-id={service}
+  data-area-slug={area}
+  {...rest}
+>
+  <Icon name="whatsapp" size={size === 'sm' ? 18 : 20} />
+  <span>{label}</span>
+  <slot />
+</a>

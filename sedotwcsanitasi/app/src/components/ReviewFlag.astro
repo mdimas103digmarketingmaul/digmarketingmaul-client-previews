@@ -1,0 +1,12 @@
+---
+/** Penanda "Perlu konfirmasi" — HANYA dirender di mode preview, tidak pernah ada di build production. */
+import { isPreview } from '../lib/site.ts';
+interface Props { text: string; block?: boolean }
+const { text, block = false } = Astro.props;
+---
+{isPreview && (
+  <span class:list={['review-flag', { 'review-flag--block': block }]} data-review-flag>
+    <span class="review-flag__k">Perlu konfirmasi</span>
+    <span>{text}</span>
+  </span>
+)}

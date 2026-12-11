@@ -1,0 +1,57 @@
+---
+/**
+ * Problem selector: highlight zona diagram via CSS :has() (tanpa JS), lalu CTA WA / booking terisi.
+ * booking="link" → ke halaman /booking/ dengan query allowlist; "inpage" → form di halaman yang sama (#booking).
+ */
+import Icon from './Icon.astro';
+import WaButton from './WaButton.astro';
+import SystemDiagram from './SystemDiagram.astro';
+import { problems } from '../config/problems.ts';
+import { waMessages } from '../config/messages.ts';
+import { url } from '../lib/site.ts';
+
+interface Props { booking?: 'link' | 'inpage'; intro?: string }
+const { booking = 'link', intro = 'Bagian sistem yang terkait akan disorot. Anda bisa langsung chat atau melanjutkan ke form dengan pilihan yang sudah terisi.' } = Astro.props;
+const keys = ['A', 'B', 'C', 'D', '?'];
+const zoneKey: Record<string, string> = { wc: 'A', pipe: 'B', tank: 'C', drain: 'D', all: 'A–D' };
+---
+<div class="selector">
+  <fieldset class="selector__options">
+    <legend class="sr-only">Pilih masalah</legend>
+    {problems.map((p, i) => (
+      <div class="opt">
+        <input type="radio" name="problem" id={`prob-${p.id}`} value={p.id} data-zone={p.zone} />
+        <label for={`prob-${p.id}`}>
+          <span class="opt__key" aria-hidden="true">{keys[i]}</span>
+          <span class="opt__t"><strong>{p.label}</strong><span>{p.hint}</span></span>
+          <span class="opt__radio" aria-hidden="true"></span>
+        </label>
+      </div>
+    ))}
+  </fieldset>
+
+  <div class="selector__panel" aria-live="polite">
+    <div class="selector__diagram"><SystemDiagram id="sel-sys" variant="selector" /></div>
+    <div class="result result--intro">
+      <span class="result__zone">Gbr. 02 · Sistem sanitasi</span>
+      <h3>Pilih gejala di sebelah kiri</h3>
+      <p>{intro}</p>
+      <div class="btn-row">
+        <WaButton message={waMessages.home} location="problem_selector" label="Konsultasi langsung" variant="secondary" />
+      </div>
+    </div>
+    {problems.map((p) => (
+      <div class="result" data-result={p.id}>
+        <span class="result__zone">{zoneKey[p.zone]} · {p.zoneLabel}</span>
+        <h3>{p.label}</h3>
+        <p>{p.explain}</p>
+        <div class="btn-row">
+          <WaButton message={p.whatsappMessage} location="problem_selector" service={p.service} label="Chat soal ini" />
+          {booking === 'inpage'
+            ? <a class="btn btn--secondary" href="#booking" data-book-service={p.service} data-book-problem={p.id}><Icon name="list" size={20} /><span>Booking dengan pilihan ini</span></a>
+            : <a class="btn btn--secondary" href={url(`/booking/?layanan=${p.service}&masalah=${p.id}`)}><Icon name="list" size={20} /><span>Booking dengan pilihan ini</span></a>}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

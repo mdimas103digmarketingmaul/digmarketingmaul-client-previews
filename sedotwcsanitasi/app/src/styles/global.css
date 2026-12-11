@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: only light;
   /* Brand tokens (brief §5) */
   --brand: #22c55e;
   --action: #15803d;

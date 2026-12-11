@@ -28,6 +28,8 @@ const validGtm = /^GTM-[A-Z0-9]+$/.test(gtmId) ? gtmId : '';
 <meta name="robots" content={robots} />
 <link rel="canonical" href={canonical} />
 <meta name="theme-color" content="#123524" />
+<!-- Desain hanya mode terang: cegah browser (Chrome Android, WebView WhatsApp/IG) menggelapkan halaman otomatis. -->
+<meta name="color-scheme" content="only light" />
 <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
 
 <meta property="og:type" content="website" />

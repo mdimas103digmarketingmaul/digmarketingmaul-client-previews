@@ -68,7 +68,7 @@ const description = 'Sedot WC, kuras septic tank, WC mampet, dan saluran mampet 
 <!doctype html>
 <html lang="id">
   <head>
-    <SeoHead title={title} description={description} path="/v2/" schema={schema} noindex />
+    <SeoHead title={title} description={description} path="/v2/" schema={schema} noindex ogImage="/og-v2.jpg" ogImageAlt={`Truk sedot WC armada ${business.brand}`} />
     <link rel="preload" as="image" href={asset('/img/armada-800.webp')} imagesrcset={`${asset('/img/armada-800.webp')} 800w, ${asset('/img/armada-1400.webp')} 1400w`} imagesizes="(min-width: 1024px) 600px, 92vw" fetchpriority="high" />
   </head>
   <body class:list={['p2', { 'is-preview': isPreview }]}>

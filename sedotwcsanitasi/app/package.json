@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "dev:preview": "PUBLIC_PREVIEW=true astro dev",
     "build": "astro build",
-    "build:preview": "PUBLIC_PREVIEW=true PREVIEW_BASE=/sedotwcsanitasi/preview/ PREVIEW_OUT=../preview astro build",
+    "build:preview": "PUBLIC_PREVIEW=true PUBLIC_PREVIEW_ORIGIN=https://preview.digmarketingmaul.com PREVIEW_BASE=/sedotwcsanitasi/preview/ PREVIEW_OUT=../preview astro build",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test \"tests/*.test.ts\""

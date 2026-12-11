@@ -18,3 +18,13 @@ export const asset = (path: string): string => `${base}/${path.replace(/^\//, ''
 
 /** Canonical selalu absolut ke domain production (tanpa base path preview). */
 export const canonicalFor = (path: string): string => new URL(path, business.siteUrl).href;
+
+/** Origin host preview (mis. https://preview.digmarketingmaul.com). Hanya diisi saat build preview. */
+const previewOrigin = (import.meta.env.PUBLIC_PREVIEW_ORIGIN ?? '').trim().replace(/\/$/, '');
+
+/**
+ * URL absolut tempat halaman benar-benar dilayani: host preview bila build preview, selain itu domain production.
+ * Dipakai untuk og:url / og:image supaya preview link (WhatsApp, dll.) bisa memuat gambar.
+ */
+export const servedUrl = (path: string, kind: 'page' | 'asset' = 'page'): string =>
+  isPreview && previewOrigin ? new URL(kind === 'page' ? url(path) : asset(path), previewOrigin).href : canonicalFor(path);

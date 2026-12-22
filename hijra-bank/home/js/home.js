@@ -262,6 +262,15 @@
       sec.classList.remove('is-drag'); kick();
     }
     st.addEventListener('pointerup', release); st.addEventListener('pointercancel', function () { release(); });
+    /* two-finger swipe on a trackpad (or shift + wheel) moves the row; plain vertical scrolling still scrolls the page */
+    st.addEventListener('wheel', function (e) {
+      if (!ready() || drag) return;
+      var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+      if (!dx || Math.abs(dx) < Math.abs(e.deltaY) && !e.shiftKey) return;
+      e.preventDefault();   // also stops the browser's back/forward swipe while over the cards
+      if (e.deltaMode === 1) dx *= 16; else if (e.deltaMode === 2) dx *= G.W;
+      v = 0; hold = performance.now() + REST; off = wrap(off - dx); render(last); kick();
+    }, { passive: false });
     function step(dir) {
       var from = off, to = Math.round((off + dir * G.pitch) / G.pitch) * G.pitch; v = 0; hold = performance.now() + REST + 1500;
       HB.tween(R ? 1 : 420, function (q) { if (drag) return; off = wrap(from + (to - from) * q); if (last >= 0) render(last); });

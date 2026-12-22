@@ -781,18 +781,9 @@ html.js .sc.in .chip { opacity: 1; translate: 0 0; }
 .hs.is-on .hs__next { cursor: auto; }
 .hs.is-drag .hs__stage { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .hs__cards:focus { outline: none; }
-.hs__cards:focus-visible ~ .hs__play { outline: 3px solid var(--blue, #069ec6); outline-offset: 3px; }
 /* the amount sits under the face, above the transaction strip */
 .hs__card .hs__bal { top: auto; bottom: 88px; transform: none; }
 .hs__card::before { background: linear-gradient(180deg, rgba(1, 20, 25, 0) 38%, rgba(1, 20, 25, .5) 74%, rgba(1, 20, 25, .42) 100%); }
-.hs__play { position: absolute; z-index: 6; left: 50%; display: grid; place-items: center; width: 38px; height: 38px; margin-left: -19px; border: 0; border-radius: 50%; color: var(--ink); background: #e6eef2; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, background-color .2s; }
-.hs.is-on .hs__play { opacity: 1; visibility: visible; }
-.hs__play:hover { background: #d6e3e9; }
-.hs__play::after { content: ""; position: absolute; inset: -4px; }
-.hs__play svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.hs__play .i-play { display: none; fill: currentColor; stroke-width: 1.6; }
-.hs__play[aria-pressed="true"] .i-play { display: block; }
-.hs__play[aria-pressed="true"] .i-pause { display: none; }
 @media (max-width: 719px) { .hs__card .hs__bal { bottom: 66px; } }
 
 /* hero screen: a lit display in a dusk room is not paper white */

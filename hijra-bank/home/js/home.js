@@ -159,7 +159,7 @@
      The row drifts left on its own. Pressing stops it, dragging moves it, letting go gives it back after a moment. */
   (function stage() {
     var sec = $('[data-hs]'), st = $('[data-hs-stage]'), media = $('[data-hs-media]'), frame = $('[data-hs-frame]');
-    var next = $('[data-hs-next]'), copy = $('.hero__copy', sec), toastEl = $('[data-toast]'), row = $('[data-hs-cards]'), play = $('[data-hs-play]');
+    var next = $('[data-hs-next]'), copy = $('.hero__copy', sec), toastEl = $('[data-toast]'), row = $('[data-hs-cards]');
     var cards = $$('[data-hs-card]'), N = cards.length + 1;      // slot 0 is the phone card, the cards follow to its right
     var F = { x: .575, y: .49, s: .75 }, SIDE = .92;             // SIDE: size of a card away from the centre
     var G = {}, off = 0, last = -1;
@@ -184,8 +184,7 @@
       var ng = G.mob ? 18 : 30, navH = nav.offsetHeight || 76, spare = G.cy - ch / 2 - ng - next.offsetHeight - navH;
       if (spare > 40) G.cy -= (spare - 40) * .5;                       // tall screens: centre the group instead of leaving a hole above it
       next.style.top = Math.max(0, G.cy - ch / 2 - next.offsetHeight - ng) + 'px';
-      play.style.top = (G.cy + ch / 2 + (G.mob ? 12 : 14)) + 'px';
-      sec.style.marginBottom = -Math.max(0, Math.min(H * .26, H - (G.cy + ch / 2 + (G.mob ? 12 : 14) + 38) - 8)).toFixed(0) + 'px';   // the next section moves up into the empty space under the button
+      sec.style.marginBottom = -Math.max(0, Math.min(H * .26, H - (G.cy + ch / 2 + (G.mob ? 12 : 14) + 38) - 8)).toFixed(0) + 'px';   // the next section moves up into the empty space under the cards
       G.run = Math.max(1, sec.offsetHeight - H);
       cards.forEach(function (c) { c.style.width = cw + 'px'; c.style.height = ch + 'px'; });
     }
@@ -276,8 +275,6 @@
       HB.tween(R ? 1 : 420, function (q) { if (drag) return; off = wrap(from + (to - from) * q); if (last >= 0) render(last); });
     }
     row.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? 1 : -1); } });
-    function paint() { play.setAttribute('aria-pressed', paused); play.setAttribute('aria-label', paused ? 'Jalankan gerakan kartu' : 'Jeda gerakan kartu'); }
-    play.addEventListener('click', function () { paused = !paused; hold = 0; paint(); kick(); }); paint();
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) kick(); }).observe(st);
 
     var raf = 0;

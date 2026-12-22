@@ -1,12 +1,13 @@
 """Shared parts for the generated pages: page shell, navbar/footer, and section components.
 Navbar, footer and the download section are read from ../../qris/index.html, so that page stays the one template."""
 import html as H
+from garis import D as GARIS, svg as garis_svg
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # hijra-bank/
 TPL = (ROOT / 'qris/index.html').read_text()
-VER = 'v=17'
+VER = 'v=22'
 RIP = 'https://storage.googleapis.com/prod-hijra-riplay-document/'
 
 # old URL on hijra.id -> folder in this preview (the slug stays the same on the new site)
@@ -67,7 +68,7 @@ def shell(slug, title, desc, body, nav='nav nav--ink', R='../', cur=None, pre=''
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito:wght@500;700;800&family=Poppins:wght@500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 {pre}  <link rel="stylesheet" href="../home-exploration/shared/core.css">
   <link rel="stylesheet" href="../home/css/home.css?v=10">
-  <link rel="stylesheet" href="../qris/css/qris.css?v=4">
+  <link rel="stylesheet" href="../qris/css/qris.css?v=5">
   <link rel="stylesheet" href="../halaman/css/halaman.css?{VER}">
   <script>document.documentElement.classList.add('js'); window.HB_ROOT = '../home-exploration/';</script>
 </head>
@@ -102,6 +103,8 @@ def h2(a, b='', id='', cls=''):
 
 
 def ic(n, alt=''):
+    if n in GARIS:  # line icon in a soft tile (3D icons retired 22 Dec 2026)
+        return f'<span class="gi-t">{garis_svg(n)}</span>'
     return f'<img src="../halaman/assets/ikon/{n}.webp" alt="{alt}" loading="lazy">'
 
 
@@ -235,6 +238,18 @@ def steps(a, b, items, cls=''):
     </section>'''
 
 
+def steps_foto(a, b, items, cls=''):
+    """Steps with real photos (preview 1, QRIS Soundbox). items: (title, text, src, alt, object-position).
+    A line runs once around the photo while the step plays; when it closes, the next photo comes. No repeated text in the picture."""
+    n = len(items)
+    ring = '<svg class="st__ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/></svg>'
+    line = '<svg class="sf__line" aria-hidden="true"><rect class="sf__track"/><rect class="sf__run"/></svg>'
+    vis = []
+    for i, (t, p, src, alt, pos) in enumerate(items):
+        vis.append((t, p, f'''<figure class="sf">{line}<div class="sf__ph"><img class="sf__img" src="{src}" alt="{alt}" loading="lazy" style="object-position:{pos}"><span class="sf__tag">{i + 1}/{n}</span></div></figure>'''))
+    return steps(a, b, [(f'{ring}<b>{i + 1}</b>', t, p, v) for i, (t, p, v) in enumerate(vis)], 'st--w st--foto ' + cls)
+
+
 def art(n):
     return f'<img src="../halaman/assets/ikon/{n}.webp" alt="" loading="lazy">'
 
@@ -275,7 +290,7 @@ def dev_ok(title, r, alt):
 def riplay(url, what):
     return f'''    <section class="rip" id="riplay">
       <div class="w rip__card rv">
-        <img class="rip__img" src="../qris/assets/riplay-buku.webp" alt="" width="560" height="540" loading="lazy">
+        <span class="rip__vis">{garis_svg('riplay', 'gi', 1.5)}</span>
         <div class="rip__tx">
           <h2>Ringkasan Informasi Produk &amp; Layanan</h2>
           <p>Baca dulu Ringkasan Informasi Produk dan Layanan (RIPLAY) {what} dari BPRS Hijra ALAMI.</p>
@@ -298,7 +313,7 @@ ADDR = 'Ruko Pondok Indah Plaza 1, Jl. Metro Duta Sektor II Blok UA No. 7-8, Pon
 def contact(a, b, p, id='kontak', en=False):
     r = [('Live chat', 'Sahabat Hijra di aplikasi Hijra Bank. Senin–Jumat, 08.00–17.00 WIB'),
          ('Datang langsung', ADDR + '. Senin–Jumat, 09.00–15.00 WIB, kecuali hari libur'),
-         ('Media sosial', '<a href="https://www.instagram.com/ikuthijra/" target="_blank" rel="noopener">Instagram @ikuthijra</a> dan <a href="https://twitter.com/sahabathijra" target="_blank" rel="noopener">X @sahabathijra</a>')]
+         ('Media sosial', '<a href="https://www.instagram.com/ikuthijra/" target="_blank" rel="noopener">Instagram @ikuthijra</a>, <a href="https://www.tiktok.com/@ikuthijra" target="_blank" rel="noopener">TikTok @ikuthijra</a>, <a href="https://www.threads.com/@ikuthijra" target="_blank" rel="noopener">Threads @ikuthijra</a>, <a href="https://www.facebook.com/HijraBankID/" target="_blank" rel="noopener">Facebook Hijra Bank</a> dan <a href="https://twitter.com/sahabathijra" target="_blank" rel="noopener">X @sahabathijra</a>')]
     if en:
         r = [('Visit us', ADDR.replace('Jakarta Selatan', 'South Jakarta') + '. Monday to Friday, 09.00–15.00 WIB'),
              ('Social media', r[2][1].replace(' dan ', ' and '))]

@@ -77,6 +77,19 @@
   if (/iPhone|iPad|iPod/.test(ua)) document.body.dataset.os = 'ios';
   else if (/Android/.test(ua)) document.body.dataset.os = 'android';
 
+  /* ---------- line around the step photo: size the rect to the frame, length for the dash ---------- */
+  var lines = $$('.sf__line');
+  function fit() {
+    lines.forEach(function (svg) {
+      var f = svg.parentNode, w = f.clientWidth, h = f.clientHeight;
+      if (!w || !h) return;
+      var r = parseFloat(getComputedStyle(f).borderTopLeftRadius) || 0, sw = 3, x = sw / 2, rr = Math.max(0, r - x);
+      $$('rect', svg).forEach(function (el) { el.setAttribute('x', x); el.setAttribute('y', x); el.setAttribute('width', w - sw); el.setAttribute('height', h - sw); el.setAttribute('rx', rr); });
+      f.style.setProperty('--len', (2 * (w - sw + h - sw) - 8 * rr + 2 * Math.PI * rr + 2).toFixed(1));
+    });
+  }
+  if (lines.length) { fit(); addEventListener('resize', fit); if (window.ResizeObserver) lines.forEach(function (l) { new ResizeObserver(fit).observe(l.parentNode); }); }
+
   /* ---------- steps: plays through once, then the visitor is in charge ---------- */
   $$('[data-steps]').forEach(function (box) {
     var items = $$('[data-step]', box), shots = $$('[data-shot]', box), again = $('[data-steps-play]', box);
@@ -84,7 +97,7 @@
     box.style.setProperty('--dur', DUR + 'ms');
     function show(i) {
       at = i;
-      items.forEach(function (el, k) { el.classList.toggle('is-on', k === i); $('button', el).setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+      items.forEach(function (el, k) { el.classList.toggle('is-on', k === i); el.classList.toggle('is-done', k < i); $('button', el).setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
       shots.forEach(function (el, k) { el.classList.toggle('is-on', k === i); if (k === i) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
     }
     function stop() { clearTimeout(timer); playing = false; box.classList.remove('is-playing'); again.hidden = R; }

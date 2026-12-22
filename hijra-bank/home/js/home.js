@@ -192,7 +192,9 @@
     // distance from the centre → where the card sits and how big it is
     function slot(i, o) {
       // o runs 0 → 1 as the stage settles: from the plain row (phone in the centre) to wherever the ring is
-      var home = wrap(i * G.pitch), d = home + (wrap(home + off) - home) * o, near = 1 - clamp(Math.abs(d) / G.pitch);
+      // turn the whole ring back by the shortest way: interpolating each card between its home and its wrapped spot
+      // sent the card at the far end straight across the middle of the row
+      var home = wrap(i * G.pitch), d = wrap(home + off * o), near = 1 - clamp(Math.abs(d) / G.pitch);
       near = near * near * (3 - 2 * near);
       return { x: d + (G.cw * (1 - SIDE) / 2) * Math.max(-1, Math.min(1, d / G.pitch)), z: SIDE + (1 - SIDE) * near, d: d };
     }
@@ -207,6 +209,7 @@
       frame.style.opacity = e;
       var t = fy * e, l = fx * e, rr = (G.W - fx - fw) * e, bb = (G.H - fy - fh) * e;
       media.style.visibility = seen ? '' : 'hidden';
+      media.style.setProperty('--tone', e2.toFixed(3)); // calm the deep hero blue once it sits among the other cards
       media.style.clipPath = e > 0 ? 'inset(' + t.toFixed(2) + 'px ' + rr.toFixed(2) + 'px ' + bb.toFixed(2) + 'px ' + l.toFixed(2) + 'px round ' + (26 * e * z).toFixed(1) + 'px)' : '';
       copy.style.opacity = 1 - ec; copy.style.transform = 'translateY(' + (-40 * ec).toFixed(1) + 'px)';
       copy.style.visibility = ec >= 1 ? 'hidden' : '';

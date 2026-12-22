@@ -1,6 +1,16 @@
 """Product pages. Text comes from the same page on hijra.id (read 16 Des 2026)."""
 from lib import *
 
+# real step photos (22 Dec 2026), Magnific page "Revisi 05", panels 04-06. Replaces the 3D art in step players.
+def ph(k, alt, pos='50% 40%'):
+    return ('../halaman/assets/foto/langkah-' + k + '.webp', alt, pos)
+
+
+def fsteps(a, b, items, cls=''):
+    """old-style step items (icon, title, text, ph(...)) -> steps_foto"""
+    return steps_foto(a, b, [(t, p, *v) for (_, t, p, v) in items], cls)
+
+
 P = '../home/assets/photo/'
 F = '../halaman/assets/foto/'
 PAGES, FAQS = {}, {}
@@ -62,7 +72,7 @@ page('ppob', 'Isi Ulang & Tagihan', 'Beli pulsa, bayar listrik, isi saldo e-Wall
     hero_photo(P + 'scene-pulsa-v4.webp', 'Pria muda mengisi pulsa lewat ponsel di ruang tunggu bandara', copy(
         'Beli, bayar, isi saldo. <em>Sekali buka.</em>', 'Pulsa, listrik, e-Wallet, sampai SPP sekolah. Lebih murah dan praktis pakai Hijra Payment.',
         btn('Buka Rekening', '#unduh'), ('Lihat caranya', '#cara')), op='50% 40%', iw='76%'),
-    sec(h2('Semua tagihan', 'satu tempat.') + '<div class="kc">' + ''.join(f'<article class="kc__i rv" style="min-height:270px"><img src="../halaman/assets/ikon/{i}.webp" alt="" loading="lazy" style="height:76px"><div><h3>{t}</h3><p>{p}</p></div></article>' for i, t, p in prod) + '</div>'),
+    sec(h2('Semua tagihan', 'satu tempat.') + '<div class="kc">' + ''.join(f'<article class="kc__i rv" style="min-height:270px">{ic(i)}<div><h3>{t}</h3><p>{p}</p></div></article>' for i, t, p in prod) + '</div>'),
     sec(duo(h2('Lebih cepat', 'tiap bulannya.'), rows([('Transaksi cepat', 'Transaksi sebelumnya otomatis tersimpan, tanpa perlu memasukkan nomor tujuan lagi.'),
         ('Atur box pembayaran', 'Pilih dari Hijra Box mana yang akan menjadi sumber dana. Bisa tetap stay on budget.'),
         ('Sesuai syariat', 'Transaksi diambil dari tabungan wadiah yang ada di Hijra Box-mu.')])), 'sec--tight'),
@@ -159,14 +169,14 @@ page('cwld', 'Deposito Wakaf (CWLD)', 'Hijra Cash Waqf Linked Deposit: pokok dep
         ['Skema investasi', 'Dana diinvestasikan secara tradisional oleh bank syariah', 'Dana diinvestasikan untuk menjaga harta sekaligus memberikan manfaat sosial melalui wakaf'],
         ['Bagi hasil', 'Nasabah menerima bagian dari keuntungan investasi', 'Nasabah tidak menerima bagi hasil langsung. Bagi hasil disalurkan untuk tujuan amal'],
         ['Manfaat spiritual', 'Kesempatan berinvestasi secara syariah', 'Manfaat yang sama, ditambah kontribusi pada kebaikan sosial dan pahala wakaf']], cap='Perbandingan deposito biasa dan CWLD') + '</div>'),
-    steps('7 langkah', 'membuka CWLD.', [
-        ('<b>1</b>', 'Mengisi formulir', 'Datang ke kantor Hijra Bank untuk membuka rekening CWLD. Formulirnya: pembukaan rekening deposito, rencana wakaf, pendaftaran wakaf uang, dan surat perintah transfer.', art('dokumen')),
-        ('<b>2</b>', 'Penyetoran dana', 'Setorkan dana untuk penempatan deposito di Hijra Bank.', art('rupiah')),
-        ('<b>3</b>', 'Akad', 'Pembukaan deposito dengan akad mudharabah mutlaqah dan nisbah yang disepakati, setelah periode pengumpulan dana berakhir.', art('akad')),
-        ('<b>4</b>', 'Ikrar dan sertifikat wakaf uang', 'Kamu melakukan ikrar wakaf uang temporer, lalu menerima sertifikat wakaf uang.', art('sepakat')),
-        ('<b>5</b>', 'Pengelolaan dana', 'Hijra Bank menyalurkan dana CWLD ke berbagai sektor usaha yang sesuai prinsip syariah.', art('toko')),
-        ('<b>6</b>', 'Penyaluran imbal hasil', 'Imbal hasil disalurkan ke program wakaf melalui nazhir untuk penerima manfaat yang telah ditentukan.', art('donasi')),
-        ('<b>7</b>', 'Pokok kembali', 'Saat deposito jatuh tempo, pokok wakaf 100% dikembalikan kepadamu.', art('tumpuk'))]),
+    fsteps('7 langkah', 'membuka CWLD.', [
+        ('<b>1</b>', 'Mengisi formulir', 'Datang ke kantor Hijra Bank untuk membuka rekening CWLD. Formulirnya: pembukaan rekening deposito, rencana wakaf, pendaftaran wakaf uang, dan surat perintah transfer.', ph('h1', 'Nasabah berhijab mengisi formulir di kantor Hijra Bank, dibantu relationship manager')),
+        ('<b>2</b>', 'Penyetoran dana', 'Setorkan dana untuk penempatan deposito di Hijra Bank.', ph('c2', 'Petugas layanan Hijra Bank menyerahkan bukti setoran kepada nasabah')),
+        ('<b>3</b>', 'Akad', 'Pembukaan deposito dengan akad mudharabah mutlaqah dan nisbah yang disepakati, setelah periode pengumpulan dana berakhir.', ph('h2', 'Nasabah menandatangani dokumen akad di kantor Hijra Bank')),
+        ('<b>4</b>', 'Ikrar dan sertifikat wakaf uang', 'Kamu melakukan ikrar wakaf uang temporer, lalu menerima sertifikat wakaf uang.', ph('c4', 'Nasabah menerima map sertifikat wakaf uang dari relationship manager')),
+        ('<b>5</b>', 'Pengelolaan dana', 'Hijra Bank menyalurkan dana CWLD ke berbagai sektor usaha yang sesuai prinsip syariah.', ph('h4', 'Relationship manager Hijra Bank berkunjung ke toko roti milik seorang ibu, mencatat sambil mendengarkan')),
+        ('<b>6</b>', 'Penyaluran imbal hasil', 'Imbal hasil disalurkan ke program wakaf melalui nazhir untuk penerima manfaat yang telah ditentukan.', ph('c6', 'Guru berhijab membacakan buku untuk anak-anak di perpustakaan madrasah')),
+        ('<b>7</b>', 'Pokok kembali', 'Saat deposito jatuh tempo, pokok wakaf 100% dikembalikan kepadamu.', ph('h3', 'Nasabah berhijab membaca surat laporan di ruang tamu sambil memegang teh'))]),
     sec(duo(h2('Sudah berjalan:', 'Gerobak Berkah.') + '<p class="lead">Investasi untuk mendorong perekonomian umat melalui program Gerobak Berkah (GEBER) Wirausaha.</p><a class="more" href="https://hijra.id/cwld-geber/" target="_blank" rel="noopener">Lihat ikhtisar program <span aria-hidden="true">→</span></a>',
             rows([('Lokasi', 'Jakarta dan Depok'), ('Nazhir', 'Waqaf Warrior'), ('Pendanaan', 'Telah terpenuhi'), ('Program berikutnya', 'Segera hadir')]), mid=True)),
     f'''    <section class="sec sec--sky"><div class="w"><blockquote class="vs rv" style="margin:0;font-size:clamp(25px,3.1vw,46px);line-height:1.25">“Jika seseorang meninggal dunia, maka terputuslah amalannya kecuali tiga perkara: sedekah jariyah, ilmu yang dimanfaatkan, atau doa anak yang saleh.”</blockquote><p class="lead">Hadis riwayat Muslim no. 1631, dari Abu Hurairah radhiyallahu ‘anhu.</p></div></section>''',
@@ -196,12 +206,12 @@ page('hria', 'Hijra Restricted Investment Account', 'Investasi terikat untuk pro
         ['Pengelolaan', 'Dana dikelola dalam bentuk pool of funds oleh bank', 'Dana diinvestasikan langsung sesuai profil risiko dan preferensimu, pada proyek yang sudah dikurasi dengan prinsip kehati-hatian'],
         ['Imbal hasil &amp; pajak', 'Setara 3–6% per tahun (indikatif), PPh 20%', 'Mengikuti pendapatan riil proyek, dibagi berdasarkan nisbah yang disepakati'],
         ['Risiko', 'Rendah. Dilindungi LPS sampai dengan Rp2 miliar', '<b>Tinggi. Tidak dilindungi LPS</b> sesuai ketentuan regulasi yang berlaku']], cap='Perbandingan deposito biasa dan HRIA') + '</div>', 'sec--sky', 'risiko'),
-    steps('5 langkah', 'membuka HRIA.', [
-        ('<b>1</b>', 'Pengajuan permohonan', 'Ajukan permohonan pembukaan produk kepada Hijra Bank. <a href="#dokumen">Lihat dokumennya</a>', art('dokumen')),
-        ('<b>2</b>', 'Akad', 'Akad mudharabah muqayyadah dengan bank, lengkap dengan syarat terkait dana investasimu.', art('akad')),
-        ('<b>3</b>', 'Penyaluran dana', 'Bank menyalurkan dana kepada nasabah pembiayaan sesuai persyaratanmu.', art('toko')),
-        ('<b>4</b>', 'Pembayaran oleh nasabah pembiayaan', 'Nasabah pembiayaan membayar pokok dan imbal hasil kepada bank.', art('uang')),
-        ('<b>5</b>', 'Pengembalian kepada investor', 'Bank mengembalikan pokok serta bagi hasil sesuai nisbah yang telah disepakati.', art('tumpuk'))], 'st--w'),
+    fsteps('5 langkah', 'membuka HRIA.', [
+        ('<b>1</b>', 'Pengajuan permohonan', 'Ajukan permohonan pembukaan produk kepada Hijra Bank. <a href="#dokumen">Lihat dokumennya</a>', ph('h1', 'Nasabah berhijab mengisi formulir permohonan di kantor Hijra Bank')),
+        ('<b>2</b>', 'Akad', 'Akad mudharabah muqayyadah dengan bank, lengkap dengan syarat terkait dana investasimu.', ph('h2', 'Nasabah menandatangani dokumen akad di kantor Hijra Bank')),
+        ('<b>3</b>', 'Penyaluran dana', 'Bank menyalurkan dana kepada nasabah pembiayaan sesuai persyaratanmu.', ph('h4', 'Relationship manager Hijra Bank berkunjung ke toko roti milik seorang ibu, mencatat sambil mendengarkan')),
+        ('<b>4</b>', 'Pembayaran oleh nasabah pembiayaan', 'Nasabah pembiayaan membayar pokok dan imbal hasil kepada bank.', ph('h5', 'Ibu pemilik toko roti mengonfirmasi pembayaran angsuran di ponselnya')),
+        ('<b>5</b>', 'Pengembalian kepada investor', 'Bank mengembalikan pokok serta bagi hasil sesuai nisbah yang telah disepakati.', ph('h3', 'Nasabah berhijab membaca surat laporan di ruang tamu sambil memegang teh'))]),
     sec(duo(h2('Siapkan', 'dokumennya.') + '<p class="lead">Tunjukkan dokumen asli dan serahkan salinannya. Semua masih berlaku dari instansi yang berwenang.</p>', f'''<div data-tabs><div class="tabs" role="tablist" aria-label="Jenis nasabah"><button role="tab" type="button" id="t-a" aria-controls="p-a">Perorangan</button><button role="tab" type="button" id="t-b" aria-controls="p-b">Badan hukum</button></div>
       <div data-panel role="tabpanel" id="p-a" aria-labelledby="t-a" style="margin-top:24px">{checks(["KTP atau e-KTP", "NPWP", "Spesimen tanda tangan", "Form penempatan HRIA"])}</div>
       <div data-panel role="tabpanel" id="p-b" aria-labelledby="t-b" style="margin-top:24px">{checks(["Akta pendirian atau anggaran dasar dan perubahannya", "Fotokopi NIB", "Fotokopi NPWP perusahaan", "Fotokopi KTP pengurus perusahaan", "Fotokopi NPWP pengurus perusahaan, kecuali lembaga keuangan", "Surat kuasa, bila dikuasakan", "Spesimen tanda tangan", "Form penempatan HRIA"])}</div></div>''', stick=True), id='dokumen'),
@@ -230,7 +240,7 @@ def fin(slug, nama, title, desc, hero, fx, about, kartu, spec, langkah, fatwa, f
         sec(duo(h2(*about[0]), f'<div class="prose rv">{about[1]}</div>', stick=True)),
         sec(cards(kartu).replace('margin-top', 'margin-top'), 'sec--tight'),
         sec(duo(h2('Ketentuan', 'pembiayaan.'), rows(spec), stick=True), 'sec--sky'),
-        steps(*langkah, 'st--w'),
+        fsteps(*langkah),
         sec(duo(h2('Dokumen', 'yang&nbsp;disiapkan.') + checks(['Dokumen <i>underlying</i> transaksi', 'Dokumen legalitas perusahaan', 'Dokumen pengajuan pembiayaan', 'Dokumen lain yang dibutuhkan, sesuai ketentuan yang berlaku']).replace('class="ls', 'style="margin-top:36px" class="ls'),
                 h2('Biaya', 'pengajuan.') + '<div style="margin-top:20px">' + table(['Jenis biaya', 'Keterangan'], BIAYA, hi=9, cap='Biaya pengajuan', c=False) + '</div>').replace('class="duo"', 'class="duo duo--eq"'), id='dokumen'),
         faq_sec(faqs + [('Fatwa apa yang menjadi acuan produk ini?', '<p>Fatwa DSN MUI:</p>' + ul(fatwa))], more='#' + slug),
@@ -238,10 +248,10 @@ def fin(slug, nama, title, desc, hero, fx, about, kartu, spec, langkah, fatwa, f
         contact('Ceritakan', 'kebutuhan usahamu.', 'Relationship Manager kami akan membantu menyiapkan pengajuan dan menjawab pertanyaanmu.')])
 
 
-ANALISIS = ('<b>2</b>', 'Pengajuan dianalisis', 'Pengajuanmu dianalisis oleh tim internal Hijra Bank.', art('analisis'))
-AKAD = ('<b>3</b>', 'Akad', 'Setelah disetujui Komite Pembiayaan, kamu melakukan akad dengan Hijra Bank.', art('akad'))
-CAIR = ('<b>4</b>', 'Pencairan dana', 'Hijra Bank mencairkan dana kepadamu.', art('uang'))
-BAYAR = 'Pembayaran imbal hasil dan pokok', 'Bayar imbal hasil dan pokok sesuai tenor yang telah ditentukan.', art('tumpuk')
+ANALISIS = ('<b>2</b>', 'Pengajuan dianalisis', 'Pengajuanmu dianalisis oleh tim internal Hijra Bank.', ph('p2', 'Relationship manager Hijra Bank menelaah laporan keuangan bersama pemilik usaha'))
+AKAD = ('<b>3</b>', 'Akad', 'Setelah disetujui Komite Pembiayaan, kamu melakukan akad dengan Hijra Bank.', ph('p3', 'Pemilik usaha menandatangani dokumen akad bersama relationship manager Hijra Bank'))
+CAIR = ('<b>4</b>', 'Pencairan dana', 'Hijra Bank mencairkan dana kepadamu.', ph('p4', 'Pemilik usaha kopi di samping mesin sangrai baru dan karung biji kopi'))
+BAYAR = 'Pembayaran imbal hasil dan pokok', 'Bayar imbal hasil dan pokok sesuai tenor yang telah ditentukan.', ph('p5', 'Pemilik usaha kopi mengonfirmasi pembayaran di ponselnya, rak penuh kemasan kopi')
 NX = {'m': ('pembiayaan-modal-kerja', 'Working Capital', 'Modal kerja untuk satu siklus usaha'), 'i': ('pembiayaan-investasi', 'Term Financing', 'Beli aset dan ekspansi jangka panjang'),
       'a': ('pembiayaan-anjak-piutang', 'Invoice Financing', 'Cairkan invoice lebih awal')}
 
@@ -252,7 +262,7 @@ fin('pembiayaan-modal-kerja', 'Hijra Working Capital Financing', 'Pembiayaan Mod
         ('Umum', 'Untuk pengeluaran yang habis dalam satu siklus aktivitas usaha.'), ('Transaksional', 'Untuk membiayai proyek berdasarkan transaksi atau kontrak kerja.')]).replace('class="rw', 'style="margin-top:32px" class="rw') + '<div>'),
     [('jam', 'Mudah dan cepat', 'Proses pengajuan ringkas dan sederhana, agar modal kerja terpenuhi dengan cepat.'), ('tanpa-denda', 'Tidak ada denda', 'Tidak ada denda jika terjadi keterlambatan pembayaran.'), ('kubah', 'Sesuai syariah', 'Dikembangkan, dianalisis, dan disesuaikan dengan fatwa DSN MUI.')],
     [('Imbal hasil', 'Sesuai ketentuan yang berlaku dan dapat berubah sewaktu-waktu'), ('Angsuran', ul(['Umum: cicilan', 'Transaksional: cicilan atau dibayar di akhir tenor (lump sum)'])), ('Jenis agunan', ul(AG)), ('Akad', 'Murabahah, istishna, IMBT, MMQ, musyarakah, mudharabah')],
-    ('5 langkah', 'pengajuan.', [('<b>1</b>', 'Persiapkan dokumen', DOK, art('dokumen')), ANALISIS, AKAD, CAIR, ('<b>5</b>', *BAYAR)]), F_UMUM,
+    ('5 langkah', 'pengajuan.', [('<b>1</b>', 'Persiapkan dokumen', DOK, ph('p1', 'Pemilik usaha kopi merapikan dokumen pengajuan di meja kerjanya')), ANALISIS, AKAD, CAIR, ('<b>5</b>', *BAYAR)]), F_UMUM,
     [('Berapa besar pokok pembiayaan yang bisa diajukan?', POKOK), ('Berapa lama tenor pembiayaan?', 'Maksimal 1 tahun untuk pembiayaan modal kerja.'), ('Jenis agunan apa saja yang bisa dijaminkan?', ul(AG)), ('Akad apa yang digunakan?', 'Murabahah, istishna, IMBT, MMQ, musyarakah, dan mudharabah.'),
      ('Apakah ada denda jika terlambat membayar?', DENDA), ('Risiko apa saja yang mungkin terjadi?', RISK), ('Apakah pengajuan ini dikenakan biaya?', BFAQ), ('Apakah pengajuan bisa ditolak?', TOLAK), ('Apakah pembiayaan ini sudah mengutamakan aspek syariah?', SYA)],
     'hijra-working-capital-financing-28-05-2024.pdf', [NX['i'], NX['a']],
@@ -264,7 +274,7 @@ fin('pembiayaan-investasi', 'Hijra Term Financing', 'Pembiayaan Investasi', 'Hij
     (('Untuk langkah', 'yang lebih besar.'), '<p>Pembiayaan barang modal yang diperlukan untuk aktivitas usaha atau investasi: rehabilitasi, modernisasi, ekspansi, atau relokasi tempat usaha.</p><p>Fasilitas ini diperuntukkan bagi kebutuhan usaha jangka panjang berupa pembelian aset fisik.</p>'),
     [('centang', 'Mudah beli aset', 'Penuhi kebutuhan investasi perusahaan untuk pembelian aset.'), ('tanpa-denda', 'Tidak ada denda', 'Hijra Bank tidak mengenakan denda apabila terjadi keterlambatan pembayaran.'), ('kubah', 'Sesuai syariah', 'Telah dikembangkan, dianalisis, dan disesuaikan dengan fatwa DSN MUI.')],
     [('Imbal hasil atau ujrah', 'Sesuai ketentuan yang berlaku dan dapat berubah sewaktu-waktu'), ('Angsuran', 'Cicilan'), ('Grace period', 'Maksimal 6 bulan atau disesuaikan dengan proyek yang dikerjakan'), ('Jenis agunan', ul(AG)), ('Akad', 'Murabahah, istishna, MMQ, IMBT, musyarakah, mudharabah')],
-    ('5 langkah', 'pengajuan.', [('<b>1</b>', 'Persiapkan dokumen', DOK, art('dokumen')), ANALISIS, AKAD, CAIR, ('<b>5</b>', *BAYAR)]), F_UMUM + ['No. 27/DSN-MUI/III/2002 tentang Ijarah Muntahiyah Bit Tamlik'],
+    ('5 langkah', 'pengajuan.', [('<b>1</b>', 'Persiapkan dokumen', DOK, ph('p1', 'Pemilik usaha kopi merapikan dokumen pengajuan di meja kerjanya')), ANALISIS, AKAD, CAIR, ('<b>5</b>', *BAYAR)]), F_UMUM + ['No. 27/DSN-MUI/III/2002 tentang Ijarah Muntahiyah Bit Tamlik'],
     [('Berapa besar pokok yang bisa diajukan?', POKOK), ('Berapa lama tenornya?', 'Maksimal 5 tahun, khusus sektor pendidikan maksimal 8 tahun. Grace period maksimal 6 bulan atau disesuaikan dengan proyek yang dikerjakan.'), ('Risiko apa saja yang mungkin terjadi?', RISK), ('Apakah pengajuan bisa ditolak?', TOLAK), ('Apakah pengajuan ini dikenakan biaya?', BFAQ)],
     'hijra-term-financing-28-05-2024.pdf', [NX['m'], NX['a']],
     ('investasi', 'Pemilik bengkel kayu di samping mesin potong barunya', 'transparent 34%, #000 50%'))
@@ -276,8 +286,8 @@ fin('pembiayaan-anjak-piutang', 'Hijra Invoice Financing', 'Pembiayaan Anjak Piu
     (('Piutang yang', 'bekerja untukmu.'), '<p>Pembiayaan dalam bentuk jasa pengurusan penagihan piutang berdasarkan bukti tagihan (invoice), baik disertai maupun tanpa talangan (qardh).</p><p>Fasilitas ini untuk nasabah yang memiliki tagihan kepada pihak ketiga (payor) dari transaksi perdagangan dalam atau luar negeri.</p>'),
     [('talangan', 'Arus kas lebih pasti', 'Kamu mendapat dana talangan sehingga likuiditas terjaga, dan piutangnya diurus Hijra.'), ('tanpa-denda', 'Tidak ada denda', 'Hijra Bank tidak mengenakan denda apabila terjadi keterlambatan pembayaran.'), ('kubah', 'Sesuai syariah', 'Telah dikembangkan, dianalisis, dan disesuaikan dengan fatwa DSN MUI.')],
     [('Imbal hasil atau ujrah', 'Sesuai ketentuan yang berlaku dan dapat berubah sewaktu-waktu'), ('Jangka waktu', ul(TEN)), ('Angsuran', 'Dibayar di akhir tenor (lump sum atau bullet payment)'), ('Jenis agunan', ul(('Dokumen invoice',) + AG)), ('Akad', 'Wakalah bil ujrah dan qardh')],
-    ('6 langkah', 'pengajuan.', [('<b>1</b>', 'Persiapkan dokumen', DOK, art('dokumen')), ANALISIS, ('<b>3</b>', 'Akad', 'Akad wakalah bil ujrah untuk pengurusan dokumen, verifikasi, dan penagihan, serta akad qardh sebagai dana talangan.', art('akad')),
-        ('<b>4</b>', 'Pencairan dana', 'Hijra Bank mencairkan dana talangan (qardh) kepadamu.', art('uang')), ('<b>5</b>', 'Verifikasi dan penagihan', 'Hijra Bank mengurus, memverifikasi, dan menagih payor sesuai jatuh tempo invoice.', art('surat')), ('<b>6</b>', *BAYAR)]),
+    ('6 langkah', 'pengajuan.', [('<b>1</b>', 'Persiapkan dokumen', DOK, ph('p1', 'Pemilik usaha kopi merapikan dokumen pengajuan di meja kerjanya')), ANALISIS, ('<b>3</b>', 'Akad', 'Akad wakalah bil ujrah untuk pengurusan dokumen, verifikasi, dan penagihan, serta akad qardh sebagai dana talangan.', ph('p3', 'Pemilik usaha menandatangani dokumen akad bersama relationship manager Hijra Bank')),
+        ('<b>4</b>', 'Pencairan dana', 'Hijra Bank mencairkan dana talangan (qardh) kepadamu.', ph('p4', 'Pemilik usaha kopi di samping mesin sangrai baru dan karung biji kopi')), ('<b>5</b>', 'Verifikasi dan penagihan', 'Hijra Bank mengurus, memverifikasi, dan menagih payor sesuai jatuh tempo invoice.', ph('p6', 'Relationship manager Hijra Bank memeriksa tumpukan invoice satu per satu')), ('<b>6</b>', *BAYAR)]),
     ['No. 10/DSN-MUI/IV/2000 tentang Wakalah', 'No. 19/DSN-MUI/IV/2001 tentang Al-Qardh', 'No. 67/DSN-MUI/III/2008 tentang Anjak Piutang Syariah', 'No. 43/DSN-MUI/VIII/2004 tentang Ganti Rugi (Ta’widh)', 'No. 113/DSN-MUI/IX/2017 tentang Akad Wakalah bi Al-Ujrah', 'No. 129/DSN-MUI/VII/2019 tentang Biaya Riil sebagai Ta’widh Akibat Wanprestasi'],
     [('Mengapa memilih Hijra Invoice Financing?', 'Arus kas lebih pasti karena pengurusan, verifikasi, dan penagihan piutang dialihkan kepada Hijra Bank. Dana talangan (qardh) membuat likuiditas datang lebih cepat dan memperlancar siklus bisnismu.'), ('Berapa besar pokok yang bisa diajukan?', POKOK), ('Berapa lama tenornya?', ul(TEN)),
      ('Jenis agunan apa saja yang bisa dijaminkan?', ul(('Dokumen invoice',) + AG)), ('Akad apa yang digunakan?', 'Wakalah bil ujrah dan qardh.'), ('Apakah ada denda jika terlambat membayar?', DENDA), ('Risiko apa saja yang mungkin terjadi?', RISK), ('Apakah pengajuan ini dikenakan biaya?', BFAQ), ('Apakah pengajuan bisa ditolak?', TOLAK), ('Apakah pembiayaan ini sudah mengutamakan aspek syariah?', SYA)],
@@ -311,10 +321,10 @@ page('pembiayaan-pemilikan-rumah', 'Hijra Home Financing', 'Pembiayaan pemilikan
         ('rumah-dp', 'Tanpa biaya tersembunyi', 'Bebas biaya admin, biaya asuransi hingga ratusan juta, biaya appraisal, hingga denda keterlambatan.'),
         ('rumah-syariah', 'Akad yang jelas', 'Menggunakan akad murabahah atau istishna’ yang sesuai syariat Islam.')])),
     sec(duo(h2('Syarat', 'pengajuan.') + '<p class="lead">Hijra Home tersedia untuk rumah di Jabodetabek, Serang, dan Cilegon.</p>', rows([('Limit pembiayaan', 'Rp100 juta sampai Rp5 miliar'), ('Jangka waktu', 'Maksimal 15 tahun'), ('Tipe properti', 'Rumah tapak'), ('Usia', '21 sampai 55 tahun'), ('Kewarganegaraan', 'Indonesia')]), stick=True), 'sec--sky', 'syarat'),
-    steps('3 langkah', 'menuju&nbsp;rumahmu.', [
-        ('<b>1</b>', 'Temukan rumah impianmu', 'Mantapkan pilihan rumahmu dan pastikan kamu telah memenuhi persyaratan. <a href="#syarat">Lihat syaratnya</a>', art('rumah-cari')),
-        ('<b>2</b>', 'Ajukan pembiayaan', 'Siapkan dokumen yang diperlukan untuk mempermudah mengisi form pengajuan. <a href="#dokumen">Lihat dokumennya</a>', art('dokumen')),
-        ('<b>3</b>', 'Buat akun Hijra', 'Unduh aplikasi dan daftarkan dirimu di Hijra Bank. <a href="#unduh">Unduh Hijra Bank</a>', art('centang'))], 'st--w'),
+    fsteps('3 langkah', 'menuju&nbsp;rumahmu.', [
+        ('<b>1</b>', 'Temukan rumah impianmu', 'Mantapkan pilihan rumahmu dan pastikan kamu telah memenuhi persyaratan. <a href="#syarat">Lihat syaratnya</a>', ph('k1', 'Pasangan suami istri melihat-lihat ruang tamu rumah baru yang masih kosong')),
+        ('<b>2</b>', 'Ajukan pembiayaan', 'Siapkan dokumen yang diperlukan untuk mempermudah mengisi form pengajuan. <a href="#dokumen">Lihat dokumennya</a>', ph('k2', 'Pasangan suami istri menyiapkan dokumen pengajuan di meja makan')),
+        ('<b>3</b>', 'Buat akun Hijra', 'Unduh aplikasi dan daftarkan dirimu di Hijra Bank. <a href="#unduh">Unduh Hijra Bank</a>', ph('k3', 'Pasangan suami istri di sofa mendaftar di aplikasi lewat ponsel'))]),
     sec(duo(h2('Dokumen', 'yang&nbsp;disiapkan.') + '<p class="lead">Dokumen data diri berlaku untuk semua. Dokumen pekerjaan menyesuaikan profesimu.</p>', f'''<h3 class="sub">Data diri</h3><div style="margin:14px 0 48px">{checks(DD)}</div><h3 class="sub" style="margin-bottom:16px">Data pekerjaan</h3>
       <div data-tabs><div class="tabs" role="tablist" aria-label="Jenis pekerjaan">{"".join(f'<button role="tab" type="button" id="t-{i}" aria-controls="p-{i}">{t}</button>' for i, t in enumerate(["Karyawan", "Wiraswasta", "Profesional"]))}</div>
       {"".join(f'<div data-panel role="tabpanel" id="p-{i}" aria-labelledby="t-{i}" style="margin-top:20px">{checks(x)}</div>' for i, x in enumerate([K, W, PR]))}</div>''', stick=True), id='dokumen'),

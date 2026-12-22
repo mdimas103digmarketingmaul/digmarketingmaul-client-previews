@@ -57,12 +57,15 @@ paket = sec(h2('Tiga paket,', 'pilih sesuai usahamu.') + '<div class="pk">' + ta
     + '''<div class="pk__n rv"><p><b>MDR 0% untuk transaksi sampai Rp100.000.</b> Di atas itu berlaku tarif MDR sesuai kategori merchant. MDR adalah biaya layanan QRIS yang ditetapkan Bank Indonesia dan dapat berubah.</p>
       <p>Biaya paket data mulai dihitung 30 hari setelah aktivasi dan dipotong dari saldo di aplikasi Toko Netzme.</p></div>''', 'sec--sky', 'paket')
 
-cara = steps('5 langkah', 'sampai siap di kasir.', [
-    ('<b>1</b>', 'Siapkan rekening Hijra', 'Unduh aplikasi Hijra Bank, buka rekening, lalu buat Hijra Box khusus untuk usahamu.', art('brankas')),
-    ('<b>2</b>', 'Isi formulir', f'Lengkapi data diri dan data usaha di <a href="{FORM}" target="_blank" rel="noopener">formulir pendaftaran</a>, lalu bayar biaya pendaftaran dari invoice yang dikirim ke emailmu.', art('dokumen')),
-    ('<b>3</b>', 'Tunggu verifikasi', 'Datamu diperiksa dan dikonfirmasi bila perlu. Prosesnya maksimal 7 hari kerja.', art('analisis')),
-    ('<b>4</b>', 'Terima perangkatnya', 'Soundbox yang sudah aktif dikirim ke alamatmu, atau diambil di kantor Hijra Bank untuk area Jabodetabek.', art('atur-box')),
-    ('<b>5</b>', 'Pakai di kasir', 'Nyalakan, taruh di meja kasir, dan mulai terima pembayaran QRIS.', DEV.format(''))], 'st--w sb-st')
+# Preview 1 (22 Dec 2026): real photos instead of 3D art, from the Magnific page "Revisi 05 — Foto langkah non-3D".
+# Step 4 is "Langkah 4 v5" (box only, edited from step 3); step 5 is the existing cashier photo.
+F = '../halaman/assets/foto/'
+cara = steps_foto('5 langkah', 'sampai siap di kasir.', [
+    ('Siapkan rekening Hijra', 'Unduh aplikasi Hijra Bank, buka rekening, lalu buat Hijra Box khusus untuk usahamu.', F + 'langkah-sb-1.webp', 'Pemilik kafe berhijab duduk di ujung meja kasir sebelum kafe buka, tersenyum melihat ponselnya', '50% 40%'),
+    ('Isi formulir', f'Lengkapi data diri dan data usaha di <a href="{FORM}" target="_blank" rel="noopener">formulir pendaftaran</a>, lalu bayar biaya pendaftaran dari invoice yang dikirim ke emailmu.', F + 'langkah-sb-2.webp', 'Pemilik kafe berhijab mengisi formulir pendaftaran di laptop, di meja dekat jendela', '50% 40%'),
+    ('Tunggu verifikasi', 'Datamu diperiksa dan dikonfirmasi bila perlu. Prosesnya maksimal 7 hari kerja.', F + 'langkah-sb-3.webp', 'Pemilik kafe berhijab menuang susu ke kopi sambil melirik ponsel di meja kasir', '50% 40%'),
+    ('Terima perangkatnya', 'Soundbox yang sudah aktif dikirim ke alamatmu, atau diambil di kantor Hijra Bank untuk area Jabodetabek.', F + 'langkah-sb-4.webp', 'Pemilik kafe berhijab membuka kardus berisi perangkat yang baru tiba di meja kasir', '50% 40%'),
+    ('Pakai di kasir', 'Nyalakan, taruh di meja kasir, dan mulai terima pembayaran QRIS.', F + 'soundbox-kafe.webp', 'Pemilik kafe melayani pelanggan, QRIS Soundbox Syariah di meja kasir', '62% 50%')], 'sb-st')
 
 siap = sec(duo(h2('Yang perlu', 'disiapkan.') + checks(['KTP dan foto selfie dengan KTP', 'Foto usaha atau produk yang sesuai dengan nama toko', 'Nomor HP aktif untuk menerima OTP lewat SMS', 'Alamat email, karena invoice dikirim ke sana', 'Nomor rekening Hijra Bank', 'NPWP, jika di atas Rp50 juta']).replace('class="ls', 'style="margin-top:36px" class="ls'),
     h2('Sebelum', 'mendaftar.') + rows([('Untuk merchant individu', 'Yayasan dan badan usaha belum bisa mendaftar.'), ('Bayar dalam 24 jam', 'QRIS pada invoice berlaku 1×24 jam. Lewat dari itu, permohonan batal otomatis.'),

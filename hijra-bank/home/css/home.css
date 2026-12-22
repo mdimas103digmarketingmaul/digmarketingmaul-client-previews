@@ -332,6 +332,9 @@ a.social__ic:hover { transform: translateY(-3px); }
 .hs__stage { position: sticky; top: 0; height: var(--hh); overflow: hidden; }
 .hs__media { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--hero-bg); will-change: clip-path; }
 .hs__media .hero__art { will-change: transform; }
+/* as a small card the hero photo sits beside soft, grey-blue lifestyle photos: drain part of its saturation and lift it a little */
+.hs__media::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #8a979d; mix-blend-mode: saturation; opacity: calc(var(--tone, 0) * .62); }
+.hs__media::before { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #dfe7ea; mix-blend-mode: soft-light; opacity: calc(var(--tone, 0) * .7); }
 .hero__copy { z-index: 3; }
 .hs__frame { position: absolute; z-index: 4; left: 0; top: 0; width: 300px; height: 420px; border-radius: 26px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .78); pointer-events: none; will-change: transform; }
 .hs__bal { position: absolute; left: 0; right: 0; top: 50%; display: grid; justify-items: center; gap: 4px; color: #fff; text-align: center; text-shadow: 0 2px 18px rgba(0, 0, 0, .25); transform: translateY(-50%); }

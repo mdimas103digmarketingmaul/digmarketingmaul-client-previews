@@ -135,3 +135,12 @@ html.js .ph__copy { animation: ph-in .9s var(--e) both; }
   html.js .ph__copy, [data-at="1"] .st__tap { animation: none; }
   .st__dev img, .st__d { transition: none; }
 }
+
+/* ---------- line icons (3D icons retired 22 Dec 2026; Hijra Box icons stay 3D) ---------- */
+.gi-t { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 24px; color: #007999; background: #fff; box-shadow: 0 18px 30px -24px rgba(1, 40, 64, .45); }
+.gi-t .gi { width: 46px; height: 46px; }
+.fc__gi { margin: 0 0 18px; }
+.fc--syariat .fc__dome { width: min(56%, 170px); height: auto; color: #fff; }
+.rip__vis { display: grid; place-items: center; width: clamp(150px, 19vw, 260px); aspect-ratio: 1; border-radius: clamp(28px, 3vw, 44px); color: #007999; background: #d5eefa; }
+.rip__vis .gi { width: 56%; height: 56%; }
+@media (max-width: 720px) { .gi-t { width: 72px; height: 72px; border-radius: 21px; } .gi-t .gi { width: 40px; height: 40px; } }

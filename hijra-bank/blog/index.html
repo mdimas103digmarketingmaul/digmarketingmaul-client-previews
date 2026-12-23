@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito:wght@500;700;800&family=Poppins:wght@500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../home-exploration/shared/core.css">
-  <link rel="stylesheet" href="../home/css/home.css?v=10">
+  <link rel="stylesheet" href="../home/css/home.css?v=13">
   <link rel="stylesheet" href="../qris/css/qris.css?v=5">
   <link rel="stylesheet" href="../halaman/css/halaman.css?v=22">
   <script>document.documentElement.classList.add('js'); window.HB_ROOT = '../home-exploration/';</script>
@@ -31,82 +31,43 @@
 
       <nav class="nav__main" id="nav-main" aria-label="Navigasi utama">
         <ul class="nav__list">
-          <li class="nav__item" data-dd>
-            <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-layanan">Layanan<svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dd dd--mega" id="dd-layanan"><div class="dd__in">
-              <ul class="dd__cats">
-                <li><a class="dd__cat" href="../mulai-hijra/"><span class="dd__ic"><img src="../home-exploration/shared/assets/nav/phone-app.svg" alt=""></span><span class="dd__l">Aplikasi Hijra Bank</span></a></li>
-                <li data-sub>
-                  <button class="dd__cat" type="button" aria-expanded="false" aria-controls="sub-trx"><span class="dd__ic"><img src="../home-exploration/shared/assets/nav/coins.svg" alt=""></span><span class="dd__l">Tabungan &amp; Transaksi</span><svg class="dd__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  <div class="dd__sub" id="sub-trx"><ul>
-                    <li><a href="../tabungan/">Tabungan &amp; Hijra Box</a></li>
-                    <li><a href="../qris/">QRIS</a></li>
-                    <li><a href="../ppob/">Isi Ulang &amp; Tagihan</a></li>
-                    <li><a href="../cardless-withdrawal/">Tarik Tunai Tanpa Kartu</a></li>
-                  </ul></div>
-                </li>
-                <li data-sub>
-                  <button class="dd__cat" type="button" aria-expanded="false" aria-controls="sub-simpanan"><span class="dd__ic"><img src="../home-exploration/shared/assets/nav/investment.svg" alt=""></span><span class="dd__l">Simpanan &amp; Investasi</span><svg class="dd__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  <div class="dd__sub" id="sub-simpanan"><ul>
-                    <li><a href="../deposito/">Deposito</a></li>
-                    <li><a href="../cwld/">Deposito Wakaf (CWLD)</a></li>
-                    <li><a href="../hria/">Hijra Restricted Investment Account</a></li>
-                  </ul></div>
-                </li>
-                <li data-sub>
-                  <button class="dd__cat" type="button" aria-expanded="false" aria-controls="sub-productive"><span class="dd__ic"><img src="../home-exploration/shared/assets/nav/economy.svg" alt=""></span><span class="dd__l">Hijra Productive Financing</span><svg class="dd__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  <div class="dd__sub" id="sub-productive"><ul>
-                    <li><a href="../pembiayaan-modal-kerja/">Hijra Working Capital Financing</a></li>
-                    <li><a href="../pembiayaan-investasi/">Hijra Term Financing</a></li>
-                    <li><a href="../pembiayaan-anjak-piutang/">Hijra Invoice Financing</a></li>
-                  </ul></div>
-                </li>
-                <li data-sub>
-                  <button class="dd__cat" type="button" aria-expanded="false" aria-controls="sub-consumer"><span class="dd__ic"><img src="../home-exploration/shared/assets/nav/financing.svg" alt=""></span><span class="dd__l">Hijra Consumer Financing</span><svg class="dd__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  <div class="dd__sub" id="sub-consumer"><ul>
-                    <li><a href="../pembiayaan-pemilikan-rumah/">Hijra Home Financing</a></li>
-                  </ul></div>
-                </li>
-                <li data-sub>
-                  <button class="dd__cat" type="button" aria-expanded="false" aria-controls="sub-bisnis"><span class="dd__ic"><img src="../home-exploration/shared/assets/nav/msme-store.svg" alt=""></span><span class="dd__l">Untuk Bisnis</span><svg class="dd__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  <div class="dd__sub" id="sub-bisnis"><ul>
-                    <li><a href="../qris-soundbox/">QRIS Soundbox</a></li>
-                    <li><a href="../hijra-for-business/">Rekening Bisnis</a></li>
-                  </ul></div>
-                </li>
-              </ul>
+          <li class="nav__item nav__item--wide" data-dd>
+            <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-individu">Individu<svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="dd dd--open" id="dd-individu" style="--cols:4"><div class="dd__in">
+              <p class="dd__lede"><b>Individu</b><span>Personal banking, solusi keuangan sehari-hari.</span></p>
+              <div class="dd__grid"><div class="dd__col"><div class="dd__grp"><p class="dd__h">Aplikasi</p><ul><li><a class="dd__lk" href="../mulai-hijra/">Aplikasi Hijra Bank</a></li><li><span class="dd__lk dd__off" aria-disabled="true">Benefit Tier Level</span></li></ul></div><div class="dd__grp"><p class="dd__h">Financial Management</p><ul><li><span class="dd__lk dd__off" aria-disabled="true">SAFINA</span></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Tabungan &amp; Transaksi</p><ul><li><a class="dd__lk" href="../tabungan/">Tabungan &amp; Hijra Box</a></li><li><a class="dd__lk" href="../qris/">QRIS</a></li><li><a class="dd__lk" href="../ppob/">Pembayaran &amp; Produk Digital</a></li><li><a class="dd__lk" href="../cardless-withdrawal/">Tarik Tunai Tanpa Kartu</a></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Simpanan &amp; Investasi</p><ul><li><a class="dd__lk" href="../deposito/">Deposito</a></li><li><a class="dd__lk" href="../cwld/">Deposito Bil Ziswaf (CWLD)</a></li><li><a class="dd__lk" href="../hria/">SRIA / Investasi Terikat Hijra (ITHA)</a></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Pembiayaan Individu</p><ul><li><a class="dd__lk" href="../pembiayaan-pemilikan-rumah/">Hijra Home</a></li><li><span class="dd__lk dd__off" aria-disabled="true">Hijra Umrah</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Hijra Auto</span></li></ul></div></div></div>
             </div></div>
           </li>
 
-          <li class="nav__item"><a class="nav__top" href="../ekosistem/">Ekosistem</a></li>
+          <li class="nav__item nav__item--wide" data-dd>
+            <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-institusi">Institusi<svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="dd dd--open" id="dd-institusi" style="--cols:4"><div class="dd__in">
+              <p class="dd__lede"><b>Institusi</b><span>Institutional banking, solusi funding, financing dan transaksi.</span></p>
+              <div class="dd__grid"><div class="dd__col"><div class="dd__grp"><p class="dd__h">Tabungan</p><ul><li><a class="dd__lk" href="../hijra-for-business/">Rekening Institusi</a></li><li><span class="dd__lk dd__off" aria-disabled="true">Tabungan Mudharabah Institusi</span></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Simpanan &amp; Investasi</p><ul><li><span class="dd__lk dd__off" aria-disabled="true">Deposito</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Deposito Bil Ziswaf (CWLD)</span></li><li><span class="dd__lk dd__off" aria-disabled="true">SRIA / Investasi Terikat Hijra (ITHA)</span></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Pembiayaan Produktif</p><ul><li><a class="dd__lk" href="../pembiayaan-modal-kerja/">Pembiayaan Modal Kerja</a></li><li><a class="dd__lk" href="../pembiayaan-investasi/">Pembiayaan Investasi</a></li><li><a class="dd__lk" href="../pembiayaan-anjak-piutang/">Pembiayaan Anjak Piutang</a></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Solusi Transaksi</p><ul><li><span class="dd__lk dd__off" aria-disabled="true">QRIS Institusi &amp; Merchant</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Cash Management System (CMS)</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Payroll Hijra</span></li></ul></div></div></div>
+            </div></div>
+          </li>
+
+          <li class="nav__item nav__item--wide" data-dd>
+            <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-ekosistem">Ekosistem<svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="dd dd--open" id="dd-ekosistem" style="--cols:3"><div class="dd__in">
+              <a class="dd__lede" href="../ekosistem/"><b>Ekosistem</b><span>Kemitraan, edukasi dan dampak ekosistem Hijra.</span><i aria-hidden="true">→</i></a>
+              <div class="dd__grid"><div class="dd__col"><div class="dd__grp"><p class="dd__h">Ekosistem Hijra</p><ul><li><a class="dd__lk" href="../ekosistem/">Ekosistem</a></li><li><span class="dd__lk dd__off" aria-disabled="true">Scorecard &amp; Impact</span></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Kategori Kemitraan</p><ul><li><span class="dd__lk dd__off" aria-disabled="true">Komunitas</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Masjid</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Pendidikan</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Filantropi</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Strategic Partners</span></li></ul></div></div><div class="dd__col"><div class="dd__grp"><p class="dd__h">Financial Education</p><ul><li><span class="dd__lk dd__off" aria-disabled="true">Hijra Academy</span></li><li><span class="dd__lk dd__off" aria-disabled="true">Program Academy</span></li></ul></div></div></div>
+            </div></div>
+          </li>
 
           <li class="nav__item"><a class="nav__top is-active" href="./" aria-current="page">Blog</a></li>
 
           <li class="nav__item" data-dd>
             <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-tentang">Tentang Hijra<svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dd" id="dd-tentang"><div class="dd__in">
-              <ul class="dd__rows">
-                <li><a class="dd__row" href="../visi-misi/">Visi &amp; Misi</a></li>
-                <li><a class="dd__row" href="../manajemen-hijra/">Manajemen</a></li>
-                <li><a class="dd__row" href="../laporan-tata-kelola/">Laporan &amp; Tata Kelola</a></li>
-                <li><a class="dd__row" href="../career/">Karier</a></li>
-                <li><a class="dd__row" href="../ambulance/">Ambulans</a></li>
-              </ul>
+            <div class="dd dd--open dd--small" id="dd-tentang"><div class="dd__in">
+              <div class="dd__grid"><div class="dd__col"><div class="dd__grp"><p class="dd__h">Profil perusahaan</p><ul><li><a class="dd__lk" href="../visi-misi/">Profil Hijra</a></li><li><a class="dd__lk" href="../manajemen-hijra/">Manajemen</a></li><li><a class="dd__lk" href="../laporan-tata-kelola/">Laporan &amp; Tata Kelola</a></li><li><span class="dd__lk dd__off" aria-disabled="true">Hijra Impact</span></li><li><a class="dd__lk" href="../career/">Karier</a></li></ul></div></div></div>
             </div></div>
           </li>
 
           <li class="nav__item" data-dd>
             <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-bantuan">Bantuan<svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dd" id="dd-bantuan"><div class="dd__in">
-              <ul class="dd__rows">
-                <li><a class="dd__row" href="../faq/">Pusat Bantuan (FAQ)</a></li>
-                <li><a class="dd__row" href="../hubungi-kami/">Hubungi Kami</a></li>
-                <li><a class="dd__row" href="../aduan-nasabah/">Pengaduan Nasabah</a></li>
-                <li><a class="dd__row" href="../ringkasan-informasi/">Ringkasan Informasi Produk</a></li>
-                <li><a class="dd__row" href="../terms-conditions/">Syarat &amp; Ketentuan</a></li>
-                <li><a class="dd__row" href="../privacy-policy/">Kebijakan Privasi</a></li>
-                <li><a class="dd__row" href="../whistleblowing-system/">Whistleblowing System</a></li>
-              </ul>
+            <div class="dd dd--open dd--small" id="dd-bantuan"><div class="dd__in">
+              <div class="dd__grid"><div class="dd__col"><div class="dd__grp"><p class="dd__h">Informasi &amp; layanan</p><ul><li><a class="dd__lk" href="../faq/">Pusat Bantuan (FAQ)</a></li><li><a class="dd__lk" href="../hubungi-kami/">Hubungi Kami</a></li><li><a class="dd__lk" href="../terms-conditions/">Syarat &amp; Ketentuan</a></li><li><a class="dd__lk" href="../privacy-policy/">Kebijakan Privasi</a></li><li><a class="dd__lk" href="../whistleblowing-system/">Whistleblowing System</a></li></ul></div></div></div>
             </div></div>
           </li>
         </ul>

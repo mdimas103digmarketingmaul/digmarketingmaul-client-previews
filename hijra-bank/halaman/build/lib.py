@@ -18,7 +18,9 @@ LOCAL = ['mulai-hijra', 'tabungan', 'qris', 'ppob', 'cardless-withdrawal', 'depo
          'terms-conditions', 'privacy-policy', 'ambulance']
 GROUP = {'ekosistem': 'Ekosistem', 'blog': 'Blog', 'visi-misi': 'Tentang Hijra', 'manajemen-hijra': 'Tentang Hijra',
          'career': 'Tentang Hijra', 'laporan-tata-kelola': 'Tentang Hijra', 'ambulance': 'Tentang Hijra',
+         **dict.fromkeys(['hijra-for-business', 'pembiayaan-modal-kerja', 'pembiayaan-investasi', 'pembiayaan-anjak-piutang', 'qris-soundbox'], 'Institusi'),
          **dict.fromkeys(['faq', 'whistleblowing-system', 'hubungi-kami', 'aduan-nasabah', 'ringkasan-informasi', 'terms-conditions', 'privacy-policy'], 'Bantuan')}
+# every other page belongs to Individu (navbar revisi 2027: Individu, Institusi, Ekosistem, Blog, Tentang Hijra, Bantuan)
 
 
 def relink(s, cur=None):
@@ -33,7 +35,7 @@ def relink(s, cur=None):
 
 def mark_group(s, slug):
     s = s.replace('nav__top is-active', 'nav__top')
-    g = GROUP.get(slug, 'Layanan')
+    g = GROUP.get(slug, 'Individu')
     return re.sub(r'class="nav__top"([^>]*)>%s(?=[<])' % re.escape(g), r'class="nav__top is-active"\1>%s' % g, s, count=1)
 
 
@@ -67,7 +69,7 @@ def shell(slug, title, desc, body, nav='nav nav--ink', R='../', cur=None, pre=''
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito:wght@500;700;800&family=Poppins:wght@500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 {pre}  <link rel="stylesheet" href="../home-exploration/shared/core.css">
-  <link rel="stylesheet" href="../home/css/home.css?v=10">
+  <link rel="stylesheet" href="../home/css/home.css?v=13">
   <link rel="stylesheet" href="../qris/css/qris.css?v=5">
   <link rel="stylesheet" href="../halaman/css/halaman.css?{VER}">
   <script>document.documentElement.classList.add('js'); window.HB_ROOT = '../home-exploration/';</script>

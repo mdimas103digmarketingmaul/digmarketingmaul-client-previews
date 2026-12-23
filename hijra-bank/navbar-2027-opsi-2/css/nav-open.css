@@ -1,0 +1,32 @@
+/* Navbar revisi 2027, opsi 2: open sections (every submenu visible at once, Revolut-style). */
+.dd--open .dd__grp ul { margin: 0; padding: 0; list-style: none; }
+.dd__h { margin: 0 0 6px; font: 600 13px/1.3 var(--body); letter-spacing: .01em; color: #6b8592; }
+.dd__lk { display: flex; align-items: center; gap: 8px; font: 500 16px/1.3 var(--body); color: var(--ink); transition: color .16s; }
+a.dd__lk:hover, a.dd__lk:focus-visible { color: var(--blue-d, #007999); }
+/* no page yet: looks like the final menu, just not clickable */
+.dd--open .dd__off { display: block; width: auto; font: 500 16px/1.3 var(--body); color: var(--ink); cursor: default; }
+
+@media (min-width: 901px) {
+  .nav__item--wide { position: static; }
+  .dd--open { padding: 26px 30px 28px; border-radius: 28px; }
+  .nav__list { position: relative; }   /* wide panels drop from the menu, starting under "Individu" */
+  .nav__item--wide > .dd--open { left: 0; top: calc(100% + 12px); width: min(1180px, calc(100vw - 2 * var(--g) - 100px - clamp(14px, 2.6vw, 40px) - 8px)); transform-origin: 40px 0; }
+  .nav__item--wide > .dd--open::before { top: -24px; height: 24px; }
+  .dd__lede { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid #e8eef2; font: 15px/1.4 var(--body); color: #5c7480; }
+  .dd__lede b { font: 700 20px/1.2 var(--head); letter-spacing: -.01em; color: var(--ink); }
+  .dd__lede i { font-style: normal; font-weight: 700; color: var(--blue-d, #007999); transition: transform .2s var(--e); }
+  a.dd__lede:hover b, a.dd__lede:focus-visible b { color: var(--blue-d, #007999); }
+  a.dd__lede:hover i { transform: translateX(4px); }
+  .dd__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 0 32px; }
+  .dd__col { display: grid; align-content: start; gap: 24px; }
+  .dd__lk { padding: 7px 0; }
+  .dd--small { --cols: 1; width: 290px; padding: 20px 24px 20px; }
+}
+
+@media (max-width: 900px) {
+  .dd__lede { display: none; }
+  .dd__grid { padding-bottom: 14px; }
+  .dd__grp { padding-top: 10px; }
+  .dd__h { margin: 4px 0 2px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .dd__lk, .dd--open .dd__off { min-height: 44px; padding: 8px 2px; font-size: 15.5px; }
+}
